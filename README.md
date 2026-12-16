@@ -38,6 +38,6 @@ Read `BRIEF.md` first: it has the style rules, the workflow and the known traps.
 - `mammoth.py`, `fedbear.py`, `lozwarlord.py` and so on: one script per unit or building. Commander and extractor levels share one script.
 - `scripts/`: animation scripts for units that needed new ones.
 - `ref/`: the original game models, used for comparison.
-- `ship.sh`, `fedship.sh`, `bldship.sh`: copy finished models into the game, **commit and push**. They only work on the `loz-remodel` branch.
+- `ship.sh`, `fedship.sh`, `bldship.sh`: copy finished models into the game, **commit and push**. They only work on a branch called `loz-remodel`, which was merged into master in December 2026: change the name in them for new work.
 - `engine/`: launch scripts, gadgets and the widget for testing units in the real engine. They belong in `~/engine/sf-test` and in a test copy of the game, never in the game itself.
 - `photo/`: the photo studio for build pictures (256x256) and hero pictures (840x473). `photo.py` takes the shots, `picfin.py` makes contact sheets and `picmake.py` writes the final files.
