@@ -32,3 +32,20 @@ def spiderleg(hip,knee,foot,w=1.4,mat='armor2',top='team'):
     return [beam(H,K,w,w*1.3,T,taper=.85),beam(K+(0,.2,-.2),F+(0,1.2,0),w*.9,w*1.1,lambda n,p:'armor' if n[1]>.35 else mat,taper=.7),
             lathe([(-w*.6,w*.75),(w*.6,w*.75)],['dark'],'x',8).xf(t=K),
             block(-w*.5,w*.5,0,1.6,F[2]-w*.7,F[2]+w*.7,lambda n,p:'dark' if n[1]<.5 else 'armor2',w*.2)]
+
+def _sxf(part,k):
+    """non-uniform scale of a Part: points by k, smooth normals by the inverse transpose"""
+    k=np.asarray(k,float); g=float(np.prod(k))**(1/3)
+    F=[]
+    for f in part.faces:
+        cn=None if f.cn is None else np.array([nrm(c/k) for c in f.cn])
+        F.append(Face(f.p*k,f.mat,cn,None if f.uvc is None else f.uvc*g,f.grp))
+    return Part(F,part.ao,part.density)
+def widen(pc,k,offsets=False):
+    """scale a piece's geometry by k=(kx,ky,kz); with offsets=True also its children's offsets, recursively (whole subtree)"""
+    k=np.asarray(k,float); memo={}
+    def one(p,deep):
+        p.items=[(memo.setdefault(id(a),_sxf(a,k)),[tuple(np.array(o,float)*k) for o in at]) for a,at in p.items]
+        if deep:
+            for c in p.children: c.off=tuple(np.array(c.off,float)*k); one(c,True)
+    one(pc,offsets)

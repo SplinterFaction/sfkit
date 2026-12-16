@@ -9,15 +9,6 @@ def hull_mat(n,p):
     if p[1]<WL+1.6 and abs(n[1])<.7: return 'amber'
     if n[1]>.7: return 'armor'
     return 'armor2'
-def wall_mat(n,p):
-    if n[1]>.92: return 'armor'
-    if n[0]>.3 and n[1]>.2: return 'team'
-    if n[0]<-.5: return 'armor'
-    return 'armor2'
-def feather(z0,z1,h0,h1):
-    S=lambda z,h:[(122.5,9,z),(137,9,z),(137,13,z),(126.5,h,z),(124.6,h,z),(122.5,h-3,z)]
-    L=z1-z0; P=[(0,h0+1.5),(.07,h0+4),(.2,h0+2.6),(.55,(h0+h1)/2+1),(1,h1)]
-    return loft([S(z0+f*L,h) for f,h in P],wall_mat)
 def build():
     base=Piece('base',(0,0,0)); D=[]; d=decal(D)
     for s in(1,-1):

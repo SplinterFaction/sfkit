@@ -16,8 +16,6 @@ def build():
         T=lambda p:base.add(p.xf(Y(a+60)))
         T(block(-6,6,4,9,37,47,'armor2',.8))
         for x in(-3.2,0,3.2): T(block(x-1.4,x+1.4,9,11.6,38,46,'heat',.3))                                         # cast ingots
-    for a,r_,w_ in((20,8,5),(150,10,4),(260,6,6)):                                                              # slag crust on the melt
-        base.add(stack(ngon(5,w_,a,1,.7),[(32.6,0),(33.6,.6)],lambda n,q:'dark' if n[1]>.5 else 'armor2',caps=(False,True)).xf(Y(a),(0,0,0)).xf(t=(np.sin(np.radians(a))*r_,0,np.cos(np.radians(a))*r_)))
     for a in(60,180,300):
         for p in pipe([(0,6.8,34),(0,10,34),(0,12,26),(0,16,21)],1.8,'metal',8,(False,False),'amber'): base.add(p.xf(Y(a)))
     # the forge wheel: turns only when switched on

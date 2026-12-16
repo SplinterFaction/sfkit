@@ -1,7 +1,7 @@
 """Immolator, Fed medium cannon tower: six feathers wrap a tall stalk like a closed tulip; on top a beaked head with two
 long plasma cannons on recoiling mantlets."""
 from fed_def_kit import *
-SC=.42
+SC=.5
 def build():
     base=Piece('base',(0,0,0)); D=[]; d=decal(D)
     for p in nest(6,29.,5.,30,20,.8,1.): base.add(p)
@@ -26,4 +26,4 @@ def build():
     for k,x in((1,15.5),(2,-15.5)):
         S=B.child('slide1_%d'%k,(x,1.,8.)); S.add(G); S.child('flare1_%d'%k,(0,0,42.4))
     finish(base,D,SC)
-    return dict(root=base,decals=D,name='fedimmolator',radius=64.1,height=99.,mid=(0,50.,0),scale=SC,dirt_top=24,palette=FED)
+    return dict(root=base,decals=D,name='fedimmolator',radius=64.1,height=99.,mid=(0,50.,0),scale=SC,dirt_top=20,palette=FED)

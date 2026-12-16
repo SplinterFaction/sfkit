@@ -1,7 +1,7 @@
 """Loz Inferno, heavy microwave beam tower: a tall eight-sided abdomen with glowing heat ribs on four claws,
 a heavy carapace head and a long finned beam projector hinged at its back, ending in a flared orange horn."""
 from loz_def_kit import *
-SC=.42
+SC=.6
 def build():
     base=Piece('base',(0,0,0)); D=[]; d=decal(D)
     base.add(plinth(ngon(8,15.4,22.5),2.8,top='armor2',c=.6,foot=.8))
@@ -9,7 +9,7 @@ def build():
         for p in claw(9.,19.6,12.,4.4,'armor','team'): base.add(p.xf(Y(a)))
     rs=(11.6,10.7,9.9,9.2,8.6); ys=(2.4,11.6,20.6,29.4,38.2,46.6)
     for p in column(rs,ys,n=8,a0=22.5,flare=.9): base.add(p)
-    base.add(stack(ngon(8,9.6,22.5),[(46.,1.2),(46.8,0),(50.,0),(51.,.7)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
+    base.add(stack(ngon(8,9.0,22.5),[(46.,1.2),(46.8,0),(50.,0),(51.,.7)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
     for a in(0,90,180,270):                                                              # heat ribs on the faces
         rib=lambda n,p:'heatgrille' if n[2]>.8 else('dark' if n[1]<-.3 else 'armor2')
         base.add(beam((0,4.,11.9),(0,44.5,9.4),2.6,2.4,rib,up=(0,0,1)).xf(Y(a)))
@@ -33,5 +33,6 @@ def build():
     B.both(block(4.6,5.8,-2.4,1.6,4.,26.,'armor2',.4))                                       # waveguides along the flanks
     for z in(31.,35.5): B.add(stack(sec,[(z,-.4),(z+1.6,-.6)],lambda n,p:'amber' if n[1]>-.5 else 'dark','z',(False,False)))
     B.child('flare1',(0,0,43.2))
+    widen(base,(1.9, 1, 1.9)); widen(T,(1.6, 1.1, 1.15),True)                         # footprint cells are 16 elmos
     finish(base,D,SC)
-    return dict(root=base,decals=D,name='lozinferno',radius=48.4,height=83.,mid=(0,37.,0),scale=SC,dirt_top=24)
+    return dict(root=base,decals=D,name='lozinferno',radius=48.4,height=83.,mid=(0,37.,0),scale=SC,dirt_top=17)

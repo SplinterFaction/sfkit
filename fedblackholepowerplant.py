@@ -15,11 +15,11 @@ def build():
     base.add(lathe([(9.9,68),(14,68),(16,66)],['armor2','armor2'],n=48,caps=(False,True)))
     for a in range(0,360,60):
         R=lambda p:base.add(p.xf(Y(a)))
-        R(blade(TAL,[24,28,30,32,26,3],[8,7.4,6.8,6,4.6,2.4],'team','team','armor',1.6))   # talon
+        R(blade(TAL,[26,30,31,26,15,2.4],[8,7.4,6.8,6,4.6,2.4],'team','team','armor',1.6))   # talon
         R(blade(offs(TAL[1:4],4.3),[3,3.4,3],2.4,'glowP','glowP','armor2',.6))                                           # vein light on the talon
-        R(blade(offs(TAL[2:],[-5.4,-5,-4.2,-2.8]),[6,8,7,1.4],[4.6,4,3.4,2.2],'armor','armor2','armor2',1.))                         # beak edge on the tip
+        R(blade(offs(TAL[2:],[-5.4,-5,-4.2,-2.8]),[6,7,5,1.2],[4.6,4,3.4,2.2],'armor','armor2','armor2',1.))                         # beak edge on the tip
         R(block(-12,12,10,28,84,94,'armor2',2)); R(block(-8,8,14,24,93.4,94.8,'glowP',.6))                                                           # talon foot
-        R(blade([(74,10),(80,60),(88,108),(92,150),(88,190),(74,228)],[9,11,12,12,9,2],[5,4.6,4,3.4,2.2],'armor','armor2','armor2',1.).xf(Y(30)))                      # smaller feather between the wings
+        R(blade([(74,10),(80,60),(88,108),(92,150),(88,190),(74,228)],[9,11,12,12,9,2],[5,4.6,4,3.4,2.8,2],'armor','armor2','armor2',1.).xf(Y(30)))                      # smaller feather between the wings
     # emitter below the hole
     base.add(lathe([(15.9,60),(24,56),(34,44),(60,30),(76,26),(84,30),(92,38),(94,44),(91,38)],['armor2','armor','team','armor2','dark','armor','amber','dark'],n=36,caps=(False,False),smooth=False))
     for p in core(16,40,30,'glowP',16,'dark',8,.8): base.add(p)

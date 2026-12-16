@@ -3,9 +3,12 @@ and on top an insect scanner head with feelers and a purple eye that turns while
 from loz_eco_kit import *
 SC=.42
 def pod(r,h,y=0.):
-    """lab pod: hex cell, purple window band, low carapace roof"""
-    return [stack(hexa(r,False),[(y,-.4),(y+1.,0),(y+h*.4,0),(y+h*.62,0),(y+h*.8,0),(y+h,r*.5)],
-        lambda n,p:'dark' if n[1]<-.3 else('glowP' if y+h*.4<p[1]<y+h*.62 and abs(n[1])<.5 else('team' if n[1]>.3 else 'armor2')),caps=(False,True))]
+    """lab pod: low hex cell with purple slit windows, a ring of roof plates round a glowing purple crystal (not a barracks roof)"""
+    out=[stack(hexa(r,False),[(y,-.4),(y+1.,0),(y+h*.3,0),(y+h*.42,0),(y+h*.6,0),(y+h*.66,.7)],
+        lambda n,p:'dark' if n[1]<-.3 else('glowP' if y+h*.3<p[1]<y+h*.42 and abs(n[1])<.5 else 'armor2'),caps=(False,True))]
+    out.append(stack(hexa(r*.9,False),[(y+h*.66,0),(y+h*.82,r*.36)],lambda n,p:'armor' if n[1]<.97 else 'dark',caps=(False,True)))
+    out.append(stack(hexa(r*.36,True),[(y+h*.8,0),(y+h*.98,0),(y+h*1.25,r*.29)],'glowP',caps=(False,False)))
+    return out
 def build():
     base=Piece('base',(0,0,0)); D=[]; d=decal(D)
     base.add(plinth(hexa(45.,False),2.6,top='armor2',c=.7))
@@ -24,11 +27,14 @@ def build():
     # scanner head: turns, insect head with two feelers and a purple eye
     s=base.child('scanner',(0,23.,0))
     s.add(collar(0,6.4,0,1.6,'armor2',8,.3,phase=0,top='amber'))
-    s.add(blade([(-5.,2.),(0.,6.),(6.,6.4),(10.,3.4)],[5.,5.6,4.4,2.],[3.,4.,3.,2.],'team','armor2','armor',.6))   # head carapace
-    s.add(lathe([(-.6,4.2),(0.,4.2),(1.2,3.4),(1.6,1.6)],['armor2','glowP','glowP'],'z',10,(False,True)).xf(rot('x',-28),(0,6.6,9.)))  # eye
-    for x in(-1,1):
-        s.add(blade([(2.,7.),(0.,13.),(-4.,18.),(-10.,20.4)],[.9,.8,.7,.5],.9,'armor','dark','armor2',.25).xf(t=(x*2.,0,0)).xf(rot('z',x*-14)))
-        R=rot('z',x*-14); s.add(lathe([(-1.,1.),(1.,1.),(1.6,.4)],['glowP','glowP'],'z',6,(True,True)).xf(R,R@np.array([x*2.,20.4,-10.])))
+    s.add(blade([(-8.,2.),(0.,7.),(7.,7.6),(12.,4.)],[6.,7.,6.,3.],[3.5,4.6,4.,2.6],'team','armor2','armor',.7))   # head carapace
+    r=7.4; dsh=lathe([(-r*.2,r*.22),(0,r*.45),(r*.35,r),(r*.45,r),(r*.15,r*.42),(r*.05,0)],['armor2','armor','armor2','glowP','glowP'],'z',12,(True,False))
+    s.add(dsh.xf(rot('x',-40),(0,10.,9.)))                                             # scanner dish, purple inside, looks up and ahead
+    s.add(lathe([(0,.5),(r*.7,.3),(r*.8,.7),(r*.95,0)],['dark','glowP','glowP'],'z',6,(True,False)).xf(rot('x',-40),(0,10.,9.)))   # feed horn
+    for x in(-1,1):                                                                     # feelers with purple tips
+        R=rot('z',x*-16)
+        s.add(blade([(-4.,6.),(-6.,13.),(-10.,19.),(-16.,22.)],[1.3,1.1,.9,.6],1.3,'armor','dark','armor2',.3).xf(t=(x*3.,0,0)).xf(R))
+        s.add(lathe([(-1.2,1.2),(1.2,1.2),(1.8,.5)],['glowP','glowP'],'z',6,(True,True)).xf(R,R@np.array([x*3.,22.,-16.])))
     base.child('sfxpoint1',(0,40.,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozresearchcenter',radius=49.,height=48.,mid=(0,9.,0),scale=SC,dirt_top=10)

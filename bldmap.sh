@@ -1,7 +1,7 @@
 . ./fedmap.sh
 SPLIT=" fissionpowerplant fusionpowerplant coldfusionpowerplant blackholepowerplant geothermalpowerplant geometalmaker supplydepot mediumsupplydepot smallstorage mediumstorage largestorage condenser researchcenter "
 issplit(){ [[ $1 == fed* || $1 == loz* ]] && [[ $SPLIT == *" ${1:3} "* ]]; }
-bmodel(){ [[ $1 == *metalextractor_up? ]] && echo ${1%_up?} || echo $1; }                       # five extractor stages, one model
+bmodel(){ case $1 in *metalextractor_up?) echo ${1%_up?};; cloakingtower|largecloakingtower|healstation) echo fed$1;; *) echo $1;; esac; }                       # five extractor stages, one model
 budef(){ (cd "$R"; issplit $1 && echo "Units/$([[ $1 == fed* ]] && echo 'Federation of Kala - Faction 1' || echo 'Loz Alliance - Faction 2')/Buildings/$1.lua" || git ls-files Units | grep -E "/$1\.lua$" | head -1); }
 bbdef(){ (cd "$R"; cat "$(budef $1)" 2>/dev/null | tr -d "\r" | sed -n 's/^VFS.Include("units-configs-basedefs\/\(basedefs.*\)").*/\1/p' | while read -r p; do git ls-files Units-Configs-Basedefs | grep -i -F -- "$p" | head -1; done); }
 # bldinstall name root: model, textures, script, definitions of one building into a game folder; prints nothing, sets BF to the files (relative)

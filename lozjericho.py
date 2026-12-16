@@ -8,7 +8,7 @@ def build():
     for a in(45,135,225,315):
         for p in claw(4.6,9.3,6.4,2.5,'armor','team'): base.add(p.xf(Y(a)))
     for p in column((5.6,5.0,4.5),(1.8,7.8,13.4,18.2),('armor','armor','armor')): base.add(p)
-    base.add(stack(hexa(5.6,False),[(18.0,.9),(18.6,0),(20.4,0),(21.0,.5)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
+    base.add(stack(hexa(4.9,False),[(18.0,.9),(18.6,0),(20.4,0),(21.0,.5)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
     for a in(90,270):                                                                   # gamma cells on the flanks
         base.add(block(-1.1,1.1,4.,12.,4.3,6.2,lambda n,p:'glowG' if n[2]>.9 else 'armor2',.35,'y').xf(Y(a)))
         for y in(6.6,9.4): base.add(block(-1.3,1.3,y-.35,y+.35,4.6,6.5,'dark',.15,'x').xf(Y(a)))
@@ -31,5 +31,6 @@ def build():
     arm+=[lathe([(z,1.4),(z+.5,1.4)],['glowG'],'z',8,(True,True)).xf(t=(5.5,3.15,0)) for z in(3.0,4.3)]
     for p in arm: B.both(p)
     B.child('flare1_1',(4.6,3.3,10.2)); B.child('flare1_2',(-4.6,3.3,10.2))
+    widen(base,(2, 1, 2)); widen(T,(1.75, 1.2, 1.5),True)                         # footprint cells are 16 elmos
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozjericho',radius=26.3,height=39.7,mid=(0,18.,0),scale=SC,dirt_top=22,palette=GREEN)

@@ -12,7 +12,7 @@ def build():
         R=lambda p:base.add(p.xf(Y(a)))
         R(blade([(25.,5.),(24.,16.),(19.,30.),(14.,42.),(12.6,47.)],[6.2,5.6,4.6,4.,4.4],[2.8,2.6,2.2,2,2],'team','armor2','armor',.5))
         R(block(-4.2,4.2,5.,8.6,21.,26.,'armor2',.6)); R(block(-3.,3.,6.,7.8,25.8,26.3,'glowP',.2))
-        for p in pipe([(0,8.,20.),(0,22.,15.4),(0,40.,9.)],1.2,'metal',8,(False,False),'amber'): R(p.xf(Y(60)))
+        for p in pipe([(0,5.,21.),(0,8.,20.),(0,22.,15.4),(0,38.,7.4),(0,41.5,5.6)],1.2,'metal',8,(False,False),'amber'): R(p.xf(Y(60)))
     # the bowl
     base.add(lathe([(42.,6.),(44.,11.),(47.,15.),(49.,15.6),(49.6,14.6),(48.4,13.2),(48.4,8.)],['armor2','armor','armor','armor2','armor2','dark'],n=18,caps=(False,True),smooth=False))
     for p in around(6,blade([(10.,48.6),(16.2,50.2)],[3.,1.6],1.,'team','dark','armor',.3),30): base.add(p)

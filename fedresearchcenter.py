@@ -16,6 +16,8 @@ def build():
     base.add(lathe([(8.8,17.6),(11,17.6),(11,17),(13.6,17),(13.6,16.4),(22,13.4),(26.6,9.6),(29,6.4)],
                    ['armor2','glowP','glowP','glowP','armor','armor','armor2'],n=20,caps=(False,True)))
     base.add(lathe([(28.9,6.5),(30.4,5.2)],['armor2'],n=20,caps=(False,True)))
+    rib=blade([(21.2,4),(21.6,10),(19.4,17),(14.6,23.4),(11.2,26.4)],[3.6,4,3.6,2.6,1.2],[1.8,1.6,1.4,1.2,.8],'team','armor2','armor',.4)
+    for a in(45,135,225,315): base.add(rib.xf(Y(a)))
     # scanner masts on the diagonals
     for a in(45,135,225,315):
         for p in dish(0,15,33,4.2,40,180): base.add(p.xf(Y(a)))

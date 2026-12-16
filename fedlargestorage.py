@@ -31,9 +31,9 @@ def build():
     base.add(lathe([(131.5,14),(136,14),(137,11)],['metal','metal'],n=12,caps=(False,True)))               # bearing
     # turning crown
     top=base.child('topspin',(0,138,0))
-    top.add(collar(10,60,-2,6,'armor2',24,1.4,top='armor'))
+    top.add(collar(10,60,-2,6,'armor2',24,1.4,top='team'))
     top.add(lathe([(-2.1,60.4),(6.1,60.4)],['amber'],n=24,caps=(False,False)))
-    B=ball(15,6,14)
+    B=ball(15,6,14,('armor2','armor2','amber','armor'))
     for p in around(6,B.xf(t=(0,0,44)),0): top.add(p)
     for p in around(6,box(-3,3,6,10,14,30,'armor2',('-y',)),0): top.add(p)
     top.add(lathe([(5.9,14),(30,13),(30,15.4),(34,15.4),(34,13),(52,11.6),(56,8),(58,4)],['armor','amber','amber','amber','armor','armor2','armor2'],n=16,caps=(False,False)))
