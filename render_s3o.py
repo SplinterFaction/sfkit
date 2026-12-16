@@ -24,7 +24,8 @@ def material(m):
     if m.get('tex1a'): ta=N('ShaderNodeTexImage'); ta.image=img(m['tex1a'],'Non-Color'); A=ta.outputs['Color']
     else: A=t1.outputs['Alpha']
     t2=N('ShaderNodeTexImage'); t2.image=img(m['tex2'],'Non-Color')
-    mix=N('ShaderNodeMixRGB'); l.new(A,mix.inputs[0]); l.new(t1.outputs['Color'],mix.inputs[1]); mix.inputs[2].default_value=lin(m['team'])
+    mix=N('ShaderNodeMixRGB'); mr=N('ShaderNodeMapRange'); mr.inputs[1].default_value=.2; mr.inputs[2].default_value=.9; l.new(A,mr.inputs[0]); l.new(mr.outputs[0],mix.inputs[0]);   # faint mask on fixed-colour glows would tint them
+    l.new(t1.outputs['Color'],mix.inputs[1]); mix.inputs[2].default_value=lin(m['team'])
     l.new(mix.outputs[0],bs.inputs['Base Color'])
     sp=N('ShaderNodeSeparateRGB'); l.new(t2.outputs['Color'],sp.inputs[0])
     def ma(op,a,b,clamp=False):

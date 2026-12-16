@@ -34,7 +34,7 @@ def build():
     for zc in(ZF,ZR): base.both(arm(zc))
     # knuckles holding the wheels, fenders over the inboard top quarter of each wheel
     def fender(zc):
-        sz=np.sign(zc); th=np.radians(np.linspace(104,204,8)) if sz>0 else np.radians(np.linspace(-24,76,8))
+        sz=np.sign(zc); th=np.radians(np.linspace(78,204,9)) if sz>0 else np.radians(np.linspace(-24,102,9))
         o=[(zc+15.2*np.cos(t),R+15.2*np.sin(t)) for t in th]; i=[(zc+12.8*np.cos(t),R+12.8*np.sin(t)) for t in th[::-1]]
         def fm(n,c):
             if n[1]<-.3: return 'dark'

@@ -71,18 +71,26 @@ def build():
     base.both(block(3.5,7.5,yt-4.4,yt-3.2,-44.1,-43.1,'heat',.3,'z'))                    # tail lamps
     base.add(slabon([(-5,8,-42.5),(5,8,-42.5),(5,13,-42.5),(-5,13,-42.5)],.6,.3,'heatgrille','armor2'))  if False else None
     # ---------------- pincers: arm out of the thorax side, curving forward into an open claw
-    PN=ccw([(17,-7),(25,-4),(31,4),(34,14),(34.5,24),(32.5,34),(28,42),(22.5,45.5),(23.6,41),(26,34),(26.3,27.5),
-            (22.5,30),(19.5,35.5),(17.2,38.5),(16.8,33),(19,24),(19.5,16),(17,10),(15,4)])
-    def pm(n,c):
-        if n[1]<-.3: return 'dark'
-        if n[1]>.3 and c[2]>12: return 'team'
-        if n[1]>.3: return 'armor'
-        return 'armor2'
-    base.both(stack(PN,[(6.5,1.),(7.8,0),(12.4,0),(15.4,1.4)],pm,'y'))
-    # layered armour on the claw knuckle and the arm
-    base.both(slabon([(27,15.4,14),(31.4,15.4,14),(31.6,15.4,24),(27,15.4,24)][::-1],1.,.5,'armor2'))
-    base.both(slabon([(20.5,15.4,-1),(26.5,15.4,3),(29,15.4,10),(22,15.4,8)][::-1],1.,.5,'armor'))
-    base.both(box(16.9,17.5,9.4,11.2,17,33,'glow',('+x','-y','-z','+z')))           # light along the inner jaw
+    # (convex segments: the painter only plates convex faces cleanly)
+    SEGS=[([(15,4),(17,-7),(24.5,-4.5),(28.5,1.5),(22,9),(16.5,10)],7,14.2,'armor'),                       # upper arm
+          ([(30,3.5),(34,13),(34.5,25),(30.5,30.5),(23,29.5),(19.5,22),(19.5,15),(23.5,10.5)],6.5,15.6,'team'),   # hand
+          ([(34,27),(32.8,34.6),(26.6,34.6),(26.6,31.3)],7,14.6,'team'),                                      # fixed finger
+          ([(26.5,36),(32.3,36),(28.5,42.5),(23,46.5),(24.5,41)],7.4,14,'team'),                              # its tip
+          ([(21.5,31),(25.6,31.6),(25.2,34),(20.5,38.5),(17,40.5),(18.5,34.5)],7.4,13.6,'team')]              # moving finger
+    def pm(top):
+        def f(n,c):
+            if n[1]<-.3: return 'dark'
+            if n[1]>.3: return top
+            return 'armor2'
+        return f
+    for poly,y0,y1,top in SEGS:
+        p=np.array(ccw(poly)); cr=[(lambda u,v:u[0]*v[1]-u[1]*v[0])(p[i]-p[i-1],p[(i+1)%len(p)]-p[i]) for i in range(len(p))]
+        assert min(cr)>-1e-6, (poly,cr)
+        base.both(stack(p,[(y0,1.),(y0+1.3,0),(y1-2.8,0),(y1,1.3)],pm(top),'y'))
+    # layered armour on the hand and the arm
+    base.both(slabon([(27,15.6,14),(31.2,15.6,14),(31.4,15.6,23.5),(27,15.6,23.5)][::-1],1.,.5,'armor2'))
+    q=inset(np.array(ccw(SEGS[0][0])),2.6); base.both(slabon([(x,14.2,z) for x,z in q],.9,.45,'armor2'))
+    base.both(box(18.9,19.6,9.4,11.2,15,22,'glow',('+x','-y','-z','+z')))           # light on the inner jaw
     base.both(lathe([(15,4),(19,4),(19,3),(21,3)],['metal','amber','metal'],'x',10,(False,False)).xf(t=(0,11,2)))   # shoulder joint
     # ---------------- running gear
     small=drum(6.26,3.2,7,11.2); big=drum(13.6,9.2,12,0)
@@ -131,4 +139,4 @@ def build():
     d('text','base',(0,AT-.6,-33.6),U,F,10,6,False,text='81')
     d('vent','turret',(0,6.6,3.5),U,F,7,4.5,False)
     yt=sum(TP)*0+1
-    return dict(root=base,decals=D,name='lozscorpion',radius=15.043062210083008,height=12.,mid=(-0.0,3.764287233352661,0.0),scale=K,dirt_top=1)
+    return dict(root=base,decals=D,name='lozscorpion',radius=15.043062210083008,height=12.,mid=(-0.0,3.764287233352661,0.0),scale=K,dirt_top=8)

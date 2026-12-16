@@ -83,7 +83,7 @@ def build():
     base.add(lathe([(25.4,16.2),(26.6,16.2),(27.05,15.4),(27.05,13)],['metal','amber','amber'],n=28,caps=(False,True)).xf(t=(TP[0],0,TP[2])))
     # ---- flank skirts
     for z0,z1 in((-18,-3),(3,18)):
-        base.both(slabon([(47,9.5,z0),(47,9.5,z1),(47,16.5,z1),(47,16.5,z0)],1.1,.5,'armor2'))
+        base.both(slabon([(47,9.5,z0),(47,9.5,z1),(47,16.5,z1),(47,16.5,z0)],1.1,.5,'team' if z0<0 else 'armor2','armor2'))
     # ---- spade trails: arms from the rear wings past the rear wheels, digging spades at the tail
     arm=beam((42,15.5,-24),(42,10,-47),8,4,lambda n,c:'team' if n[1]>.5 else ('dark' if n[1]<-.5 else 'armor2'))
     ram=lathe([(0,1.3),(10,1.3),(10,.8),(22,.8)],['metal','metal','metal'],'z',8,(True,True)).xf(rot('x',-19),(42,19.5,-24.5))

@@ -106,13 +106,13 @@ def build():
     # hip plates
     base.both(slabon([(36,39,-52),(58,39,-52),(58,39,-71),(36,39,-71)][::-1],1.,.5,'armor2'))
     # ================= shoulders: wide team pauldrons outboard of the front of the nacelles
-    PP=ccw([(57,-34),(64,-28),(77,-6),(77,38),(69,57),(57,62)])
+    PP=ccw([(57,-36),(77,-6),(77,38),(68,57),(57,62)])
     def pm(n,c):
         if n[1]<-.3: return 'dark'
         if n[1]>.95: return 'armor'
         if n[1]>.3: return 'team'
         return 'armor2'
-    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33,[5,10,10,9,5,0])],pm,'y'))
+    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33,[8,10,9,5,0])],pm,'y'))
     for z in(48,51.5): base.both(block(68,72,15,16.6,z,z+1.6,'glow',.3,'x').xf(rot('y',-22),(22,0,-23)))
     base.both(slabon([(77,13,0),(77,13,34),(77,20.5,34),(77,20.5,0)],1.,.5,'armor2'))
     # yokes: the shoulders reach across the gap to the hull
@@ -176,9 +176,9 @@ def build():
     G.both(stack([(2.2,-4.4),(6.4,-4.4),(7.4,-3),(7.4,3),(6,4.6),(2.2,4.6)],[(43,0),(82,[0,.4,.8,.8,.5,0])],'metal','z',(False,False)))  # rails
     G.add(box(-2.2,2.2,-2.6,3.2,14,88.5,'rail',('-z','+z'))); G.add(box(-2.6,2.6,-5.6,-2.4,20,82,'dark',('-z','+y')))
     G.both(box(.9,2.3,4.4,5.2,44,80,'dark',('-z','+z','-x')))       # cooling slots along the rail tops
-    cl=stack([(-8.6,-7.2),(8.6,-7.2),(10.6,-5),(10.6,5),(8.6,7.4),(-8.6,7.4),(-10.6,5),(-10.6,-5)],[(0,.9),(.9,0),(3.4,0),(4.3,.9)],
+    cl=stack([(-9.6,-7.4),(9.6,-7.4),(12.6,-4.4),(12.6,4.6),(9.6,7.6),(-9.6,7.6),(-12.6,4.6),(-12.6,-4.4)],[(0,.9),(.9,0),(3.8,0),(4.7,.9)],
              lambda n,c:'team' if n[1]>.3 else ('line' if abs(n[0])>.6 else 'armor2'),'z')
-    G.add(cl,[(0,0,z) for z in(30,46,58,70)])
+    G.add(cl,[(0,0,z) for z in(37,49,61,73)])
     pk=block(8.6,11.4,-3.5,3.5,22,40,lambda n,c:'armor2',.6)
     G.both(pk); G.both(box(11.3,11.6,-1.2,1.2,24,38,'glow',('-x',)))
     mz=stack([(2.3,-4.6),(7.6,-4.6),(9.2,-2.8),(9.2,3),(7.4,5),(2.3,5)],[(80,.8),(81.5,0),(86,0),(88,0),(92,[0,1.2,2.2,2,1.6,0])],
@@ -227,7 +227,9 @@ def build():
     FB.add(lathe(prof,'armor','z',16,(False,False)))
     FB.add(lathe([(3.6,2.1),(4.8,3),(6.2,3),(6.2,2.6),(16,2.6),(16,3.1),(18.6,3.1),(18.6,2.6),(19.6,2.6),(19.6,3.1),(22.6,3.1),(23.6,2.3),(23.2,1.3)],
                  ['armor2','armor2','metal','metal','glowO','metal','dark','metal','dark','armor2','glowO','glowO'],'z',12,(False,True)))
-    fin=box(-.35,.35,2.4,3.9,8,15,'armor2'); FB.add(fin); FB.add(fin.xf(rot('z',90))); FB.add(fin.xf(rot('z',-90)))
+    FB.add(stack([(-4.6,-3.4),(4.6,-3.4),(5.4,-2.2),(5.4,2.4),(4,3.6),(-4,3.6),(-5.4,2.4),(-5.4,-2.2)],[(5.2,.5),(5.8,0),(7.4,0),(8,.5)],
+                 lambda n,c:'team' if n[1]>.5 else 'armor2','z'))
+    fin=box(-.35,.35,2.4,3.9,8.5,15,'armor2'); FB.add(fin); FB.add(fin.xf(rot('z',90))); FB.add(fin.xf(rot('z',-90)))
     FB.child('flamefirepoint1',(0,0,24.1))
     # ================= painted details: kind, piece, centre, normal, up, width, height, mirrored?
     d=lambda kind,piece,c,n,up,w,h,mir=True,**k: D.append(dict(kind=kind,piece=piece,c=V(*c),n=nrm(n),up=nrm(up),w=w,h=h,mir=mir,**k))

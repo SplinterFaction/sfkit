@@ -35,7 +35,7 @@ def build():
     base.add(lathe([(19,15.4),(19.7,15.4),(20,14.6)],['metal','amber'],n=28,caps=(False,True)).xf(t=(0,0,TZ)))
     # ---------------- forks and fenders round the big centre wheels
     def fender(zc,r):
-        sz=np.sign(zc); th=np.radians(np.linspace(92,196,9)) if sz>0 else np.radians(np.linspace(-16,88,9))
+        sz=np.sign(zc); th=np.radians(np.linspace(80,196,9)) if sz>0 else np.radians(np.linspace(-16,100,9))
         o=[(zc+(r+3.6)*np.cos(t),r+(r+3.6)*np.sin(t)) for t in th]; i=[(zc+(r+1.4)*np.cos(t),r+(r+1.4)*np.sin(t)) for t in th[::-1]]
         def fm(n,c):
             if n[1]<-.3: return 'dark'
