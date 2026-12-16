@@ -5,10 +5,10 @@ from shipkit import *
 SC=.5; WL=1.2
 XP=36.                          # pod centre line
 
-def plasma(base,n,Z,Y,L,arm):
+def plasma(base,n,Z,Y,L,back=7.4):
     T=base.child('turret%d'%n,(0,Y,Z))
-    T.add(gunhouse([(-5.2,-7.4),(5.2,-7.4),(6.4,-2.6),(5.,4.6),(-5.,4.6),(-6.4,-2.6)],0,5.2,top='armor',side='armor',c=.9,sl=1.2))
-    T.both(block(4.4,6.2,1.6,5.8,-6.,1.4,'armor2',.5)); T.add(block(-2.8,2.8,5.,6.2,-6.8,-3.8,'armor2',.4))
+    T.add(gunhouse([(-5.2,-back),(5.2,-back),(6.4,-2.6),(5.,4.6),(-5.,4.6),(-6.4,-2.6)],0,5.2,top='armor',side='armor',c=.9,sl=1.2))
+    T.both(block(4.4,6.2,1.6,5.8,-back+1.4,1.4,'armor2',.5)); T.add(block(-2.8,2.8,5.,6.2,-back+.6,-back+3.6,'armor2',.4))
     T.add(lathe([(5.,.9),(5.9,.9)],['glowO'],'y',8).xf(t=(3.4,0,-2.6)))
     B=T.child('barrel%d'%n,(0,5.2,1.2)); B.add(lathe([(-3.6,1.7),(3.6,1.7)],['metal'],'x',10))
     B.add(stack([(-2.2,-2.),(2.2,-2.),(2.6,0),(2,2.2),(-2,2.2),(-2.6,0)],[(-3.2,.6),(-2.4,0),(3.,0),(4.,.6)],lambda n,c:'team' if n[1]>.4 else 'armor2','z'))
@@ -54,19 +54,19 @@ def build():
         base.add(waterjet(s*XP,4.6,-33.4,2.4))
         for k in(-1,1): base.add(block(s*XP+k*6.-1.,s*XP+k*6.+1.,10.6,11.6,8.,10.,'dark',.2))
     # port pod: command tower outboard of the lightning gun's arc
-    base.add(tower([(41.,-31.),(47.4,-30.),(47.8,-21.),(44.,-18.),(40.,-21.)],12.4,25.,(.8,-.4,0),top='team',side='armor',band=(20.6,22.),c=.6))
-    for p in mast(44.,24.6,-25.,7.,((.55,2.4),(.8,1.4))): base.add(p)
+    base.add(tower([(42.4,-31.),(47.4,-30.4),(47.8,-24.),(45.,-21.6),(43.,-24.4)],12.4,25.,(.6,-.3,0),top='team',side='armor',band=(20.6,22.),c=.6))
+    for p in mast(45.2,24.6,-27.,7.,((.55,2.4),(.8,1.4))): base.add(p)
     # starboard pod: sensor block and dish
-    base.add(tower([(-41.,-31.),(-47.4,-30.),(-47.8,-21.),(-44.,-18.),(-40.,-21.)],12.4,17.,(.6,0,0),top='armor2',side='armor2',c=.5))
-    for q in dish(-44.,17.,-25.,2.4,35,200): base.add(q)
+    base.add(tower([(-42.4,-31.),(-47.4,-30.4),(-47.8,-24.),(-45.,-21.6),(-43.,-24.4)],12.4,17.,(.6,0,0),top='armor2',side='armor2',c=.5))
+    for q in dish(-45.2,17.,-27.,2.4,35,200): base.add(q)
     # stern of the centre hull: drives
     base.add(tower([(-7.,-42.),(7.,-42.),(8.4,-38.),(-8.4,-38.)],10.,12.4,(.5,0,0),top='armor2',side='armor2'))
     base.both(slabon([(1.,12.4,-41.4),(6.,12.4,-41.4),(6.4,12.4,-38.6),(1.,12.4,-38.6)],.25,.1,'heatgrille'))
     base.both(waterjet(5.4,4.8,-44.4,2.4))
     # guns: front and rear low, middle raised
     for Z in(-23.6,23.6): base.add(ring(6.4,.8).xf(t=(0,12.6,Z)))
-    base.add(ring(6.4,.8).xf(t=(0,16.6,0)))
-    plasma(base,1,0.,17.2,17.,1); plasma(base,2,-23.6,13.4,14.,1); plasma(base,3,23.6,13.4,14.,1)
+    base.add(ring(5.6,.8).xf(t=(0,16.6,0)))
+    plasma(base,1,0.,17.2,14.4,5.6); plasma(base,2,-23.6,13.4,12.); plasma(base,3,23.6,13.4,12.)
     lightning(base,4,28.7,-13.4); lightning(base,5,-28.7,-13.4)
     base.child('wake',(0,-2.7,-40.))
     for x in(41.8,-41.8): d('text','base',(x,12.6,-11.),(0,1,0),(0,0,1),4.6,3.4,False,text='W7')

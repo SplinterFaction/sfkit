@@ -29,6 +29,9 @@ def build():
         for z in(-32,0):
             base.add(stack(ccw([(s*20.5,z-9),(s*24.6,z-7),(s*26,z-2.5),(s*26,z+3),(s*24.4,z+6.5),(s*20.5,z+8)]),[(1.6,.6),(2.6,0),(8.4,0),(9.8,1.)],lambda n,c:'armor2' if n[1]<.5 else 'team','y'))
             for k in(-1,1): base.add(block(min(s*24.9,s*25.5),max(s*24.9,s*25.5),4.,8.,z+k*2.2-.5,z+k*2.2+.5,'dark',.15))
+        # armour ribs on the slab walls between the sponsons, the Loz hoops
+        for z in(-45.,-16.,16.):
+            base.add(stack(ccw([(s*20.6,z-1.4),(s*22.6,z-1.1),(s*22.9,z+.9),(s*20.6,z+1.4)]),[(2.4,.3),(3.,0),(10.,0),(10.6,.5)],lambda n,c:'armor2' if n[1]<.5 else 'team','y'))
     # spear nose ahead of the slabs, carries the mortar
     base.add(hull([(6,6.2,5.6,3.6,8.4,0),(22,7.,6.2,4.,8.,0),(31,6.6,5.8,3.6,8.,0),(38,5.2,4.4,2.6,8.4,.4),(48,.8,.4,.2,7.8,2.)],WL,deck='armor',side='armor2',boot='armor2'))
     base.both(slabon([(1.,8.6,32.),(4.6,8.6,32.),(3.2,8.4,40.),(1.,8.4,44.)],.35,.2,'team','armor2'))
