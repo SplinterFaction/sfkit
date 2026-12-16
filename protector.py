@@ -54,11 +54,12 @@ def build():
     for x in(-6,0,6): base.add(block(x-2.2,x+2.2,9,11,-34.4,-33.4,'heat',.3,'z'))
     # team chevrons along the leading edges, lamps in the fork prongs and wing roots
     d0=np.array([27.,-30]); d0/=np.linalg.norm(d0); n0=np.array([-d0[1],d0[0]]); n0=-n0 if n0[0]>0 else n0
-    A0=np.array([13.,38]); q=[A0+d0*11+n0*5.5,A0+d0*31+n0*5.5,A0+d0*31+n0*11,A0+d0*11+n0*11]
+    A0=np.array([13.,38]); q=[A0+d0*11+n0*5.5,A0+d0*31+n0*5.5,A0+d0*33+n0*13.5,A0+d0*11+n0*13.5]
     base.both(slabon([(x,17.4,z) for x,z in q],1.,.5,'team','armor2'))
     base.both(block(7,11,13.2,15,39.6,40.8,'glow',.3,'x'))
     base.both(box(47.2,47.8,13.6,15.4,-26,-4,'glow',('-x',)))
-    # outer fender edge plates over the wheels
+    # outer fender edge plates over the wheels, a team strip on top of each
+    base.both(slabon([(41.5,17.4,-27),(45.5,17.4,-27),(45.5,17.4,-3),(41.5,17.4,0)],1.,.5,'team','armor2'))
     base.both(slabon([(48,12.5,-29),(48,12.5,-17),(48,16.5,-17),(48,16.5,-29)],.9,.4,'armor2'))
     base.both(slabon([(48,12.5,-15),(48,12.5,-3),(48,16.5,-3),(48,16.5,-15)],.9,.4,'team','armor2'))
     # ---- capacitor on the spine; conduits with a glowing line out to each emitter
@@ -93,7 +94,7 @@ def build():
         L.append(lathe(sph,['metal','metal','metal','glowC','glowC','glowC','glowC','glowC'],n=16,caps=(False,False)))
         # stem under the sphere
         # crown of six curved vanes, glow shows between them
-        C=[(7.8,19.6,3.6,1.6),(10.6,23,3.4,1.4),(11.4,27,3.0,1.3),(10.4,31,2.5,1.2),(8.2,33.8,1.8,1.1)]
+        C=[(7.8,19.6,4.4,1.6),(10.8,23.4,4.4,1.4),(11.4,27.4,3.8,1.3),(9.6,31.4,3.0,1.2),(6.2,33.6,2.0,1.1)]
         def vm(n,c):
             if n[1]>.45: return 'team'
             return 'armor' if n[0]>.3 else 'armor2'

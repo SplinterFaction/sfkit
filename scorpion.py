@@ -54,7 +54,7 @@ def build():
     # ---------------- abdomen: three overlapping arched segments over the big rear wheel, rising to the tail
     WR,WZ=13.6,E(0,0,-8.25)[2]
     wtop=lambda z0,z1:max(WR+np.sqrt(max(0,WR*WR-(z-WZ)**2)) for z in np.linspace(z1,z0,40))
-    AB=((-15.5,-23.5,17),(-22.5,-31,15.5),(-30,-37.5,14),(-36.5,-43.5,12))
+    AB=((-16.3,-23.8,17),(-22.5,-31,15.5),(-30,-37.5,14),(-36.5,-43.5,12))
     for i,(z0,z1,w) in enumerate(AB):
         inn=wtop(z0,z1)+.9; yt=inn+3.4
         def ring(w,yt,inn):
@@ -72,11 +72,11 @@ def build():
     base.add(slabon([(-5,8,-42.5),(5,8,-42.5),(5,13,-42.5),(-5,13,-42.5)],.6,.3,'heatgrille','armor2'))  if False else None
     # ---------------- pincers: arm out of the thorax side, curving forward into an open claw
     # (convex segments: the painter only plates convex faces cleanly)
-    SEGS=[([(15,4),(17,-7),(24.5,-4.5),(28.5,1.5),(22,9),(16.5,10)],7,14.2,'armor'),                       # upper arm
-          ([(30,3.5),(34,13),(34.5,25),(30.5,30.5),(23,29.5),(19.5,22),(19.5,15),(23.5,10.5)],6.5,15.6,'team'),   # hand
-          ([(34,27),(32.8,34.6),(26.6,34.6),(26.6,31.3)],7,14.6,'team'),                                      # fixed finger
-          ([(26.5,36),(32.3,36),(28.5,42.5),(23,46.5),(24.5,41)],7.4,14,'team'),                              # its tip
-          ([(21.5,31),(25.6,31.6),(25.2,34),(20.5,38.5),(17,40.5),(18.5,34.5)],7.4,13.6,'team')]              # moving finger
+    SEGS=[([(15,4),(17,-7),(24.5,-4.5),(28.5,1.5),(22,9),(16.5,10)],7,14.2,'team'),                       # upper arm
+          ([(30,3.5),(34,13),(34.6,24),(33.6,30),(24,30),(19.5,22),(19.5,15),(23.5,10.5)],6.5,15.6,'team'),   # hand
+          ([(33.4,30.8),(32.4,36.4),(25.6,35.4),(25.4,30.8)],7,14.8,'team'),                                  # fixed finger
+          ([(32.2,37.1),(28.5,43),(23,47),(24.2,41.5),(25.5,36.1)],7.4,14.2,'team'),                          # its tip
+          ([(21.5,30.8),(24.6,30.8),(24.4,34),(20.5,38.5),(17,40.5),(18.5,34.5)],7.4,13.8,'team')]            # moving finger
     def pm(top):
         def f(n,c):
             if n[1]<-.3: return 'dark'
@@ -104,7 +104,7 @@ def build():
         base.add(lathe([(-8.2,2.2),(8.2,2.2)],'metal','x',8,(False,False)).xf(t=(0,6.26,z)))
     # ================= turret: low oval dome, a segmented tail curls up behind and holds the gun
     T=base.child('turret',TP)
-    half=[(5,12.5),(10,8),(12.4,0),(11,-7.5),(6,-11.5)]; plan=half+[(-x,z) for x,z in half[::-1]]
+    half=[(5,11.5),(10,7.5),(12.4,0),(11,-7.5),(6,-11.5)]; plan=half+[(-x,z) for x,z in half[::-1]]
     def tm(n,c):
         if n[1]<-.1: return 'dark'
         if .25<n[1]<.95 and abs(n[0])>.45: return 'team'

@@ -76,7 +76,7 @@ def build():
     # ---- engine deck behind the turret, heat in the stern
     base.add(slabon([(-38,26,-27),(-38,26,-41),(-12,26,-41),(-12,26,-27)],1.2,.6,'grille','armor2'))
     base.add(block(-26.6,-23.4,25.4,29.6,-42,-26,'armor2',.6))
-    for x in(-32,-18): base.add(block(x-5,x+5,12,13.6,-49.9,-48.6,'heat',.3,'z')); base.add(block(x-5,x+5,9,10.6,-49.9,-48.6,'heat',.3,'z'))
+    for x in(-12,12): base.add(block(x-5,x+5,12,13.6,-49.9,-48.6,'heat',.3,'z')); base.add(block(x-5,x+5,9,10.6,-49.9,-48.6,'heat',.3,'z'))
     base.add(slabon([(8.5,26,-21.5),(19.5,26,-21.5),(19.5,26,-42),(8.5,26,-42)],1.,.5,'team','armor2'))
     base.add(slabon([(22,26,-20.6),(42,26,-20.6),(42,26,-23.4),(22,26,-23.4)],1.,.5,'armor2'))
     # turret ring

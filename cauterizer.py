@@ -19,23 +19,23 @@ def build():
         if abs(n[0])>.6: return 'armor2'
         if abs(n[2])>.8: return 'armor2'
         return 'armor'
-    S=[sec(26.5,(7,8),(10,9.5),(10,16),(6,18.5)),sec(19,(8,6.5),(11.5,8.5),(11.5,19),(7.5,21)),
-       sec(4,(9,6.5),(14,8.5),(14,18.4),(10,19.6)),sec(-19,(9,6.5),(14,8.5),(14,18.4),(10,19.6)),
-       sec(-26,(8,6.5),(11.5,8.5),(11.5,19),(7.5,20.5)),sec(-29.5,(7,8),(10,9.5),(10,16.5),(6,18.5))]
+    S=[sec(26.5,(7,8),(10,9.5),(10,16),(6,18.5)),sec(19,(8,6.5),(11.5,8.5),(11.5,18),(7.5,19.2)),
+       sec(4,(9,6.5),(14,8.5),(14,18),(10,19.2)),sec(-19,(9,6.5),(14,8.5),(14,18),(10,19.2)),
+       sec(-26,(8,6.5),(11.5,8.5),(11.5,17.5),(7.5,18.6)),sec(-29.5,(7,8),(10,9.5),(10,16),(6,17.5))]
     base.add(loft(S,hm))
     # glacis: team chevron each side of a dark spine strip
-    g=lambda x,z:np.array([x,18.5+(26.5-z)/7.5*2.5 if z>19 else 21-(19-z)/15*1.4,z])
+    g=lambda x,z:np.array([x,18.5+(26.5-z)/7.5*.7 if z>19 else 19.2,z])
     base.both(slabon([g(2,25.5),g(6.4,25.5),g(9.2,19.5),g(2,19.5)][::-1],.9,.45,'team','armor'))
-    base.both(slabon([g(2.2,18.6),g(9.6,18.6),g(11.2,12),g(2.2,12)][::-1],.9,.45,'team','armor'))
+    base.both(slabon([g(2.2,18.6),g(9.6,18.6),g(11.2,14.2),g(2.2,14.2)][::-1],.9,.45,'team','armor'))
     base.both(block(4.4,8.4,11,12.6,26.2,27.3,'glow',.35,'x'))
     # engine deck behind the turret: radiator grille and heat slits in the stern
-    base.both(slabon([(2.2,19.9,-22),(8.6,19.9,-22),(8,19.9,-26.3),(2.2,19.9,-26.3)],.9,.45,'grille','armor2'))
+    base.both(slabon([(2.2,18.94,-22),(8.6,18.94,-22),(8,18.6,-25.8),(2.2,18.6,-25.8)],.9,.45,'grille','armor2'))
     base.both(block(3,8,12,13.4,-30.1,-29,'heat',.3,'x'))
     # turret ring
     base.add(lathe([(19,15.4),(19.7,15.4),(20,14.6)],['metal','amber'],n=28,caps=(False,True)).xf(t=(0,0,TZ)))
     # ---------------- forks and fenders round the big centre wheels
     def fender(zc,r):
-        sz=np.sign(zc); th=np.radians(np.linspace(80,196,9)) if sz>0 else np.radians(np.linspace(-16,100,9))
+        sz=np.sign(zc); th=np.radians(np.linspace(80,196,9)) if sz>0 else np.radians(np.linspace(54,158,9))
         o=[(zc+(r+3.6)*np.cos(t),r+(r+3.6)*np.sin(t)) for t in th]; i=[(zc+(r+1.4)*np.cos(t),r+(r+1.4)*np.sin(t)) for t in th[::-1]]
         def fm(n,c):
             if n[1]<-.3: return 'dark'
@@ -96,12 +96,12 @@ def build():
     # ================= turret: drum, crossbar, two finned yoke cheeks
     T=base.child('turret',(0,TY,TZ)); BY=15.8; BZ=3.
     T.add(lathe([(-1,14.4),(.9,14.4),(1.5,12.6)],['dark','armor'],n=20,caps=(False,True),smooth=False))
-    T.add(block(-18.6,18.6,-.6,1.7,-5,10,lambda n,c:'dark' if n[1]<-.3 else ('team' if n[1]>.5 else 'armor2'),.8,'x'))
-    cheek=stack([(-5,-.6),(10,-.6),(10,BY+1),(6.4,BY+5.2),(-.4,BY+5.2),(-5,BY-2)],[(14.6,.4),(15.3,0),(17.9,0),(18.6,.7)],
+    T.add(block(-18.6,18.6,-.6,1.7,-3.5,8.5,lambda n,c:'dark' if n[1]<-.3 else ('team' if n[1]>.5 else 'armor2'),.8,'x'))
+    cheek=stack([(-3.5,-.6),(8.5,-.6),(8.5,BY+1),(6,BY+5),(0,BY+5),(-3.5,BY-2)],[(14.6,.4),(15.3,0),(17.9,0),(18.6,.7)],
                 lambda n,c:'team' if n[1]>.5 else ('armor' if abs(n[0])>.5 else 'armor2'),'x')
     T.both(cheek)
     T.both(lathe([(18.4,3.6),(19.6,3.6),(20.1,2.4)],['amber','metal'],'x',12,(False,True)).xf(t=(0,BY,BZ)))
-    for k in range(3): T.both(box(18.4,20.4,2+k*3.4,3.4+k*3.4,-4,1.5,'heatgrille',('-x',)))
+    for k in range(3): T.both(box(18.4,20.2,2+k*3.4,3.4+k*3.4,-3,1.5,'heatgrille',('-x',)))
     # ================= barrel: the big emitter dish, deep dark reflector, red core, short spike and a ring of vanes
     B=T.child('barrel1',(0,BY,BZ))
     B.add(lathe([(-8.4,5.6),(-6.8,9.8),(-3,12.8),(1.2,13.5),(2.8,13.5),(2.8,12.2),(1.2,11.2),(-1.4,8.6),(-3.8,5.2)],

@@ -194,11 +194,13 @@ def paint(L,S,decals,ao,seed=0,dirt_top=26):
         tilt=np.zeros(shp+(2,)); edge=np.zeros(shp)
         if i.kind=='flat':
             P=i.o+(s+i.lo[0])[...,None]*i.u+(t+i.lo[1])[...,None]*i.v; N=i.n
-            E=[]
+            E=[]; ed=np.roll(i.poly,-1,0)-i.poly; ed=ed[np.hypot(*ed.T)>1e-4]; en=np.roll(ed,-1,0); conc=((ed[:,0]*en[:,1]-ed[:,1]*en[:,0])/(np.hypot(*ed.T)*np.hypot(*en.T))).min()<-.03
             for p,q,(nb,cv) in zip(i.poly,np.roll(i.poly,-1,0),i.nb):
                 e=q-p; ln=np.linalg.norm(e)
                 if ln<1e-4: continue
-                e=e/ln; dd=(t-p[1])*e[0]-(s-p[0])*e[1]; E.append(dd)
+                e=e/ln; dd=(t-p[1])*e[0]-(s-p[0])*e[1]
+                if conc: al=np.clip((s-p[0])*e[0]+(t-p[1])*e[1],0,ln); dd=np.hypot(s-p[0]-al*e[0],t-p[1]-al*e[1])   # L-shaped plate: distance to the edge itself, not to its endless line
+                E.append(dd)
                 if cv:
                     w=max(min(.42,min(i.size)*.22),.9/i.d); hn=nrm(N+nb); k=(1-sm(0,1,np.clip(dd/w,0,1)))*(1 if cv>0 else .6)
                     along=(s-p[0])*e[0]+(t-p[1])*e[1]; k=k*((along>-w)&(along<ln+w))

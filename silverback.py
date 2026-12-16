@@ -106,15 +106,15 @@ def build():
     # hip plates
     base.both(slabon([(36,39,-52),(58,39,-52),(58,39,-71),(36,39,-71)][::-1],1.,.5,'armor2'))
     # ================= shoulders: wide team pauldrons outboard of the front of the nacelles
-    PP=ccw([(57,-36),(77,-6),(77,38),(68,57),(57,62)])
+    PP=ccw([(57,-24),(77,2),(77,46),(57,72)])
     def pm(n,c):
         if n[1]<-.3: return 'dark'
         if n[1]>.95: return 'armor'
         if n[1]>.3: return 'team'
         return 'armor2'
-    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33,[8,10,9,5,0])],pm,'y'))
-    for z in(48,51.5): base.both(block(68,72,15,16.6,z,z+1.6,'glow',.3,'x').xf(rot('y',-22),(22,0,-23)))
-    base.both(slabon([(77,13,0),(77,13,34),(77,20.5,34),(77,20.5,0)],1.,.5,'armor2'))
+    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33,[8,10,9,0])],pm,'y'))
+    base.both(slabon([(77,13,6),(77,13,40),(77,20.5,40),(77,20.5,6)],1.,.5,'armor2'))
+    base.both(box(77,77.9,16,17.6,42,45,'glow',('-x',)))
     # yokes: the shoulders reach across the gap to the hull
     base.both(stack([(-10,12),(44,12),(44,28),(40,31),(-6,31),(-10,27)],[(27.5,0),(34,0)],lambda n,c:'dark' if n[1]<-.3 else 'armor2','x',(False,False)))
     # hip struts across the gap, amber joints
