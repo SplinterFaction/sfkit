@@ -11,4 +11,4 @@ for a in "$@"; do n=${a%%:*}; s=${a##*:}; b=~/sfkit/build/$n
   grep -q "${n}_normal.dds" "$d" || { echo "normaltex not set in $d"; exit 1; }
   F+=("Objects3D/$s.s3o" UnitTextures/${n}_1.dds UnitTextures/${n}_2.dds UnitTextures/${n}_normal.dds "$d"); done
 git add -- "${F[@]}"; git commit -q -m "$msg" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -- "${F[@]}" || true
-git push -q -u origin loz-remodel; git status -sb | head -4; git log --oneline -1
+"/mnt/c/program files/git/cmd/git.exe" push -q -u origin loz-remodel; git status -sb | head -4; git log --oneline -1
