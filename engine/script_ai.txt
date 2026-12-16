@@ -1,0 +1,16 @@
+[GAME]
+{
+	GameType=SFHead 1;
+	MapName=Altair_Crossing_V4.1;
+	IsHost=1;
+	MyPlayerName=Tester;
+	StartPosType=0;
+	[MODOPTIONS] { skipfactionchooser=1; skipplacement=1; ai_neverstall=enabled; }
+	[PLAYER0] { Name=Tester; Team=0; IsFromDemo=0; Spectator=1; }
+	[AI0] { Name=Bot A; ShortName=SimpleAI; Team=0; Host=0; }
+	[AI1] { Name=Bot B; ShortName=SimpleAI; Team=1; Host=0; }
+	[TEAM0] { TeamLeader=0; AllyTeam=0; RGBColor=0.2 0.5 1; Side=Federation of Kala; }
+	[TEAM1] { TeamLeader=0; AllyTeam=1; RGBColor=1 0.2 0.2; Side=Loz Alliance; }
+	[ALLYTEAM0] { NumAllies=0; }
+	[ALLYTEAM1] { NumAllies=0; }
+}

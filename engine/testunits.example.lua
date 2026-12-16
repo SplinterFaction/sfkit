@@ -1,0 +1,10 @@
+return { bld=true, 
+{'fedmetalextractor_up1',-450,'-',350,42},
+{'fedmetalextractor_up2',-340,'-',350,42},
+{'fedmetalextractor_up3',-230,'-',350,42},
+{'fedmetalextractor_up4',-120,'-',350,42},
+{'lozmetalextractor_up1',90,'-',350,42},
+{'lozmetalextractor_up2',200,'-',350,42},
+{'lozmetalextractor_up3',310,'-',350,42},
+{'lozmetalextractor_up4',420,'-',350,42},
+}

@@ -1,0 +1,14 @@
+[GAME]
+{
+	GameType=SFMammoth 1;
+	MapName=Altair_Crossing_V4.1;
+	IsHost=1;
+	MyPlayerName=Tester;
+	StartPosType=0;
+	[MODOPTIONS] { skipfactionchooser=1; skipplacement=1; }
+	[PLAYER0] { Name=Tester; Team=0; IsFromDemo=0; Spectator=0; }
+	[TEAM0] { TeamLeader=0; AllyTeam=0; RGBColor=0.2 0.5 1; Side=Loz Alliance; }
+	[TEAM1] { TeamLeader=0; AllyTeam=1; RGBColor=1 0.2 0.2; Side=Loz Alliance; }
+	[ALLYTEAM0] { NumAllies=0; }
+	[ALLYTEAM1] { NumAllies=0; }
+}

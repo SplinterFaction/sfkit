@@ -3,3 +3,4 @@ out/
 lib/
 __pycache__/
 *.blend1
+crashlog.txt
