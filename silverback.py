@@ -53,19 +53,19 @@ def build():
         if n[1]>.75: return 'armor'
         if n[1]>.3: return 'armor' if n[2]<.3 else 'armor2'
         return 'armor2'
-    B=[sec(-3,(4,24),(4,25.5),(1.5,27)),sec(-11,(11,24),(11,29.5),(8.5,32)),sec(-19,(17.5,24),(17.5,35.5),(15,38)),
-       sec(-28,(25,24),(25,38.5),(22.5,41)),sec(-35,(29.5,24),(29.5,39),(26.5,41.5)),sec(-68,(29.5,24),(29.5,39.5),(26.5,42)),
+    B=[sec(-3,(4,24),(4,25.5),(1.5,27)),sec(-11,(11,24),(11,29.5),(8.5,32)),sec(-19,(17.5,24),(17.5,34.5),(15,36.5)),
+       sec(-28,(24,24),(24,38.5),(21.5,41)),sec(-35,(29.5,24),(29.5,39),(26.5,41.5)),sec(-68,(29.5,24),(29.5,39.5),(26.5,42)),
        sec(-80,(26,24),(26,37.5),(23,40)),sec(-91,(19,22),(19,28),(15,31))]
     base.add(loft(B,bm))
     # silver saddle: big light plate framed in team colour, behind and under the turret
     ys=lambda z:41.5+(z+35)/-33*.5
-    base.both(slabon([(4,ys(-36),-36),(26,ys(-36),-36),(26,ys(-67),-67),(4,ys(-67),-67)][::-1],.7,.4,'team','armor2'))
-    base.both(slabon([(6,ys(-38),-38),(24,ys(-38),-38),(24,ys(-65),-65),(6,ys(-65),-65)][::-1],1.5,.7,'armor','armor2'))
-    base.add(block(-2.5,2.5,41,43.4,-67,-36,'armor2',.6))           # spine
+    base.both(slabon([(4,ys(-42),-42),(26,ys(-42),-42),(26,ys(-67),-67),(4,ys(-67),-67)][::-1],.7,.4,'team','armor2'))
+    base.both(slabon([(6,ys(-44),-44),(24,ys(-44),-44),(24,ys(-65),-65),(6,ys(-65),-65)][::-1],1.5,.7,'armor','armor2'))
+    base.add(block(-2.5,2.5,41,43.4,-67,-42,'armor2',.6))           # spine
     # chevron ridge plates rising to the turret
     def rp(x,z):
         # point on the ramp's top surface between sections
-        zz=[-3,-11,-19,-28,-35]; yy=[27,32,38,41,41.5]
+        zz=[-3,-11,-19,-28,-35]; yy=[27,32,36.5,41,41.5]
         return np.array([x,np.interp(-z,[-v for v in zz],yy),z])
     base.both(slabon([rp(2.5,-6),rp(5.5,-8.5),rp(14,-22),rp(2.5,-22)][::-1],1.,.5,'team','armor2'))
     # rear: engine grilles, heat vents, exhaust stacks above the turret's reach
@@ -103,6 +103,14 @@ def build():
     base.both(slabon([(35,33,24),(45,33,24),(45,33,45),(35,33,45)][::-1],.8,.4,'armor2'))
     for x in(38,56): base.both(block(x-2.4,x+2.4,23,25,90.6,91.9,'glow',.35,'x'))
     for x in(39,55): base.both(block(x-2.4,x+2.4,29,30.6,-90.9,-89.8,'heat',.3,'x'))
+    # railings along the fist tops, ladders on the hips
+    ft=lambda z:np.interp(z,[54,64,79,88],[35,37.5,34.5,28.5])
+    for x in(35.6,58.4):
+        zs=[57,65,73,81]
+        for z in zs: base.both(box(x-.35,x+.35,ft(z)-.5,ft(z)+3.6,z-.35,z+.35,'metal',('-y',)))
+        for z0,z1 in zip(zs,zs[1:]): base.both(beam((x,ft(z0)+3.3,z0),(x,ft(z1)+3.3,z1),.6,.6,'metal'))
+    for k in range(7): base.both(box(62.2,63.1,12.5+k*2.7,13.2+k*2.7,-75,-69,'metal',('-x',)))
+    for z in(-75.4,-68.6): base.both(box(62.2,63.3,11,32,z-.45,z+.45,'metal',('-x',)))
     # hip plates
     base.both(slabon([(36,39,-52),(58,39,-52),(58,39,-71),(36,39,-71)][::-1],1.,.5,'armor2'))
     # ================= shoulders: wide team pauldrons outboard of the front of the nacelles
@@ -148,10 +156,10 @@ def build():
         return 'armor2'
     T.both(stack(CH,[(10.8,.8),(11.6,0),(25,0),(26.8,1.8)],cm,'x'))
     # bustle behind the breech, capacitor banks on it
-    T.add(stack([(-10.8,-25),(10.8,-25),(10.8,-32),(-10.8,-32)],[(12.4,0),(20,0),(21.5,1)],lambda n,c:'armor2' if n[1]<.5 else 'grille','y',(False,True)))
+    T.add(stack([(-10.8,-27),(10.8,-27),(10.8,-33.5),(-10.8,-33.5)],[(12.4,0),(20,0),(21.5,1)],lambda n,c:'armor2' if n[1]<.5 else 'grille','y',(False,True)))
     cap=lathe([(-9,2.3),(-8.4,2.6),(-6,2.6),(-6,2.1),(-5,2.1),(-5,2.6),(-1,2.6),(-1,2.1),(0,2.1),(0,2.6),(4,2.6),(4.6,2.2)],
               ['metal','armor2','metal','glow','metal','armor2','metal','glow','metal','armor2','metal'],'x',10)
-    T.add(cap,[(0,24,-27),(0,24,-31.5)])
+    T.add(cap,[(0,24,-29.4),(0,24,-32.4)])
     # cheek-top details: capacitor tubes, hatch, sensor, railing, aerials
     tube=lathe([(-25,2.1),(-24,2.6),(-11,2.6),(-10,2.1)],['metal','armor2','metal'],'z',10)
     for x in(15,21.2): T.both(tube.xf(t=(x,29.4,0)))
@@ -179,19 +187,19 @@ def build():
     cl=stack([(-9.6,-7.4),(9.6,-7.4),(12.6,-4.4),(12.6,4.6),(9.6,7.6),(-9.6,7.6),(-12.6,4.6),(-12.6,-4.4)],[(0,.9),(.9,0),(3.8,0),(4.7,.9)],
              lambda n,c:'team' if n[1]>.3 else ('line' if abs(n[0])>.6 else 'armor2'),'z')
     G.add(cl,[(0,0,z) for z in(37,49,61,73)])
-    pk=block(8.6,11.4,-3.5,3.5,22,40,lambda n,c:'armor2',.6)
-    G.both(pk); G.both(box(11.3,11.6,-1.2,1.2,24,38,'glow',('-x',)))
+    pk=block(8.6,11.4,-3.5,3.5,42.4,48.4,'armor2',.5)
+    G.both(pk); G.both(box(11.3,11.6,-1.2,1.2,43.4,47.4,'glow',('-x',)))
     mz=stack([(2.3,-4.6),(7.6,-4.6),(9.2,-2.8),(9.2,3),(7.4,5),(2.3,5)],[(80,.8),(81.5,0),(86,0),(88,0),(92,[0,1.2,2.2,2,1.6,0])],
              lambda n,c:'armor2' if c[2]>88 else 'amber' if c[2]>85.9 else 'armor','z')
     G.both(mz)
     G.child('heavyrailfirepoint1',(0,0,91.3))
     # ================= medium railguns on the shoulders
     def rt():
-        return [stack(ccw([(-5.5,8.5),(5.5,8.5),(9.2,4),(9.2,-5),(6,-9.5),(-6,-9.5),(-9.2,-5),(-9.2,4)]),[(.8,1),(1.8,0),(4,0),(5,1)],
+        return [stack(ccw([(-5.5,8.5),(5.5,8.5),(9.2,4),(9.2,-5),(6,-9.5),(-6,-9.5),(-9.2,-5),(-9.2,4)]),[(.8,1),(1.6,0),(2.2,0),(2.8,.8)],
                       lambda n,c:'team' if n[1]>.5 else 'armor2','y',(False,True)),
-                block(-8.6,-5,4.6,10.6,-6.5,4.5,lambda n,c:'team' if n[1]>.5 else 'armor2',.7,'x'),
-                block(5,8.6,4.6,10.6,-6.5,4.5,lambda n,c:'team' if n[1]>.5 else 'armor2',.7,'x'),
-                block(-4,4,4.6,7,-9,-5,'armor2',.5)]
+                block(-8.6,-5,1.6,10.6,-6.5,4.5,lambda n,c:'team' if n[1]>.5 else 'armor2',.7,'x'),
+                block(5,8.6,1.6,10.6,-6.5,4.5,lambda n,c:'team' if n[1]>.5 else 'armor2',.7,'x'),
+                block(-4,4,2,5.5,-12.5,-9.6,'armor2',.5)]
     def rb():
         L=[loft([[(x,y,z) for x,y in pts] for z,pts in((-7,((-3.4,-2.4),(3.4,-2.4),(4.5,-1),(4.5,2.6),(3.2,3.8),(-3.2,3.8),(-4.5,2.6),(-4.5,-1))),
                                                          (-4,((-3.4,-3.8),(3.4,-3.8),(4.5,-2.6),(4.5,2.6),(3.2,3.8),(-3.2,3.8),(-4.5,2.6),(-4.5,-2.6))),
@@ -214,16 +222,16 @@ def build():
         for p in RB: b.add(p)
     # ================= shield emitter: a low cyan dome in a well in the chest, under the main barrel
     E=base.child('emitter',(0,23.7,7.4))
-    E.add(lathe([(0,10.5),(2.3,10.5),(2.9,9.6),(2.9,8.2)],['dark','metal','metal'],n=20,caps=(False,False)))
-    E.add(lathe([(2,8.2),(2.9,7.6),(3.3,5.6),(3.55,2.8),(3.6,0)],['metal','glowC','glowC','glowC'],n=20,caps=(False,False)))
+    E.add(lathe([(0,7.8),(2.3,7.8),(2.9,7.2),(2.9,6.2)],['dark','metal','metal'],n=20,caps=(False,False)))
+    E.add(lathe([(2,6.2),(2.9,5.6),(3.3,4.2),(3.55,2.2),(3.6,0)],['metal','glowC','glowC','glowC'],n=20,caps=(False,False)))
     for a in(0,90,180,270):
-        E.add(block(-1,1,2.2,3.3,-10.2,-7.2,'armor2',.35).xf(rot('y',a)))
+        E.add(block(-.9,.9,2.2,3.3,-7.6,-5.6,'armor2',.3).xf(rot('y',a)))
     E.child('emitterfirepoint1',(0,14.7,0))
     # ================= burning laser in a ball mount at the front of the chest; only the barrel turns
     F=base.child('flameturret1',(0,24.3,22.4))
-    F.add(lathe([(0,9.6),(1.6,9.6),(2.6,8.4),(3.2,6.2)],['dark','armor2','armor2'],n=20,caps=(False,True)))
+    F.add(lathe([(0,7),(1.6,7),(2.6,6.5),(3.2,5.9),(1.9,5.6)],['dark','armor2','armor2','dark'],n=20,caps=(False,False)))
     FB=F.child('flamebarrel1',(0,7.3,0))
-    R=5.8; prof=[(R*np.cos(t),R*np.sin(t)) for t in np.linspace(np.pi,0,9)]
+    R=5.5; prof=[(R*np.cos(t),R*np.sin(t)) for t in np.linspace(np.pi,0,9)]
     FB.add(lathe(prof,'armor','z',16,(False,False)))
     FB.add(lathe([(3.6,2.1),(4.8,3),(6.2,3),(6.2,2.6),(16,2.6),(16,3.1),(18.6,3.1),(18.6,2.6),(19.6,2.6),(19.6,3.1),(22.6,3.1),(23.6,2.3),(23.2,1.3)],
                  ['armor2','armor2','metal','metal','glowO','metal','dark','metal','dark','armor2','glowO','glowO'],'z',12,(False,True)))

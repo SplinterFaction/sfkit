@@ -34,14 +34,13 @@ def build():
     for zc in(ZF,ZR): base.both(arm(zc))
     # knuckles holding the wheels, fenders over the inboard top quarter of each wheel
     def fender(zc):
-        sz=np.sign(zc); th=np.radians(np.linspace(78,204,9)) if sz>0 else np.radians(np.linspace(-24,102,9))
+        sz=np.sign(zc); th=np.radians(np.linspace(104,192,6)) if sz>0 else np.radians(np.linspace(-12,76,6))
         o=[(zc+15.2*np.cos(t),R+15.2*np.sin(t)) for t in th]; i=[(zc+12.8*np.cos(t),R+12.8*np.sin(t)) for t in th[::-1]]
         def fm(n,c):
             if n[1]<-.3: return 'dark'
             if abs(n[0])>.8: return 'armor2'
-            if n[1]>.75: return 'armor'
-            return 'team' if n[2]*sz<0 else 'armor'
-        return stack(o+i,[(KX-3.2,.6),(KX-2.6,0),(WX+WW+.4,0),(WX+WW+1.2,.7)],fm,'x')
+            return 'team'
+        return stack(o+i,[(KX-3.2,.6),(KX-2.6,0),(WX+WW*.35,0),(WX+WW*.35+.8,.7)],fm,'x')
     for zc in(ZF,ZR):
         base.both(block(KX-3.6,KX+2.2,3.5,19,zc-6,zc+6,lambda n,c:'dark' if n[1]<-.3 else 'armor2',1.4,'x'))
         base.both(fender(zc))
@@ -98,8 +97,8 @@ def build():
     # ================= barrel: the emitter dish, deep reflector, glowing core, focus spike on three vanes
     B=T.child('barrel1',(0,BY,0))
     def dm(n,c): return 'armor2'
-    B.add(lathe([(-8,4.6),(-6.6,8.6),(-3,12.2),(1.6,13.2),(3.4,13.2),(3.4,11.6),(1.4,10.6),(-1.2,8),(-3.4,5)],
-                ['armor2','armor','armor','team','armor2','glowO','dark','dark'],'z',20,(True,True),smooth=False))
+    B.add(lathe([(-8,4.6),(-6.6,8.6),(-3.8,11.5),(-1.4,12.5),(1.6,13.2),(3.4,13.2),(3.4,11.6),(1.4,10.6),(-1.2,8),(-3.4,5)],
+                ['armor2','armor','glowO','team','team','armor2','glowO','dark','dark'],'z',20,(True,True),smooth=False))
     B.add(lathe([(-3.6,4.6),(-1,4.4),(1.6,3.2),(2.8,0)],'glowO','z',12,(False,False)))
     # trunnion pins
     B.both(lathe([(11.8,2.2),(14.4,2.2)],['metal'],'x',10,(False,True)))

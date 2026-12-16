@@ -95,17 +95,17 @@ def build():
     base.child('dirt',E(0,0,-29.3))
     # ================= turret: drum, crossbar, two finned yoke cheeks
     T=base.child('turret',(0,TY,TZ)); BY=15.8; BZ=3.
-    T.add(lathe([(-1,14.4),(.9,14.4),(1.5,12.6)],['dark','armor'],n=20,caps=(False,True),smooth=False))
-    T.add(block(-18.6,18.6,-.6,1.7,-3.5,8.5,lambda n,c:'dark' if n[1]<-.3 else ('team' if n[1]>.5 else 'armor2'),.8,'x'))
-    cheek=stack([(-3.5,-.6),(8.5,-.6),(8.5,BY+1),(6,BY+5),(0,BY+5),(-3.5,BY-2)],[(14.6,.4),(15.3,0),(17.9,0),(18.6,.7)],
+    T.add(lathe([(.1,14.4),(1.,14.4),(1.5,12.6)],['dark','armor'],n=20,caps=(False,True),smooth=False))
+    T.add(block(-18.6,18.6,.1,1.7,-3.5,8.5,lambda n,c:'dark' if n[1]<-.3 else ('team' if n[1]>.5 else 'armor2'),.8,'x'))
+    cheek=stack([(-3.5,.1),(8.5,.1),(8.5,BY+1),(6,BY+5),(0,BY+5),(-3.5,BY-2)],[(14.6,.4),(15.3,0),(17.9,0),(18.6,.7)],
                 lambda n,c:'team' if n[1]>.5 else ('armor' if abs(n[0])>.5 else 'armor2'),'x')
     T.both(cheek)
     T.both(lathe([(18.4,3.6),(19.6,3.6),(20.1,2.4)],['amber','metal'],'x',12,(False,True)).xf(t=(0,BY,BZ)))
     for k in range(3): T.both(box(18.4,20.2,2+k*3.4,3.4+k*3.4,-3,1.5,'heatgrille',('-x',)))
     # ================= barrel: the big emitter dish, deep dark reflector, red core, short spike and a ring of vanes
     B=T.child('barrel1',(0,BY,BZ))
-    B.add(lathe([(-8.4,5.6),(-6.8,9.8),(-3,12.8),(1.2,13.5),(2.8,13.5),(2.8,12.2),(1.2,11.2),(-1.4,8.6),(-3.8,5.2)],
-                ['armor2','armor','armor','team','armor2','glowR','dark','dark'],'z',24,(True,True),smooth=False))
+    B.add(lathe([(-8.4,5.6),(-6.8,9.8),(-4,12),(-1.4,13),(1.2,13.5),(2.8,13.5),(2.8,12.2),(1.2,11.2),(-1.4,8.6),(-3.8,5.2)],
+                ['armor2','armor','glowR','team','team','armor2','glowR','dark','dark'],'z',24,(True,True),smooth=False))
     B.add(lathe([(-4.1,5),(-1.6,4.7),(1,3.4),(2.4,0)],'glowR','z',12,(False,False)))
     B.both(lathe([(12.4,2.6),(15.4,2.6)],['metal'],'x',10,(False,True)))
     B.add(block(-5,5,-5,5,-12,-7.6,lambda n,c:'heatgrille' if n[2]<-.8 else 'armor2',1.,'z'))
@@ -118,4 +118,4 @@ def build():
     F,U=(0,0,1),(0,1,0)
     d('text','base',(38,21.5,-22),U,F,7,5.5,False,text='63'); d('text','base',(-38,21.5,-22),U,F,7,5.5,False,text='63')
     d('vent','base',(0,21.3,-14.5),U,F,0,0,False) if False else None
-    return dict(root=base,decals=D,name='lozcauterizer',radius=31.,height=20.,mid=(0,13.,0),scale=SC,dirt_top=10)
+    return dict(root=base,decals=D,name='lozcauterizer',radius=31.,height=29.5,mid=(0,13.,0),scale=SC,dirt_top=10)

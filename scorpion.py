@@ -139,4 +139,4 @@ def build():
     d('text','base',(0,AT-.6,-33.6),U,F,10,6,False,text='81')
     d('vent','turret',(0,6.6,3.5),U,F,7,4.5,False)
     yt=sum(TP)*0+1
-    return dict(root=base,decals=D,name='lozscorpion',radius=15.043062210083008,height=12.,mid=(-0.0,3.764287233352661,0.0),scale=K,dirt_top=8)
+    return dict(root=base,decals=D,name='lozscorpion',radius=15.043062210083008,height=15.8,mid=(-0.0,3.764287233352661,0.0),scale=K,dirt_top=8)
