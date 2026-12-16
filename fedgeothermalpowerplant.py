@@ -13,6 +13,9 @@ def build():
         for s in(1,-1): R(blade([(52,5),(55,18),(54,34),(49,48)],[8,9,7,2],[2.8,2.6,2.2,1.4],'armor','armor2','armor2',.6).xf(Y(s*40)))
         for p in pipe([(0,40,33),(0,40,22),(0,30,13),(0,8,13)],3,'metal',8,(False,False),'amber'): R(p)                        # steam line into the vent
         R(block(-5,5,5,12,59,66,'armor2',1)); R(block(-3.6,3.6,7,10,65.4,66.4,'glowO',.3))
+    for a in(60,180,300):                                                                                 # heat exchangers over the hot rock
+        base.add(block(-8,8,4.5,10,32,46,lambda n,q:'heatgrille' if n[1]>.8 else 'armor2',1).xf(Y(a)))
+        base.add(block(-9.5,9.5,4.5,8,46,49,'armor2',.8).xf(Y(a)))
     for p in core(8,76,6,'heat',12,'dark',6,.75): base.add(p)                                            # heat column from the vent
     for p in around(3,blade([(9,6),(15,26),(12.5,56),(9,82)],[3,3.6,3,2.4],2.2,'armor','dark','armor2',.5),60): base.add(p)
     base.add(lathe([(82,8.6),(85,13),(89,13),(91,10),(91,6)],['armor2','team','armor2','dark'],n=16,caps=(False,False),smooth=False)); base.add(lathe([(90.8,6),(89,0)],['glowO'],n=16,caps=(False,False)))

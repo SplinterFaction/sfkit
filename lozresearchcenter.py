@@ -13,7 +13,7 @@ def build():
     # lab body: raised hex on legs, team carapace roof, purple slit lights
     base.add(stack(hexa(21.,False),[(7.,1.4),(8.4,0),(14.,0),(15.,.8),(19.,7.),(20.,8.4)],
         lambda n,p:'dark' if n[1]<-.3 else('team' if .3<n[1]<.97 else 'armor2'),caps=(True,True)))
-    for k in range(6): base.add(box(-4.,4.,10.,11.6,-.4,.4,'glowP').xf(t=(0,0,18.3)).xf(Y(k*60+30)) if False else box(-4.,4.,10.,11.6,17.9,18.5,'glowP').xf(Y(k*60+30)))
+    for k in range(6): base.add(box(-4.,4.,10.,11.6,17.9,18.5,'glowP').xf(Y(k*60+30)))
     base.add(lathe([(2.6,5.),(7.4,4.)],['metal'],n=6,phase=0,caps=(False,False),smooth=False))      # vent riser
     for a in(60,180,300):
         for p in claw(16.,42.,12.,6.,'armor','armor'): base.add(p.xf(Y(a)))
@@ -27,8 +27,8 @@ def build():
     s.add(blade([(-5.,2.),(0.,6.),(6.,6.4),(10.,3.4)],[5.,5.6,4.4,2.],[3.,4.,3.,2.],'team','armor2','armor',.6))   # head carapace
     s.add(lathe([(-.6,4.2),(0.,4.2),(1.2,3.4),(1.6,1.6)],['armor2','glowP','glowP'],'z',10,(False,True)).xf(rot('x',-28),(0,6.6,9.)))  # eye
     for x in(-1,1):
-        s.add(blade([(2.,7.),(0.,13.),(-4.,18.),(-10.,20.4)],[.9,.8,.7,.5],.9,'armor','dark','armor2',.25).xf(rot('z',x*-14)))
-        s.add(lathe([(0.,.9),(1.6,.9)],['glowP'],'z',6).xf(t=(x*-20.4*np.sin(np.radians(14))*0+0,0,0)) if False else None
+        s.add(blade([(2.,7.),(0.,13.),(-4.,18.),(-10.,20.4)],[.9,.8,.7,.5],.9,'armor','dark','armor2',.25).xf(t=(x*2.,0,0)).xf(rot('z',x*-14)))
+        R=rot('z',x*-14); s.add(lathe([(-1.,1.),(1.,1.),(1.6,.4)],['glowP','glowP'],'z',6,(True,True)).xf(R,R@np.array([x*2.,20.4,-10.])))
     base.child('sfxpoint1',(0,40.,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozresearchcenter',radius=49.,height=48.,mid=(0,9.,0),scale=SC,dirt_top=10)

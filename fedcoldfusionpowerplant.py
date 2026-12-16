@@ -28,7 +28,7 @@ def build():
     base.add(lathe([(95.8,10),(100,11),(104,8),(106,0)],['glowG']*3,n=16,caps=(False,False)))
     r=base.child('ring1',(0,64,0)); r.add(collar(34,46,-2.6,2.6,'armor2',36,.8,top='amber'))
     for p in around(3,blade([(45,.4),(66,.4)],[6,3],3,'team','dark','armor',.6)): r.add(p)
-    for p in around(3,block(-2,2,-2.8,2.8,58,68,'glowC',.5),60): r.add(p)
+    for p in around(3,block(-2.4,2.4,-2.2,2.2,52,62,'glowC',.5)): r.add(p)
     base.child('sfxpoint1',(0,104,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='fedcoldfusionpowerplant',radius=138.,height=128.,mid=(0,44.,0),scale=SC,dirt_top=11,palette={**FED,**GLOW})

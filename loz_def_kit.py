@@ -24,3 +24,11 @@ def coil(z0,z1,r,glow,n=8,k=3,mat='metal'):
     for i in range(k):
         z=z0+(z1-z0)*(i+.5)/k; out.append(lathe([(z-.35*r,r*1.35),(z+.35*r,r*1.35)],[glow],'z',n,(False,False)))
     return out
+
+def spiderleg(hip,knee,foot,w=1.4,mat='armor2',top='team'):
+    """thin insect leg towards +z, points (y,z): hip -> knee -> foot, with a knee joint and a foot claw"""
+    H,K,F=[np.array((0,a,b),float) for a,b in(hip,knee,foot)]
+    T=lambda n,p:top if n[1]>.35 else mat
+    return [beam(H,K,w,w*1.3,T,taper=.85),beam(K+(0,.2,-.2),F+(0,1.2,0),w*.9,w*1.1,lambda n,p:'armor' if n[1]>.35 else mat,taper=.7),
+            lathe([(-w*.6,w*.75),(w*.6,w*.75)],['dark'],'x',8).xf(t=K),
+            block(-w*.5,w*.5,0,1.6,F[2]-w*.7,F[2]+w*.7,lambda n,p:'dark' if n[1]<.5 else 'armor2',w*.2)]

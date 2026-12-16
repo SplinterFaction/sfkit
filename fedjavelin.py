@@ -1,5 +1,5 @@
 """Javelin, Fed heavy anti-air missile tower: three feathered legs carry a nest bowl high up; in it a beaked head lifts two
-broad missile pods, three cells each, purple warheads."""
+open missile trays, three missiles each, purple warheads."""
 from fed_def_kit import *
 SC=.42
 def build():
@@ -19,15 +19,17 @@ def build():
     base.add(ring(6.6,.7).xf(t=(0,48.4,0)))
     T=base.child('turret1',(0,50.5,0))
     T.add(beakhouse(5.,7.,8.,-1.,6.,sl=1.,c=.8))
-    T.both(block(3.2,4.9,1.,16.4,-6.,1.,lambda n,p:'armor2' if n[1]<.5 else 'armor',.6))
+    T.both(block(2.8,4.8,1.,16.6,-6.5,2.,lambda n,p:'armor2' if n[1]<.5 else('team' if n[1]>.6 else 'armor'),.6))
     T.add(block(-3.,3.,.5,4.6,-10.4,-6.,'armor2',.6)); T.add(block(-2.2,2.2,1.4,3.6,-10.7,-10.2,'glowP',.15))
     B=T.child('barrel1',(0,14.4,-2.6))
     B.add(lathe([(-5.4,1.5),(5.4,1.5)],['metal'],'x',10))
-    pod=stack([(-6.6,-4.6),(10.,-4.6),(13.,-2.4),(13.,3.2),(10.,5.4),(-3.,5.4),(-6.6,2.6)],[(5.6,.4),(6.2,0),(15.2,0),(15.8,.5)],lambda n,p:'team' if n[1]>.5 else('armor2' if n[2]<-.3 or n[2]>.5 else 'armor'),'x')
-    B.add(pod); B.add(pod.mirror())
-    fin=blade([(-6.,1.),(4.,1.)],[3.4,2.],.8,'armor','armor2','armor2',.3).xf(rot('z',90),(16.,0,0)); B.add(fin); B.add(fin.mirror())
-    cell=tube(6.,1.25,'glowP')
-    B.add(cell,[(x,0,7.2) for x in(7.7,10.7,13.7,-7.7,-10.7,-13.7)])
-    for k,x in((1,10.7),(2,-10.7)): B.child('flare1_%d'%k,(x,0,13.5))
+    tray=block(5.6,15.8,-3.6,-1.4,-7.,8.,lambda n,p:'armor2' if n[1]<.5 else 'dark',.5)
+    wall=stack([(-7.,-3.6),(6.,-3.6),(9.,-1.),(9.,1.8),(5.,3.),(-5.,3.),(-7.,1.)],[(14.4,.3),(14.9,0),(16.2,0),(16.7,.4)],lambda n,p:'team' if n[1]>.5 or n[0]>.5 else('armor2' if n[2]<-.3 else 'armor'),'x')
+    inner=stack([(-7.,-3.6),(4.,-3.6),(6.,-1.6),(5.,1.6),(-5.,1.6),(-7.,0.)],[(4.9,.3),(5.3,0),(6.3,0),(6.7,.3)],lambda n,p:'team' if n[1]>.5 else 'armor2','x')
+    back=block(5.4,16.6,-3.6,2.8,-9.,-6.6,lambda n,p:'team' if n[1]>.5 else 'armor2',.6)
+    for q in(tray,wall,inner,back): B.add(q); B.add(q.mirror())
+    ms=missile(17.,1.1,'glowP')
+    B.add(ms,[(x,0,-6.) for x in(8.2,10.7,13.2,-8.2,-10.7,-13.2)])
+    for k,x in((1,10.7),(2,-10.7)): B.child('flare1_%d'%k,(x,0,11.4))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='fedjavelin',radius=48.4,height=83.,mid=(0,37.,0),scale=SC,dirt_top=24,palette=FED)

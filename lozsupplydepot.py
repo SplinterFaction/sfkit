@@ -34,8 +34,9 @@ def build():
     c.add(beam((0,7.6,30.),(0,-12.6,30.),.5,.5,'dark',up=(0,0,1)))                                       # cable
     for s in(-1,1): c.add(blade([(30.,-12.),(30+s*3.4,-15.),(30+s*3.,-19.6)],[.9,.9,.7],1.,'armor','dark','armor2',.25))   # grab claws
     for p in crate(6.,4.8,6.,top='team'): c.add(p.xf(t=(0,-22.2,30.)))
-    for a in(50,130,230,310):                                                          # claw feet gripping the ground at the corners
-        for p in claw(24.,40.,11.,5.6,'armor','armor'): base.add(p.xf(Y(a)))
+    for sx in(-1,1):                                                                   # claw feet gripping the ground off the corner cells
+        for sz in(-1,1):
+            for p in claw(27.,40.5,11.,5.6,'armor','armor'): base.add(p.xf(Y(sx*90),(0,0,sz*19.)))
     base.child('sfxpoint1',(0,36.,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozsupplydepot',radius=27.9,height=38.,mid=(0,17.,0),scale=SC,dirt_top=12)

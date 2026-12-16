@@ -31,6 +31,8 @@ def build():
     c.add(beam((0,8.,40.),(0,-6.,40.),.6,.6,'dark',up=(0,0,1)))
     for s in(-1,1): c.add(blade([(40.,-5.),(40+s*4.,-8.6),(40+s*3.6,-13.6)],[1.1,1.1,.8],1.2,'armor','dark','armor2',.3))
     for p in crate(7.6,6.,7.6): c.add(p.xf(t=(0,-17.6,40.)))
+    for k in range(6):                                                                 # claws gripping the ground on the six edges
+        for p in claw(50.,67.,12.,7.,'armor','armor'): base.add(p.xf(Y(k*60+30)))
     base.child('sfxpoint1',(0,64.,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozmediumsupplydepot',radius=43.,height=61.,mid=(0,16.7,0),scale=SC,dirt_top=12)

@@ -20,12 +20,14 @@ def build():
         T(lathe([(67.8,7.4),(70,7.8),(74,7),(77.5,4.8),(79,2.6)],['heatgrille','team','team','armor'],n=12,caps=(False,True),smooth=False))  # steam dome
         T(lathe([(69.8,7.85),(70.6,7.85)],['glowO'],n=12,caps=(False,False)))
         T(lathe([(78.8,1.6),(84,1.3),(84,.9)],['armor2','glowO'],n=6,caps=(False,True)))                                     # steam nozzle
+        HP=[(17,60),(13.5,70),(8.5,74),(4.2,70.5)]; HW=[4.4,4,2.8,1]; HT=[3.2,2.8,2.2,1.4]
+        put(base,mandible(HP,HW,HT,'team','dark','armor2',.5),a); put(base,cuffs(HP,HW,HT,(.35,),'amber',.7,1.),a)
         put(base,pipe([(0,8.5,11.5),(0,13.5,12.8),(0,17,15.2)],1.7,'metal',8,(False,False),'amber'),a)                          # hot pipe to the pump
         pc=base.child('pump%d'%(a//120+1),(np.sin(np.radians(a))*TR,34,np.cos(np.radians(a))*TR))
         pc.add(stack(hexa(5.3,True),[(-4,.6),(-3.2,0),(3.2,0),(4,.6)],lambda n,p:'amber' if abs(n[1])<.5 else 'armor',caps=(True,True)).xf(Y(a)))
         pc.add(lathe([(-1.2,5.45),(1.2,5.45)],['glowO'],n=6,phase=0,caps=(False,False)).xf(Y(a)))
-    for a in(60,180,300):                                                              # small capped cells between the towers
-        put(base,[p.xf(t=(0,0,23.5)) for p in capcell(8.4,11.5,7,'glowO',3.5)],a)
+    for a in(60,180,300):                                                              # open heat cells between the towers
+        put(base,[p.xf(t=(0,0,23)) for p in opencell(9,10,'glowO',3,3.5)],a)
     for k in range(6): put(base,claw(26.5,35,9,4.4,'armor','armor2'),30+k*60)
     base.child('sfxpoint1',(0,47.8,0))
     finish(base,D,SC)

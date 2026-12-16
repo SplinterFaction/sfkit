@@ -10,7 +10,6 @@ def build():
     base.add(lathe([(17,6.1),(19.5,6.1)],['amber'],n=12,caps=(False,False)))
     for p in pad(18.5,33.8,2.4,16): base.add(p)
     d('hazard','base',(0,36.4,-12.2),(0,1,0),(0,0,1),9,2.2,False)
-    d('text','base',(0,36.4,12),(0,1,0),(0,0,-1),7,3.6,False,text='SUP')
     strut=blade([(31,3.8),(31.6,12),(28.4,22),(22.4,29.4),(16.4,33)],[6,6.6,6,4.4,3.4],[2.4,2.2,2,1.8,1.6],'team','armor2','armor',.5)
     for a in(60,180,300): base.add(strut.xf(Y(a)))
     # crates on the front lobe

@@ -41,3 +41,9 @@ def plasma(z0,L,r,muz='glowO',coils=3,n=12):
 def tube(L,r,tip='glowP',n=8):
     """missile in its cell, nose just inside the mouth"""
     return lathe([(0,r*1.25),(L,r*1.25),(L,r*1.05),(L-.3,r),(L-r*1.6,r*.35)],['dark','metal','dark',tip],'z',n,(False,True),smooth=False)
+
+def missile(L,r,tip='glowP',body='armor',n=8):
+    """missile along +z from 0 to L: motor, body, glowing warhead; four small tail fins"""
+    m=lathe([(0,r*.7),(.3,r),(L*.18,r),(L*.2,r*1.08),(L*.26,r*1.08),(L*.28,r),(L*.74,r),(L*.76,r*.96),(L,r*.12)],['heat','dark','amber','amber','amber',body,'dark',tip],'z',n,(True,False),smooth=False)
+    f=[block(-.12,.12,r*.6,r*1.7,.3,L*.2,'dark',.06).xf(rot('z',a)) for a in(45,135,225,315)]
+    return sum(f,m)

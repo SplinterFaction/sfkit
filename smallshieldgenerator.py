@@ -8,7 +8,7 @@ def build():
     base.add(stack(hexa(4.6,False),[(12.8,0),(15.6,0),(16.6,1.2)],lambda n,c:'armor' if n[1]>.5 else 'armor2','y',(False,True)))
     base.add(lathe([(16.4,3.6),(17.4,3.4),(17.6,2.2)],['amber','glowC'],n=6,caps=(False,True),phase=0))
     for a in(0,120,240):
-        base.add(blade([(7.4,6),(10,14),(10.4,23),(9.2,31),(7.6,36.5)],[2.4,2.2,1.8,1.3,.6],[2.2,1.9,1.6,1.3,1],'team','armor2','armor',.3).xf(Y(a)))
+        base.add(blade([(7.4,6),(10,14),(10.4,23),(9.2,31),(7.6,36.5)],[3.4,3.2,2.6,1.8,.9],[2.2,1.9,1.6,1.3,1],'team','armor2','armor',.3).xf(Y(a)))
         base.add(block(-1.6,1.6,4,10.5,7,9.8,'armor2',.4).xf(Y(a)))
         for p in claw(6.5,14.6,6.4,3.4,'armor','armor2'): base.add(p.xf(Y(a+60)))
     B=base.child('ball',(0,32.5,0))

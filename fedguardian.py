@@ -1,7 +1,7 @@
 """Guardian, Fed heavy plasma battery: a low fort, four great wings spread on the diagonals like a raptor mantling its prey;
 a broad beaked gunhouse between two tall cheeks lifts a twin heavy plasma cannon on one cradle."""
 from fed_def_kit import *
-SC=.42
+SC=.6
 def build():
     base=Piece('base',(0,0,0)); D=[]; d=decal(D)
     for p in nest(4,45.,5.,45,26,.64,1.2): base.add(p)
@@ -17,17 +17,17 @@ def build():
         base.add(block(-6.,6.,4.6,8.6,36.,42.,'armor2',.7).xf(Y(a))); base.add(block(-4.4,4.4,8.4,9.,37.,41.,'grille',.3).xf(Y(a)))
     base.add(ring(14.,1.).xf(t=(0,20.2,0)))
     T=base.child('turret1',(0,21.2,0))
-    T.add(beakhouse(13.,13.,15.,-1.,6.,sl=1.6,c=1.))
-    cheek=stack([(-12.,0.),(8.,0.),(10.,4.),(6.,20.6),(1.,24.),(-6.,24.),(-12.,10.)],[(9.6,.4),(10.2,0),(12.6,0),(13.2,.5)],lambda n,p:'team' if n[1]>.6 else('armor2' if n[2]<-.3 else 'armor'),'x')
+    T.add(beakhouse(13.,13.,15.,.1,6.,sl=1.6,c=1.))
+    cheek=stack([(-12.,0.),(8.,0.),(10.,4.),(7.,17.),(2.,21.),(-6.,21.),(-12.,10.)],[(11.8,.4),(12.4,0),(14.6,0),(15.2,.5)],lambda n,p:'team' if n[1]>.6 else('armor2' if n[2]<-.3 else 'armor'),'x')
     T.add(cheek); T.add(cheek.mirror())
     T.add(block(-7.,7.,.5,9.,-17.,-11.,'armor2',.9)); T.add(block(-5.4,5.4,2.,7.4,-17.4,-16.8,'heat',.2))
     T.both(block(9.,13.,1.,5.,-13.,-6.,'armor2',.6))
     B=T.child('barrel1',(0,16.9,0))
-    B.add(lathe([(-10.,2.6),(10.,2.6)],['metal'],'x',12))
-    cr=stack([(-7.,-5.),(5.,-5.),(9.,-2.),(9.,4.),(6.,6.4),(-4.,6.4),(-7.,3.)],[(-9.,.5),(-8.4,0),(8.4,0),(9.,.5)],lambda n,p:'team' if n[1]>.6 else('armor2' if n[2]<-.3 else 'armor'),'x')
-    B.add(cr); B.add(block(-1.6,1.6,6.,8.2,-4.,6.,'armor',.5))
-    G=plasma(-2.,36.,1.9,'glowO',3)
-    for k,x in((1,4.2),(2,-4.2)):
-        S=B.child('slide1_%d'%k,(x,2.4,6.)); S.add(G); S.child('flare1_%d'%k,(0,0,34.4))
+    B.add(lathe([(-12.,2.8),(12.,2.8)],['metal'],'x',12))
+    cr=stack([(-8.,-5.6),(6.,-5.6),(12.,-2.),(12.,5.),(8.,8.2),(-4.,8.2),(-8.,4.)],[(-11.4,.5),(-10.8,0),(10.8,0),(11.4,.5)],lambda n,p:'team' if n[1]>.6 else('armor2' if n[2]<-.3 else 'armor'),'x')
+    B.add(cr); B.add(block(-1.4,1.4,7.8,9.8,-5.,8.,'armor',.5))
+    G=plasma(-2.,38.,2.5,'glowO',3)
+    for k,x in((1,6.6),(2,-6.6)):
+        S=B.child('slide1_%d'%k,(x,2.6,6.)); S.add(G); S.child('flare1_%d'%k,(0,0,36.4))
     finish(base,D,SC)
-    return dict(root=base,decals=D,name='fedguardian',radius=46.,height=56.,mid=(0,24.,0),scale=SC,dirt_top=24,palette=FED)
+    return dict(root=base,decals=D,name='fedguardian',radius=46.,height=56.,mid=(0,24.,0),scale=SC,dirt_top=17,palette=FED)

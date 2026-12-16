@@ -6,11 +6,11 @@ def build():
     base=Piece('base',(0,0,0)); D=[]
     base.add(plinth(hexa(36,False),4,top='armor2',c=.8))
     base.add(carapace(hexa(28,False),24,sl=7,y0=3.6))
-    base.add(carapace(hexa(15,False),24,sl=3.5,y0=27.,top='armor',side='armor2'))
+    base.add(carapace(hexa(15,False),24,sl=3.5,y0=27.,top='team',side='armor2'))
     base.add(lathe([(50.5,10.5),(53,10.),(54.5,7.5),(56.5,6.5),(58,4.5)],['amber','armor2','armor','glowC'],n=6,caps=(False,True),phase=0,smooth=False))
     for a in(0,120,240):
         R=lambda p:base.add(p.xf(Y(a)))
-        R(blade([(25,14),(29.5,26),(30,40),(27,54),(22,64),(18.6,69)],[6,5.6,5,4,2.8,1.2],[4.4,4,3.6,3,2.4,1.6],'team','armor2','armor',.5))
+        R(blade([(25,14),(29.5,26),(30,40),(27,54),(23,62),(20.5,66.5)],[6,5.6,5,4,2.8,1.2],[4.4,4,3.6,3,2.4,1.6],'team','armor2','armor',.5))
         R(block(-3.2,3.2,26,38,21,25,'armor2',.8)); R(block(-2.2,2.2,28,36,24.6,25.6,'glowC',.4))
         R(pipe([(0,40,9),(0,44,16),(0,46,26.8)],1.6,'metal',8,(False,False),'amber')[0])
     for a in(60,180,300):

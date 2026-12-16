@@ -14,8 +14,12 @@ def barracks(r,h,y=0.,roof='team',lights='glow'):
     return out
 def honeypot(r,h,y=0.,top='team',band='amber',n=12,ribs=6):
     """storage tank: a fat honey-pot body with a neck and a domed lid, vertical ribs"""
-    pr=[(y,r*.7),(y+h*.06,r*.92),(y+h*.22,r),(y+h*.5,r*.98),(y+h*.68,r*.86),(y+h*.74,r*.62),(y+h*.8,r*.6),(y+h*.82,r*.68),(y+h*.9,r*.6),(y+h,r*.24)]
-    m=['dark','armor','armor','armor','armor','armor2',band,top,top]
-    out=[lathe(pr,m,n=n,caps=(False,True),smooth=True)]
+    pr=[(y,r*.7),(y+h*.06,r*.92),(y+h*.22,r),(y+h*.5,r*.98),(y+h*.66,r*.88),(y+h*.72,r*.66),(y+h*.78,r*.62),(y+h*.78,r*.74),(y+h*.82,r*.74),(y+h*.88,r*.66),(y+h*.95,r*.46),(y+h,r*.2)]
+    m=['dark','armor','armor','armor','armor2','armor2','dark',band,top,top,top]
+    out=[lathe(pr,m,n=n,caps=(False,True),smooth=False)]
     if ribs: out+=around(ribs,blade([(r*.98,y+h*.12),(r*1.06,y+h*.36),(r*1.02,y+h*.56),(r*.88,y+h*.7)],[r*.07]*4,r*.1,'armor2','dark','armor2',r*.03))
     return out
+def tankp(r,h,y=0.,mat='armor',band='amber',n=12,cap='armor2'):
+    """upright tank like bldkit.tank but faceted, so the panel lines show"""
+    pr=[(y,r*.8),(y+h*.04,r),(y+h*.42,r),(y+h*.42,r*1.05),(y+h*.5,r*1.05),(y+h*.5,r),(y+h*.86,r),(y+h*.96,r*.78),(y+h,r*.42)]; m=['dark',mat,band,band,band,mat,cap,cap]
+    return lathe(pr,m,n=n,caps=(False,True),smooth=False)

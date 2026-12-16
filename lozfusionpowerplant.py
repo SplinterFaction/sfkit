@@ -4,18 +4,18 @@ from loz_power_kit import *
 SC=.6
 def build():
     base=Piece('base',(0,0,0)); D=[]
-    base.add(plinth(hexa(34.5,True),3.6,top='armor2',c=.8))
+    base.add(plinth(hexa(36.5,True),3.6,top='armor2',c=.8))
     base.add(stack(hexa(16,True),[(3.5,0),(5.5,0),(6.3,.8)],lambda n,p:'armor' if n[1]>.5 else 'armor2',caps=(False,True)))
     for a in(0,120,240):                                                               # capped cells, two storeys
-        put(base,[p.xf(t=(0,0,20.5)) for p in capcell(10,18,10.5,'glowP',3.5)],a)
+        put(base,[p.xf(t=(0,0,21)) for p in capcell(11,19,11.5,'glowP',3.5)],a)
         put(base,block(-3,3,3.5,9,9.6,13,'armor2',.5),a)                               # cell to core bridge
     for a in(60,180,300):                                                              # open cells: purple heat fins
-        put(base,[p.xf(t=(0,0,19)) for p in opencell(8.6,9,'glowP',3,3.5)],a)
-        MP=[(29.5,3.5),(32.4,18),(32,36),(26.5,58),(16.5,80),(5.2,97.5)]; MW=[5.6,6.6,6.2,5,3.6,1.8]; MT=[4.6,4.4,4,3.4,2.8,2]
-        put(base,mandible(MP,MW,MT,'team','dark','armor2',.7),a); put(base,cuffs(MP,MW,MT,(.3,.62),'armor2',2.4),a); put(base,thorns([((22.5,70),(15.5,66)),((14.5,84),(8.5,80))],2.6),a); put(base,cuffs(MP,MW,MT,(.62,),'amber',.8,2.9),a)
-        put(base,block(-5,5,3,9,26.5,34,'armor2',.8),a)                               # mandible root socket
+        put(base,[p.xf(t=(0,0,20.5)) for p in opencell(9.6,9.5,'glowP',3,3.5)],a)
+        MP=[(31.5,3.5),(35.2,18),(35,36),(29,58),(18,80),(5.2,98)]; MW=[6.4,7.4,7,5.6,4,1.8]; MT=[4.6,4.4,4,3.4,2.8,2]
+        put(base,mandible(MP,MW,MT,'team','dark','armor2',.7),a); put(base,cuffs(MP,MW,MT,(.3,.62),'armor2',2.4),a); put(base,thorns([((25,70),(17.5,66)),((16,84),(9.5,80))],2.8),a); put(base,cuffs(MP,MW,MT,(.62,),'amber',.8,2.9),a)
+        put(base,block(-6,6,3,9,28.5,36,'armor2',.8),a)                               # mandible root socket
     for k in range(6):                                                                 # gripping claws at the corners
-        put(base,claw(24,36,9.5,4.8,'armor','armor2'),30+k*60)
+        put(base,claw(26,35.4,10,5.2,'armor','armor2'),30+k*60)
     base.add(stack(hexa(9,True),[(6,0),(15,0),(16,.8)],lambda n,p:'armor2' if abs(n[1])<.5 else 'armor',caps=(False,True)))
     for p in core(6.4,27,15.5,'glowP',6,'armor2',6,.8): base.add(p)
     base.add(stack(hexa(8.4,True),[(42,.9),(43,0),(45.5,0),(47.5,2.4)],lambda n,p:'team' if .3<n[1]<.99 else('dark' if n[1]<-.3 else 'armor'),'y'))
