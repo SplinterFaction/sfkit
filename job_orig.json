@@ -1,0 +1,2 @@
+{"models":[{"s3o":"ref/lozmammoth.s3o","tex1":"ref/lego2skin_explorer.png","tex1a":"ref/lego2skin_explorer_a.png","tex2":"ref/lego2skin_explorerglowy.png","team":[0.1,0.35,0.9]}],
+"shots":[{"yaw":35,"pitch":28,"dist":330,"out":"out/orig_a.png"},{"yaw":205,"pitch":35,"dist":330,"out":"out/orig_b.png"},{"yaw":0,"pitch":90,"dist":400,"ortho":190,"out":"out/orig_top.png","res":[1000,1000]}]}

@@ -1,0 +1,5 @@
+build/
+out/
+lib/
+__pycache__/
+*.blend1

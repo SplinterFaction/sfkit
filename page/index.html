@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mammoth remodel</title>
+<meta name="claude:search" content="Picture gallery of the Mammoth tank remodel for SplinterFaction. Shows engine screenshots, Blender renders, original and remodel side by side, team colours and a small-size readability test. A page to scroll through, dark background, large images.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=Saira:wght@400;500&display=swap">
+<style>
+/* layout: full-width picture rows, captions under each, single dark world like the game */
+:root{color-scheme:dark;--bg:#17191b;--panel:#212427;--ink:#e6e8e8;--dim:#a3abae;--amber:#e9a02a;--line:#363b3f;--display:"Saira Condensed",Impact,sans-serif;--body:"Saira",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+main{max-width:1280px;margin:0 auto;padding:40px 20px 72px}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:46px}h2{font-size:30px;margin:56px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
+p{max-width:65ch;margin:12px 0 24px;color:var(--dim)}
+.row{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.row+.row,.row+figure,figure+.row{margin-top:16px}
+figure{margin:0}img{display:block;width:100%;max-width:100%;height:auto;background:var(--panel)}figcaption{font-size:15px;color:var(--dim);padding:8px 0}
+.t{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:460px}th,td{text-align:left;padding:8px 28px 8px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--amber)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}}
+</style></head><body><main>
+<h1>Mammoth remodel</h1>
+<p>Same five guns and the same 21 animated pieces as the original, with a new shape and new textures. Built to be recognised from straight above.</p>
+<figure><img src="front.jpg" alt="Front three-quarter render of the remodelled Mammoth"><figcaption>Render, default pose</figcaption></figure>
+<h2>In the game engine</h2>
+<p>Screenshots from the engine, running the existing unit script. They were taken just before one small side stencil was removed.</p>
+<div class="row">
+<figure><img src="g_front.jpg" alt="Remodel in engine, with the original behind it"><figcaption>Remodel, original behind it</figcaption></figure>
+<figure><img src="g_rear.jpg" alt="Rear view in engine"><figcaption>Rear: capacitor bank, engine grilles, exhausts</figcaption></figure>
+<figure><img src="g_firing-railgun.jpg" alt="Railgun firing"><figcaption>Railgun firing</figcaption></figure>
+<figure><img src="g_firing-pulse-2.jpg" alt="Pulse lasers firing"><figcaption>Both pulse lasers firing</figcaption></figure>
+<figure><img src="g_zoom-medium.jpg" alt="Both models at medium zoom"><figcaption>Medium zoom: original left, remodel right</figcaption></figure>
+<figure><img src="g_driving.jpg" alt="Driving"><figcaption>Driving</figcaption></figure></div>
+<h2>From above</h2>
+<figure><img src="vs_top.jpg" alt="Original and remodel from straight above"><figcaption>Original left, remodel right, same scale</figcaption></figure>
+<div class="row"><figure><img src="small.png" alt="Both models shrunk to 96, 64 and 40 pixels"><figcaption>Shrunk to 96, 64 and 40 pixels, then enlarged</figcaption></figure>
+<figure><img src="top.jpg" alt="Remodel from above"><figcaption>One gun per pod, with the railgun running past the nose</figcaption></figure></div>
+<figure><img src="teams.jpg" alt="Four team colours"><figcaption>Team colours. Amber marks parts that turn, purple is lightning, red is pulse laser</figcaption></figure>
+<h2>Renders</h2>
+<div class="row">
+<figure><img src="action.jpg" alt="Turrets aiming in different directions"><figcaption>Every turret aiming on its own</figcaption></figure>
+<figure><img src="rear.jpg" alt="Rear render"><figcaption>Rear</figcaption></figure>
+<figure><img src="close_front.jpg" alt="Close view of the front pod"><figcaption>Front pod and pulse laser</figcaption></figure>
+<figure><img src="close_rear.jpg" alt="Close view of the rear pod"><figcaption>Rear pod and lightning cannon</figcaption></figure></div>
+<figure><img src="side.jpg" alt="Side render"><figcaption>Side</figcaption></figure>
+<figure><img src="vs.jpg" alt="Original and remodel side by side"><figcaption>Original left, remodel right</figcaption></figure>
+<h2>Numbers</h2>
+<div class="t"><table><tr><th></th><th>Original</th><th>Remodel</th></tr><tr><td>Triangles</td><td>6,158</td><td>13,570</td></tr><tr><td>Vertices</td><td>10,676</td><td>20,012</td></tr><tr><td>Texture sheet</td><td>8192, shared</td><td>2048, its own</td></tr><tr><td>Railgun muzzle ahead of centre</td><td>34 elmos</td><td>90 elmos</td></tr></table></div>
+</main></body></html>
