@@ -1,0 +1,21 @@
+# Walker brief (Federation of Kala ground units)
+
+Read `BRIEF.md` first; everything there holds (workflow, style, kit rules, other people's files, report) except what this file changes. Then read `legs.py`, `fedak.py` (small biped), `fedavalanche.py` (four legs, two guns) and the head comment of
+`/mnt/f/Forboding Angel/splinterfaction/Scripts/headers/walker_includes_lus.lua` (read only). Look at `out/fed_done.png` (the two finished walkers), `out/fed_o.png` and `out/o_<name>_a.png` / `_t.png` (the originals), `out/wk0.png` and the pictures `/mnt/i/claude space/walkerexample*.{jpg,png}` (the user's examples, for inspiration, not to copy).
+
+The user's words: "please use the existing models as well as the examples for inspiration. for walkers, it is better when the gun has independent movement on all axes, because otherwise the torsos will sometimes appear to have glitchy movement when trying to aim one way and walking another."
+
+## What is different from the tanks
+- The piece tree is NEW, not the original's. `check.py` will say DIFFERENT; only use its sizes. Tree:
+  `pelvis` (root, at hip height) > legs, `dirt` (empty), `torso` (the hull; it never turns, at offset 0,0,0)
+  `torso` > `turret1` (yaw) > `barrel1` (pitch) > `flare1` or `flare1_1`,`flare1_2`.. (empty, at the muzzles, just past the metal); optional `slide1` inside barrel1 (recoiling part; flares go inside it) and `spin1` inside barrel1 (rotating gatling barrels, turns about its own z axis; flares NOT inside it)
+  Gun N is weapon N. One weapon driving two turrets: turrets 1 and 2 and `turrets = {1, 2}` in the script.
+- **Every gun gets its own turret and its own pitch. The hull stays still.** No arms that swing with a torso. A gun can sit on the roof, on a shoulder, on an outrigger pylon or on the end of a fixed arm stub, but the turret must be able to turn 360 degrees with the gun clear of the hull, legs, fins and, at pitch 0, as far as possible of the other guns. `clear.py <name> 0 -15 30` (add 60, 75 for artillery and anti-air). When two guns stand side by side a barrel crossing the neighbour while shooting exactly sideways is tolerable; stagger heights or spread them to avoid it where you can.
+- Legs come from `legs.py`: `biped(pelvis,X,H,W,team,toes,heavy)` or `crawler(pelvis,H,hips,r1,up,reach,W)`. Use them, they match the walk script. Dress them with your own extra plates on the `lthigh`/`lleg` etc. pieces if the unit wants heavier or different legs (get a piece from pelvis.children). The bones (knee/ankle offsets) may be changed with your own variant of the function in your own file: keep the names, keep knees bent at rest, and rest pose = standing on y 0. Do not edit legs.py. Hips must visibly connect to a pelvis block; legs swing about +-45 degrees, so keep hull skirts out of their way.
+- Keep hip height H and hip spacing X near the numbers in your task (elmos; divide by scale for design units), overall width/length within about 10-15 % of the original, total height within about 15 %. Four-legged units may be lower and their legs may splay wider.
+- `radius` as the original header; `height`,`mid` to fit the new model (mid height about half of it).
+- `palette=FED` from legs.py in the returned dict. Fed look: sand/khaki armour, dark bronze-slate trim, burnt-orange rings where something turns, team colour on big top areas. Muzzle glow: 'glowR' red, 'glowO' orange, 'glowB' blue, 'glowC' cyan, 'glowP' purple. This is what separates them from the cool grey Loz tanks, so keep it.
+- Each Fed unit needs its own plan silhouette at 40 px. The player must tell role at a glance: missile boxes, one big gun, twin guns, dish, gatlings.
+- Sheet size: 1024 for tier 1 and 2, 2048 for tier 3, 4 and the big commanders. Set `scale` so that details look the right size (A.K. .4, Avalanche .5; bigger units up to .8-1.0). Aim for under 9000 triangles (14000 for tier 3/4).
+- Script: write `scripts/<name>_lus.lua`, a short `Walker({...})` call like `scripts/fedak_lus.lua` and `scripts/fedavalanche_lus.lua`. Everything else lives in the shared header. The engine test and the shipping are done by the lead.
+- More than one unit in your task: finish the first one to a standard you are proud of, then the others. Deliver each with its `out/<name>_sheet.png` up to date.
