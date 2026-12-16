@@ -1,0 +1,272 @@
+
+== fedcrow: radius 20.0 height 13.0 mid [-0.0, 2.7, 0.0]  bounds min [-19.9, 0.0, -17.6] max [19.9, 11.5, 17.5]  size [39.9, 11.5, 35.1] verts,tris (2220, 1192)
+  base [0.0, 0.0, 0.0]  geometry [-19.9, 0.0, -17.6]..[19.9, 11.5, 17.5]
+    bombbay [0.0, -2.1, -20.3] (empty)
+    engine1 [9.0, 2.8, 8.4] (empty)
+    engine2 [-9.0, 2.8, 8.4] (empty)
+    engine3 [5.3, 2.9, -17.9] (empty)
+    engine4 [-5.3, 2.9, -17.9] (empty)
+    turretball1 [0.0, 2.9, -15.3]  geometry [-1.9, 1.0, -17.2]..[1.9, 4.9, -13.3]
+      laserbarrel1 [0.0, 2.9, -15.3]  geometry [-1.1, 2.4, -15.8]..[1.1, 4.3, -9.9]
+        laserfirepoint1 [0.0, 3.1, -10.3] (empty)
+    canardlf [12.6, 2.7, 11.5] (empty)
+    canardrf [-12.6, 2.7, 11.5] (empty)
+    wingtiplr [20.0, 1.1, 0.8] (empty)
+    wingtiprr [-20.0, 1.1, 0.8] (empty)
+
+== fedsparrow: radius 19.0 height 11.0 mid [-0.0, 1.9, 0.0]  bounds min [-18.5, -0.0, -10.9] max [18.5, 9.3, 14.4]  size [36.9, 9.4, 25.4] verts,tris (4132, 2532)
+  base [0.0, 0.0, 0.0]  geometry [-18.5, -0.0, -10.9]..[18.5, 9.3, 11.7]
+    turretball1 [10.0, 1.9, 9.2]  geometry [8.7, 0.6, 7.9]..[11.3, 3.2, 10.6]
+      gatlingspins1 [10.0, 1.9, 9.2]  geometry [9.1, 1.0, 9.2]..[10.9, 2.8, 14.4]
+        gatlingfirepoint1 [10.0, 1.9, 14.4] (empty)
+    turretball2 [-10.0, 1.9, 9.2]  geometry [-11.3, 0.6, 7.9]..[-8.7, 3.2, 10.6]
+      gatlingspins2 [-10.0, 1.9, 9.2]  geometry [-10.9, 1.0, 9.2]..[-9.1, 2.8, 14.4]
+        gatlingfirepoint2 [-10.0, 1.9, 14.4] (empty)
+    engine1 [13.9, 0.9, -0.4] (empty)
+    engine2 [-13.9, 0.9, -0.4] (empty)
+    engine3 [10.5, 1.8, -11.0] (empty)
+    engine4 [-10.5, 1.8, -11.0] (empty)
+    canardlf [16.0, 1.8, 5.0] (empty)
+    canardlr [-16.0, 1.8, 5.0] (empty)
+    wingtiplr [18.8, 1.8, -10.0] (empty)
+    wingtiprr [-18.8, 1.8, -10.0] (empty)
+
+== fedcondor: radius 27.0 height 11.0 mid [-0.0, 2.6, -3.0]  bounds min [-32.2, -2.2, -23.2] max [32.2, 9.7, 20.4]  size [64.4, 11.9, 43.5] verts,tris (5736, 3622)
+  base [0.0, 0.0, 0.0]  geometry [-32.2, -1.5, -23.2]..[32.2, 9.7, 20.4]
+    engine1 [23.0, 2.2, -6.5] (empty)
+    engine2 [-23.0, 2.2, -6.5] (empty)
+    engine3 [14.3, 2.1, -23.3] (empty)
+    engine4 [-14.3, 2.1, -23.3] (empty)
+    turretball1 [17.8, -0.8, 0.0]  geometry [16.4, -2.2, -1.4]..[19.2, 0.6, 1.4]
+      gatlingspins1 [17.8, -0.8, 0.0]  geometry [16.8, -1.7, -0.0]..[18.7, 0.1, 5.5]
+        gatlingfirepoint1 [17.8, -0.8, 5.5] (empty)
+    turretball2 [-17.8, -0.8, 0.0]  geometry [-19.2, -2.2, -1.4]..[-16.4, 0.6, 1.4]
+      gatlingspins2 [-17.8, -0.8, 0.0]  geometry [-18.7, -1.7, -0.0]..[-16.9, 0.1, 5.5]
+        gatlingfirepoint2 [-17.8, -0.8, 5.5] (empty)
+    turretball3 [8.6, -0.8, -19.2]  geometry [7.2, -2.2, -20.6]..[10.0, 0.6, -17.8]
+      gatlingspins3 [8.6, -0.8, -19.2]  geometry [7.6, -1.7, -19.2]..[9.5, 0.1, -13.7]
+        gatlingfirepoint3 [8.6, -0.8, -13.7] (empty)
+    turretball4 [-8.6, -0.8, -19.2]  geometry [-10.0, -2.2, -20.6]..[-7.2, 0.6, -17.8]
+      gatlingspins4 [-8.6, -0.8, -19.2]  geometry [-9.5, -1.7, -19.2]..[-7.6, 0.1, -13.7]
+        gatlingfirepoint4 [-8.6, -0.8, -13.7] (empty)
+    link [0.0, 0.0, 0.0] (empty)
+    canardlf [14.0, 2.0, 10.0] (empty)
+    canardrf [-14.0, 2.0, 10.0] (empty)
+    wingtiplf [32.0, 2.0, 0.0] (empty)
+    wingtiprf [-32.0, 2.0, 0.0] (empty)
+    canardlr [24.0, 2.0, -22.0] (empty)
+    canardrr [-24.0, 2.0, -22.0] (empty)
+
+== fedhawk: radius 28.0 height 25.0 mid [-0.0, 10.0, 0.0]  bounds min [-30.8, 0.1, -15.1] max [30.8, 23.3, 25.0]  size [61.6, 23.2, 40.0] verts,tris (2264, 1244)
+  base [0.0, 0.0, 0.0]  geometry [-30.8, 0.2, -15.1]..[30.8, 23.3, 20.0]
+    turretball1 [0.0, 2.8, 17.6]  geometry [-2.7, 0.1, 15.0]..[2.7, 5.4, 20.3]
+      laserbarrel1 [0.0, 2.8, 17.6]  geometry [-1.5, 2.0, 16.9]..[1.5, 4.7, 25.0]
+        laserfirepoint1 [0.0, 2.9, 24.4] (empty)
+    engine1 [14.8, 2.6, 6.7] (empty)
+    engine2 [-14.8, 2.6, 6.7] (empty)
+    engine3 [7.7, 7.9, -15.1] (empty)
+    engine4 [-7.7, 7.9, -15.1] (empty)
+    canardlf [20.0, 2.5, 11.7] (empty)
+    canardrf [-20.0, 2.5, 11.7] (empty)
+    wingtiplr [31.0, 7.8, -11.0] (empty)
+    wingtiprr [-31.0, 7.8, -11.0] (empty)
+
+== fedeagle: radius 63.6 height 18.0 mid [-0.0, 0.0, 0.0]  bounds min [-63.5, -2.3, -32.2] max [63.5, 14.2, 32.2]  size [127.0, 16.5, 64.4] verts,tris (4632, 2778)
+  base [0.0, 0.0, 0.0]  geometry [-63.5, -2.3, -32.2]..[63.5, 14.2, 32.2]
+    link [0.0, 0.0, 0.0] (empty)
+    engine1 [49.9, 3.2, -7.9] (empty)
+    engine2 [-49.9, 3.2, -7.9] (empty)
+    engine3 [30.7, 3.2, -32.2] (empty)
+    engine4 [-30.7, 3.2, -32.2] (empty)
+    turretball1 [12.7, 3.2, 1.6]  geometry [9.1, -0.4, -2.0]..[16.3, 6.8, 5.2]
+    turretball2 [-12.7, 3.2, 1.6]  geometry [-16.3, -0.4, -2.0]..[-9.1, 6.8, 5.2]
+    canardlf [37.0, 3.0, 17.0] (empty)
+    wingtiplf [63.3, 0.0, 2.0] (empty)
+    canardlr [44.6, 3.1, -31.0] (empty)
+    canardrf [-37.0, 3.0, 17.0] (empty)
+    wingtiprf [-63.3, 0.0, 2.0] (empty)
+    canardlr [-44.6, 3.1, -31.0] (empty)
+
+== fedfalcon: radius 47.6 height 24.0 mid [0.1, 5.9, 1.1]  bounds min [-42.0, -0.2, -44.9] max [42.0, 20.2, 44.9]  size [84.0, 20.4, 89.8] verts,tris (2566, 1438)
+  base [0.0, 0.0, 0.0]  geometry [-42.0, -0.2, -44.9]..[42.0, 20.2, 44.9]
+    bombbay [0.0, 0.0, 0.0] (empty)
+    engine1 [16.0, 3.8, -21.1] (empty)
+      engine2 [-16.0, 3.8, -21.1] (empty)
+      engine3 [10.1, 3.8, -44.9] (empty)
+      engine4 [-10.0, 3.8, -44.9] (empty)
+    canardlf [34.6, 4.0, 29.0] (empty)
+    wingtiplf [42.0, 4.0, 7.0] (empty)
+    canardrf [-34.6, 4.0, 29.0] (empty)
+    wingtiprf [-42.0, 4.0, 7.0] (empty)
+
+== fedairengineer: radius 23.8 height 21.0 mid [-0.0, 14.0, 0.0]  bounds min [-30.1, 0.5, -22.0] max [30.0, 18.9, 22.7]  size [60.1, 18.4, 44.7] verts,tris (7488, 2496)
+  base [0.0, 14.0, 0.0]  geometry [-12.0, 9.6, -22.0]..[12.0, 18.9, 22.7]
+    wing1 [12.0, 14.0, 0.0]  geometry [12.0, 11.7, -8.6]..[30.0, 16.2, 9.3]
+    wing2 [-12.0, 14.0, 0.0]  geometry [-30.1, 11.7, -8.6]..[-12.0, 16.2, 9.3]
+    nanoarm1 [-9.0, 14.0, 12.0]  geometry [-10.4, 2.9, 12.2]..[-7.6, 15.3, 21.0]
+      nano1 [-9.0, 4.1, 19.3]  geometry [-9.9, 0.5, 18.4]..[-8.1, 4.1, 20.2]
+        nanopoint1 [-9.0, 0.4, 19.3] (empty)
+    nanoarm2 [9.0, 14.0, 12.0]  geometry [7.6, 2.9, 12.2]..[10.4, 15.3, 21.0]
+      nano2 [9.0, 4.1, 19.3]  geometry [8.1, 0.5, 18.4]..[9.9, 4.1, 20.2]
+        nanopoint2 [9.0, 0.4, 19.3] (empty)
+    nanoarm3 [9.0, 14.0, -11.4]  geometry [7.6, 2.9, -20.3]..[10.4, 15.3, -11.5]
+      nano3 [9.0, 4.1, -18.6]  geometry [8.1, 0.5, -19.5]..[9.9, 4.1, -17.7]
+        nanopoint3 [9.0, 0.4, -18.6] (empty)
+    nanoarm4 [-9.0, 14.0, -11.4]  geometry [-10.4, 2.9, -20.3]..[-7.6, 15.3, -11.5]
+      nano4 [-9.0, 4.1, -18.6]  geometry [-9.9, 0.5, -19.5]..[-8.1, 4.1, -17.7]
+        nanopoint4 [-9.0, 0.4, -18.6] (empty)
+    thruster1 [17.1, 14.0, -8.7] (empty)
+    thruster2 [-17.1, 14.0, -8.7] (empty)
+
+== lozbumblebee: radius 20.0 height 13.0 mid [-0.0, 3.4, 0.0]  bounds min [-22.9, 0.0, -15.7] max [22.9, 11.4, 15.3]  size [45.9, 11.4, 31.0] verts,tris (2576, 1388)
+  base [0.0, 0.0, 0.0]  geometry [-22.9, 0.0, -15.0]..[22.9, 11.4, 15.3]
+    bombbay [0.0, -2.1, -5.6] (empty)
+    engine1 [11.8, 1.1, -4.5] (empty)
+    engine2 [-11.8, 1.1, -4.5] (empty)
+    engine3 [5.2, 2.9, -15.1] (empty)
+    engine4 [-5.2, 2.9, -15.1] (empty)
+    turretball1 [0.0, 2.6, -14.3]  geometry [-1.5, 1.1, -15.7]..[1.5, 4.0, -12.8]
+      laserbarrel1 [0.0, 2.6, -14.3]  geometry [-0.8, 2.2, -14.7]..[0.8, 3.6, -10.3]
+        laserfirepoint1 [0.0, 2.7, -10.6] (empty)
+    wingtipl [23.0, 2.0, 3.8] (empty)
+    wingtipr [-23.0, 2.0, 3.8] (empty)
+
+== lozdragonfly: radius 17.4 height 9.0 mid [-0.0, 5.9, 0.0]  bounds min [-17.0, 0.1, -16.9] max [17.0, 7.0, 16.9]  size [33.9, 6.9, 33.9] verts,tris (2976, 1678)
+  base [0.0, 0.0, 0.0]  geometry [-17.0, 0.1, -16.9]..[17.0, 7.0, 16.9]
+    link [0.0, 0.7, 0.0] (empty)
+    engine1 [9.1, 0.0, 2.6] (empty)
+    engine2 [9.1, 0.0, -2.6] (empty)
+    engine3 [2.6, 0.0, 9.1] (empty)
+    engine4 [-2.6, 0.0, 9.1] (empty)
+    engine5 [-9.1, 0.0, 2.6] (empty)
+    engine6 [-9.1, 0.0, -2.7] (empty)
+    engine7 [2.6, 0.0, -9.1] (empty)
+    engine8 [-2.6, 0.0, -9.1] (empty)
+    wingtipl [17.0, 4.0, 0.0] (empty)
+    wingtipr [-17.0, 4.0, 0.0] (empty)
+
+== lozwasp: radius 18.0 height 16.0 mid [-0.0, 2.5, 0.0]  bounds min [-16.6, 1.3, -16.4] max [16.6, 14.5, 18.4]  size [33.3, 13.2, 34.8] verts,tris (2428, 1256)
+  base [0.0, 4.6, 0.0]  geometry [-16.6, 1.3, -16.4]..[16.6, 14.5, 16.3]
+    engine1 [11.1, 3.8, 5.0] (empty)
+    engine2 [-11.1, 3.8, 5.0] (empty)
+    engine3 [5.0, 4.0, -16.4] (empty)
+    engine4 [-5.0, 4.0, -16.4] (empty)
+    turretball1 [0.0, 3.9, 11.7]  geometry [-2.4, 1.5, 9.3]..[2.4, 6.3, 14.1]
+      laserbarrel1 [0.0, 3.9, 11.7]  geometry [-1.4, 3.2, 11.1]..[1.4, 5.6, 18.4]
+        laserfirepoint1 [0.0, 4.1, 17.9] (empty)
+    turretball2 [0.0, 9.1, -8.4]  geometry [-2.2, 6.9, -10.6]..[2.2, 11.3, -6.2]
+      railgunbarrel2 [0.0, 9.1, -8.4]  geometry [-1.3, 7.9, -9.4]..[1.3, 10.4, -2.2]
+        railgunfirepoint2 [0.0, 9.1, -3.4] (empty)
+    canardlf [16.0, 3.9, 8.8] (empty)
+      wingtipl [16.6, 3.9, -0.7] (empty)
+    canardrf [-16.0, 3.9, 8.8] (empty)
+      wingtipr [-16.6, 3.9, -0.6] (empty)
+
+== lozcrane: radius 27.0 height 12.0 mid [-0.0, 8.7, 0.0]  bounds min [-27.8, 0.0, -24.9] max [27.8, 10.1, 24.9]  size [55.7, 10.1, 49.8] verts,tris (4024, 2088)
+  base [0.0, 0.0, 0.0]  geometry [-27.8, 0.0, -24.9]..[27.8, 10.1, 24.9]
+    link [0.0, 4.2, 0.0] (empty)
+    turretball1 [6.8, 5.0, 4.2]  geometry [4.4, 2.6, 1.8]..[9.2, 7.5, 6.6]
+    turretball2 [-6.8, 5.0, 4.2]  geometry [-9.2, 2.6, 1.8]..[-4.4, 7.5, 6.6]
+    turretball3 [6.8, 5.0, -4.2]  geometry [4.4, 2.6, -6.6]..[9.2, 7.5, -1.8]
+    turretball4 [-6.8, 5.0, -4.2]  geometry [-9.2, 2.6, -6.6]..[-4.4, 7.5, -1.8]
+    engine1 [16.4, 0.0, 3.8] (empty)
+    engine2 [16.4, 0.0, -3.8] (empty)
+    engine3 [-16.4, 0.0, 3.8] (empty)
+    engine4 [-16.4, 0.0, -3.8] (empty)
+    engine5 [6.8, 0.0, 13.4] (empty)
+    engine6 [-6.8, 0.0, 13.4] (empty)
+    engine7 [6.8, 0.0, -13.4] (empty)
+    engine8 [-6.8, 0.0, -13.4] (empty)
+    wingtipl [28.0, 6.0, 0.0] (empty)
+    wingtipr [-28.0, 6.0, 0.0] (empty)
+
+== lozhornet: radius 29.0 height 19.0 mid [-0.0, 4.3, 0.0]  bounds min [-28.0, -3.6, -23.2] max [28.0, 16.9, 23.4]  size [56.1, 20.5, 46.6] verts,tris (4546, 2448)
+  base [0.0, 0.0, 0.0]  geometry [-28.0, 0.1, -23.2]..[28.0, 16.9, 23.4]
+    engine1 [24.6, 1.7, -9.3] (empty)
+    engine2 [-24.6, 1.7, -9.3] (empty)
+    engine3 [14.7, 1.8, -11.3] (empty)
+    engine4 [-14.7, 1.8, -11.3] (empty)
+    engine5 [8.3, 3.5, -23.2] (empty)
+    engine6 [-8.3, 3.5, -23.2] (empty)
+    turretball2 [0.0, -1.4, 5.1]  geometry [-2.2, -3.6, 2.9]..[2.2, 0.8, 7.3]
+      railgunbarrel2 [0.0, -1.4, 5.1]  geometry [-1.3, -2.6, 4.1]..[1.3, -0.1, 11.3]
+        railgunfirepoint2 [0.0, -1.4, 10.2] (empty)
+    turretball1 [0.0, 8.4, 5.1]  geometry [-2.2, 6.2, 2.9]..[2.2, 10.6, 7.3]
+      railgunbarrel1 [0.0, 8.4, 5.1]  geometry [-1.3, 7.2, 4.1]..[1.3, 9.7, 11.3]
+        railgunfirepoint1 [0.0, 8.4, 10.2] (empty)
+    wingtipl [28.0, 3.0, 7.0] (empty)
+    wingtipr [-28.0, 3.0, 7.0] (empty)
+
+== lozlocust: radius 70.0 height 27.0 mid [-0.0, 5.0, 0.0]  bounds min [-58.6, -0.0, -55.1] max [58.6, 22.7, 55.1]  size [117.2, 22.7, 110.2] verts,tris (4304, 2532)
+  base [0.0, 0.0, 0.0]  geometry [-58.6, -0.0, -55.1]..[58.6, 22.7, 55.1]
+    bombbay [0.0, 0.0, 0.0] (empty)
+    chinfirepoint [0.0, 4.3, 55.0] (empty)
+    topfirepoint [0.0, 9.6, 12.5] (empty)
+    bottomfirepoint [0.0, 0.0, 12.5] (empty)
+    leftfirepoint [50.0, 4.4, -17.0] (empty)
+    rightfirepoint [-50.0, 4.4, -17.0] (empty)
+    rearfirepoint [0.0, 4.2, -24.0] (empty)
+    engine1 [39.2, 4.4, -55.2] (empty)
+    engine2 [-39.2, 4.4, -55.2] (empty)
+    wingtiplf [36.0, 4.0, 39.0] (empty)
+      wingtiprl [50.0, 4.0, -17.0] (empty)
+    wingtiprf [-36.0, 4.0, 39.0] (empty)
+      wingtiprr [-50.0, 4.0, -16.0] (empty)
+
+== loztitan: radius 66.8 height 30.0 mid [-0.0, 7.2, 0.0]  bounds min [-64.0, 0.5, -64.0] max [64.0, 24.2, 63.9]  size [128.0, 23.7, 127.9] verts,tris (6156, 2984)
+  base [0.0, 0.0, 0.0]  geometry [-64.0, 0.5, -64.0]..[64.0, 23.7, 63.9]
+    link [0.0, 7.0, 0.0] (empty)
+    turretball1 [15.6, 11.8, 15.0]  geometry [12.1, 8.4, 11.5]..[19.1, 15.3, 18.5]
+    turretball2 [-15.6, 11.8, 15.0]  geometry [-19.1, 8.4, 11.5]..[-12.1, 15.3, 18.5]
+    turretball3 [-15.6, 11.8, -15.0]  geometry [-19.1, 8.4, -18.5]..[-12.1, 15.3, -11.5]
+    turretball4 [15.6, 11.8, -15.0]  geometry [12.1, 8.4, -18.5]..[19.1, 15.3, -11.5]
+    engine1 [37.6, 0.0, 15.6] (empty)
+    engine2 [37.6, 0.0, -15.6] (empty)
+    engine3 [-37.6, 0.0, 15.6] (empty)
+    engine4 [-37.6, 0.0, -15.6] (empty)
+    engine5 [15.6, 0.0, 37.5] (empty)
+    engine6 [-15.6, 0.0, 37.5] (empty)
+    engine7 [15.6, 0.0, -37.5] (empty)
+    engine8 [-15.6, 0.0, -37.5] (empty)
+    turretball5 [15.6, 20.7, 15.0]  geometry [12.1, 17.2, 11.5]..[19.1, 24.2, 18.5]
+    turretball6 [-15.6, 20.7, 15.0]  geometry [-19.1, 17.2, 11.5]..[-12.1, 24.2, 18.5]
+    turretball7 [-15.6, 20.7, -15.0]  geometry [-19.1, 17.2, -18.5]..[-12.1, 24.2, -11.5]
+    turretball8 [15.6, 20.7, -15.0]  geometry [12.1, 17.2, -18.5]..[19.1, 24.2, -11.5]
+    turretball9 [6.8, 16.0, -6.7]  geometry [3.3, 12.5, -10.2]..[10.2, 19.5, -3.2]
+    turretball10 [-6.8, 16.0, 6.7]  geometry [-10.2, 12.5, 3.2]..[-3.3, 19.5, 10.2]
+    wingtiplf [65.0, 14.0, 13.0] (empty)
+      wingtiplr [65.0, 14.0, -13.0] (empty)
+    wingtiprf [-65.0, 14.0, 13.0] (empty)
+      wingtiprr [-65.0, 14.0, -13.0] (empty)
+
+== lozairengineer: radius 24.0 height 14.0 mid [-0.0, 7.0, 0.0]  bounds min [-15.7, -0.0, -22.7] max [25.7, 11.6, 22.8]  size [41.4, 11.7, 45.4] verts,tris (6804, 2268)
+  base [0.0, 0.0, 0.0]  geometry [-4.2, 5.7, -4.2]..[4.2, 10.2, 4.2]
+    wing1 [0.0, 8.0, 0.0]  geometry [3.9, -0.0, -6.6]..[23.7, 11.6, 6.7]
+      nanoarm1 [0.0, 7.3, 0.0]  geometry [14.7, 0.3, -1.1]..[23.9, 6.9, 1.0]
+        nano1 [25.8, 1.6, 0.0]  geometry [23.0, 1.0, -0.7]..[25.7, 2.3, 0.6]
+          nanopoint1 [25.8, 1.6, 0.0] (empty)
+      wing1thrust1 [10.4, 0.0, 3.4] (empty)
+      wing1thrust2 [10.4, 0.0, -3.3] (empty)
+    wing2 [0.0, 8.0, 0.0]  geometry [-15.7, -0.0, -22.7]..[3.9, 11.6, 0.1]
+      nanoarm2 [0.0, 7.3, 0.0]  geometry [-12.9, 0.3, -21.2]..[-6.5, 6.9, -12.2]
+        nano2 [-12.9, 1.6, -22.2]  geometry [-13.1, 1.0, -22.3]..[-11.1, 2.3, -19.6]
+          nanopoint2 [-12.9, 1.6, -22.2] (empty)
+      wing2thrust1 [-8.0, 0.0, -7.3] (empty)
+      wing2thrust2 [-2.3, 0.0, -10.7] (empty)
+    wing3 [0.0, 8.0, 0.0]  geometry [-15.6, -0.0, 0.0]..[3.9, 11.6, 22.8]
+      nanoarm3 [0.0, 7.3, 0.0]  geometry [-12.8, 0.3, 12.3]..[-6.4, 6.9, 21.3]
+        nano3 [-12.8, 1.6, 22.3]  geometry [-13.0, 1.0, 19.7]..[-11.0, 2.3, 22.4]
+          nanopoint3 [-12.8, 1.6, 22.3] (empty)
+      wing3thrust1 [-2.3, 0.0, 10.7] (empty)
+      wing3thrust2 [-8.1, 0.0, 7.4] (empty)
+
+== airscout: radius 18.8 height 12.0 mid [-0.0, 3.1, 0.0]  bounds min [-16.2, 0.0, -10.2] max [16.2, 10.1, 11.5]  size [32.3, 10.0, 21.7] verts,tris (998, 596)
+  base [0.0, 0.0, 0.0]  geometry [-16.2, 0.0, -10.2]..[16.2, 10.1, 11.5]
+    engine1 [9.9, 1.8, 1.5] (empty)
+    engine2 [-9.9, 1.8, 1.5] (empty)
+    engine3 [6.2, 3.0, -10.2] (empty)
+    engine4 [-6.2, 3.0, -10.2] (empty)
+    canardlf [14.0, 1.8, 4.8] (empty)
+    canardrf [-14.0, 1.8, 4.8] (empty)
+    wingtiplr [16.0, 3.0, -9.0] (empty)
+    wingtiprr [-16.0, 3.0, -9.0] (empty)

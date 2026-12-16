@@ -16,22 +16,24 @@ def build():
         return 'armor'
     # ---- body core between the legs
     T.add(loft([sec(-26,(10,0),(14,4),(14,13)),sec(-12,(13,-7),(18,-1),(18,15)),sec(10,(13,-7),(18,-1),(18,15)),sec(22,(9,-3),(13,1),(13,14))],hm))
-    # ---- the hood: a wide arched fan, widest just ahead of the hips
-    HW=[(-38,5,20.5),(-32,20,25),(-21,38,27),(-8,50,28),(5,50,28),(14,42,27.5),(20,28,26),(25,13,23)]   # z, half width, crest height
-    def hood(z,w,yc):
-        yt=lambda u:yc-(yc-12.5)*u**1.6*min(1,w/30)
-        return sec(z,(w*.45,yt(.45)-4.5),(w*.8,yt(.8)-3.2),(w,yt(1)-3),(w,yt(1)+1),(w*.8,yt(.8)),(w*.45,yt(.45)),(w*.12,yc))
-    def hd(n,c):
-        if n[1]<-.3: return 'dark'
-        if n[1]>.4 and 13<abs(c[0])<38 and c[2]>-30: return 'team'
-        if n[1]>.4: return 'armor'
-        return 'armor2'
-    T.add(loft([hood(z,w,yc) for z,w,yc in HW],hd))
-    # snake head below the hood rim
-    T.add(stack(ccw([(-10,16),(10,16),(10,32),(6,48),(-6,48),(-10,32)]),[(2,1.5),(4,0),(15,0),(19,[1.5,1.5,1.5,3,1.5,1.5])],
-                lambda n,c:'armor2' if n[1]<.3 else('team' if c[2]>27 else 'armor'),'y'))
-    T.both(block(7.6,10,12.5,14.5,32,37,'glow',.35,'x'))
-    T.both(block(2.4,4.4,0,3.5,42,50,'dark',.5))                                          # fangs / sensors
+    # ---- the hood: three stepped armour layers per side, widest just behind the head, spade tail
+    def hl(poly,yb,yt,top):
+        return stack(ccw(poly),[(yb,1.6),(yb+.9,0),(yt-1,0),(yt,1.3)],lambda n,c:'dark' if n[1]<-.3 else(top if n[1]>.5 else 'armor2'),'y',(False,True))
+    T.both(hl([(4,13),(14,20.5),(34,17),(45,12.5),(50,4),(48.5,-4),(38,-16),(25,-26),(15,-33),(9,-37),(4,-31)],16.4,19.6,'armor'))   # outer layer
+    T.both(hl([(5,15),(14,18.5),(30,14),(39,9),(42.5,3),(41.5,-4),(32,-14),(20,-23),(10,-29),(5,-27)],19.6,22.6,'armor'))       # middle layer
+    T.both(hl([(6,14.5),(13,15),(25,9.5),(31.5,3),(30.5,-6),(23,-14),(13,-20),(6,-21)],22.6,25.4,'team'))                  # top layer: the eye mark
+    T.both(box(3,4.6,15,23,-30,16,'dark'))                                                    # dark trim along the spine gap
+    # raised dark spine from neck to tail spike
+    sp=lambda z,w,t:sec(z,(w,15.5),(w,t-1.9),(w*.5,t))
+    T.add(loft([sp(-45,1.4,18.5),sp(-37,3.2,24.5),sp(-22,3.2,27.4),sp(9,3.2,27.4),sp(17,3,24.5),sp(23,2,19.5)],
+               lambda n,c:'armor2' if abs(n[0])>.6 else 'dark'))
+    # snake head: wedge snout under a brow, narrow neck behind
+    def hs(z,xb,yb,xw,yw,xt,yt): return sec(z,(xb,yb),(xw,yw),(xt,yt))
+    T.add(loft([hs(14,6,5,7.5,10,5,16),hs(27,8,2,11,9,7,20),hs(34,7.5,2,10,8,6,19),hs(45,4.5,3,6,7,3,12.5),hs(51,2,5,3,7,1.4,9)],
+               lambda n,c:'dark' if n[1]<-.4 else('team' if n[1]>.55 and c[2]<40 else('armor' if n[1]>.2 else 'armor2'))))
+    T.both(beam((4.5,19.4,24),(9.6,17.2,35.5),3,2.2,'armor2'))                                 # brow ridges
+    T.both(block(8.6,10.4,12,14.4,30,35.5,'glow',.35,'x'))                                      # eyes
+    T.both(block(2,3.6,1,4,42,48,'dark',.5))                                                     # fangs / sensors
     # tail exhausts under the hood
     T.add(block(-10,10,3,13,-34,-25,lambda n,c:'armor2' if n[1]<.5 else 'armor',1.5))
     T.both(lathe([(-36,2.6),(-31,2.6),(-31,1.8),(-33,1.4)],['metal','heat','heat'],'z',10).xf(t=(5.4,7.5,0)))
@@ -56,7 +58,7 @@ def build():
     P2=(-22,41,-12)
     T.add(lathe([(18,9),(25,7),(38,5.4),(41,7.6)],['armor2','metal','armor2'],n=14,caps=(False,True)),[(P2[0],0,P2[2])])
     T.add(lathe([(41.2,6.4),(41.2,7.4),(40,8)],['metal','amber'],n=18,caps=(False,True)),[(P2[0],0,P2[2])])
-    for x0,x1 in((-11,-17),(-33,-27)): T.add(beam((x0,23.5,-12),(x1,36,-12),2.6,2.6,'armor2'))   # mast braces
+    for x0,x1 in((-11,-17),(-33,-27)): T.add(beam((x0,21,-12),(x1,36,-12),2.6,2.6,'armor2'))   # mast braces
     R=T.child('turret2',P2)
     R.add(stack(ccw([(-6.5,-7),(6.5,-7),(8,0),(6.5,6),(-6.5,6),(-8,0)]),[(0,1.2),(1.2,0),(4,0),(5,1)],tm,'y'))
     for x in(-10.4,10.4): R.add(block(x-1.4,x+1.4,1,11,-4,4,tm,.7))

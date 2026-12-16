@@ -41,6 +41,9 @@ def tier(t):
     base.add(lathe([(5.5,7.),(9,6.),(12,7.5)],['metal','dark'],n=14,caps=(False,False)))
     base.child('dirt',(0,-H+3,-6))
     biped(base,X,H,W,True,3,hv)
+    for th in base.children:                                                 # ankle drum no bigger than the ankle height, so it stays above ground
+        if th.name in('lthigh','rthigh'):
+            F=th.children[0].children[0]; F.items[0]=(xjoint(min(W*(1+.35*hv)*.36,.11*H*.92),W*.46),F.items[0][1])
     T=base.child('torso',(0,0,0))
     # ================= chest: waist flaring into a broad chest, top below the shoulders
     U=[(.45,1),(1,.55),(1,-.5),(.62,-1),(-.62,-1),(-1,-.5),(-1,.55),(-.45,1)]
