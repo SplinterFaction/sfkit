@@ -2,7 +2,7 @@
 import sys,os,importlib,subprocess,time
 from paint import *
 mod=sys.argv[1]; S=int(sys.argv[2]) if len(sys.argv)>2 else 2048; t=time.time()
-u=importlib.import_module(mod).build(); nm=u['name']; os.makedirs('build/'+nm,exist_ok=True); b='build/'+nm+'/'
+u=importlib.import_module(mod).build(); nm=u['name']; PAL.update(u.get('palette',{})); os.makedirs('build/'+nm,exist_ok=True); b='build/'+nm+'/'
 L,use=islands(u['root']); print(len(L),'islands'); pack(L,S)
 tex=(nm+'_1.dds',nm+'_2.dds'); m=export(u['root'],use,S,b+nm+'.s3o',u,tex); print('verts %d tris %d'%s3o.stats(m))
 seen=set(); bk=[]                       # bake each texture space once, on the first piece that uses it

@@ -14,11 +14,11 @@ def key(a): g=np.floor(a[:,[0,2]]/cell).astype(int)+4096; return g[:,0]*8192+g[:
 for T in [k for k in W if 'turret' in k.lower()]:
     names=sub(W[T][0]); piv=W[T][1]
     for pitch in PI:
-        M=[]
+        M=[]; bar=[b for b in names if 'barrel' in b.lower()]
         for x in names:
-            q=P[x].copy(); o=W[x][1]
-            if 'barrel' in x.lower() and len(q): a=-np.radians(pitch); q=np.stack([q[:,0],q[:,1]*np.cos(a)-q[:,2]*np.sin(a),q[:,1]*np.sin(a)+q[:,2]*np.cos(a)],1)
-            M.append(q+o)
+            q=P[x]+W[x][1]; b=[b for b in bar if x in sub(W[b][0])]
+            if b and len(q): o=W[b[0]][1]; q=q-o; a=-np.radians(pitch); q=np.stack([q[:,0],q[:,1]*np.cos(a)-q[:,2]*np.sin(a),q[:,1]*np.sin(a)+q[:,2]*np.cos(a)],1)+o
+            M.append(q)
         M=np.concatenate(M)-piv; worst={}
         for o in W:
             if o in names or not len(P[o]): continue

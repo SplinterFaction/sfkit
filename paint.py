@@ -11,7 +11,7 @@ PAD=3
 #            colour              reflect  team  glow
 PAL={'armor':((.455,.475,.49),.50,0,0),'armor2':((.215,.235,.26),.46,0,0),'team':((.05,.05,.06),.40,.95,.10),
  'dark':((.115,.12,.13),.22,0,0),'metal':((.36,.37,.385),.75,0,0),'rubber':((.085,.08,.075),.08,0,0),'lug':((.20,.185,.165),.16,0,0),
- 'amber':((.93,.58,.07),.35,0,0),'glow':((.9,.95,1),.15,.95,.5),'rail':((.9,.95,1),.15,.97,.5),'glowP':((.60,.14,1),.2,.16,1),'glowR':((1,.06,.02),.2,.10,1),'glowO':((1,.42,.04),.2,.12,1),'glowC':((.25,.85,1),.2,.12,.9),'line':((.215,.235,.26),.46,0,0),
+ 'amber':((.93,.58,.07),.35,0,0),'glow':((.9,.95,1),.15,.95,.5),'rail':((.9,.95,1),.15,.97,.5),'glowP':((.60,.14,1),.2,.16,1),'glowR':((1,.06,.02),.2,.10,1),'glowO':((1,.42,.04),.2,.12,1),'glowC':((.25,.85,1),.2,.12,.9),'glowB':((.10,.42,1),.2,.12,1),'line':((.215,.235,.26),.46,0,0),
  'heat':((1,.36,.0),.2,.12,1),'heatgrille':((.1,.1,.1),.3,0,0),'grille':((.16,.17,.185),.5,0,0)}
 FLAT={'heatgrille','line','armor','armor2','team','dark','metal','grille'}
 
@@ -249,7 +249,7 @@ def paint(L,S,decals,ao,seed=0,dirt_top=26):
                     o=din<inn; c.shade=np.where(o,sh,c.shade); c.g=np.where(o,g0,c.g); c.h=np.where(o,h0,c.h)
                 groove(c,din-inn,.15,.15,.32)
             elif i.mat=='dark' and mn>4: groove(c,(ps%3.2)-1.6,.2,.2,.4)
-        if i.mat in('glow','glowP','glowR','glowO','glowC','heat') and i.kind=='strip' and i.size[0]>14:
+        if i.mat in('glow','glowP','glowR','glowO','glowC','glowB','heat') and i.kind=='strip' and i.size[0]>14:
             k=(s/(i.size[0]/len(i.faces)*2))%1; b_=sm(.02,.12,k)-sm(.88,.98,k); c.col=c.col*(.35+.65*b_)[...,None]; c.r*=.4+.6*b_
         if i.mat=='glow' and i.kind=='strip' and i.size[1]>8:
             k=(t/1.9)%1; b_=sm(.04,.16,k)-sm(.84,.96,k); c.r*=.25+.75*b_; c.a*=.5+.5*b_; c.col=c.col*(.2+.8*b_)[...,None]
