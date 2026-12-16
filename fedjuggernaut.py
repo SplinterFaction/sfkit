@@ -37,18 +37,16 @@ def build():
     both(slabon([(29.2,47,-36),(29.2,47,-54),(29.2,71,-52),(29.2,71,-37)],2,1,'armor2'))
     # ---- corner gun bastions
     BP=ccw([(-10,-11),(10,-11),(13,-3),(10,12),(-10,12),(-13,-3)])
-    both(stack([(x+43,z+40) for x,z in BP],[(68,6),(74,0),(80,0),(81,1)],gm,'y'))
+    both(stack([(x+44,z+44) for x,z in BP],[(72,5),(76,0),(80,0),(81,1)],gm,'y'))
+    both(block(26,36,72,80,34,52,gm,1.5,'x'))                                                   # yoke to the hull
     both(stack([(x+43,z-36) for x,z in BP],[(68,6),(74,0),(80,0),(81,1)],gm,'y'))
-    both(slabon([(56.2,72,32),(56.2,72,46),(56.2,79.5,46),(56.2,79.5,32)],1.2,.6,'team','armor2'))
+    both(slabon([(57.2,76,36),(57.2,76,50),(57.2,79.5,50),(57.2,79.5,36)],1.2,.6,'team','armor2'))
     both(slabon([(56.2,72,-44),(56.2,72,-30),(56.2,79.5,-30),(56.2,79.5,-44)],1.2,.6,'team','armor2'))
     rg=lathe([(80.6,12.6),(81.5,12.6),(82,11.6)],['metal','amber'],n=22,caps=(False,True))
-    both(rg.xf(t=(43,0,40))); both(rg.xf(t=(43,0,-36)))
+    both(rg.xf(t=(44,0,44))); both(rg.xf(t=(43,0,-36)))
     # deck between: walkway plates, rails along the deck edges
     both(slabon([(6,79.6,48),(20,79.6,48),(20,79.6,26),(6,79.6,26)][::-1],1,.5,'armor2'))
     both(slabon([(22,79.6,18),(28,79.6,18),(28,79.6,-22),(22,79.6,-22)][::-1],1,.5,'team','armor2'))
-    for z in(-20,-10,0,10):
-        both(box(27.6,28.4,80,85,z-.4,z+.4,'metal',('-y',)))
-    both(box(27.6,28.4,84.4,85.2,-20.4,10.4,'metal'))
     # ---- keep: octagonal tower under the main turret
     KP=ccw([(-8,-18),(8,-18),(18,-8),(18,8),(8,18),(-8,18),(-18,8),(-18,-8)])
     add(stack([(x,z+4) for x,z in KP],[(78,1),(80,0),(88,0),(90,2)],lambda n,c:'dark' if n[1]<-.3 else('armor' if n[1]>.5 else 'team' if abs(n[2])>.9 and c[2]>0 else 'armor2'),'y'))
@@ -81,17 +79,17 @@ def build():
     O3=((-5.5,-4.5),(5.5,-4.5),(6.5,-3),(6.5,3),(5,4.5),(-5,4.5),(-6.5,3),(-6.5,-3))
     rz=lambda z,o:[(x,y,z) for x,y in o]
     cman=loft([rz(-7,O1),rz(0,O2),rz(7,O2),rz(10,O3)],lambda n,c:'team' if n[1]>.55 else 'armor2')
-    cbar=lathe([(9,3.8),(14,3.8),(14,4.4),(16,4.4),(16,3.6),(29,3.4),(29,4.6),(31,4.6),(31,3.6),(32,3.6),(32,4.6),(34,4.6),(34,2.8),(32.5,2.2)],
+    cbar=lathe([(9,3.8),(14,3.8),(14,4.4),(16,4.4),(16,3.6),(28,3.4),(28,4.6),(30,4.6),(30,3.6),(31,3.6),(31,4.6),(33,4.6),(33,2.8),(31.5,2.2)],
                ['metal','armor2','metal','metal','glowO','glowO','glowO','dark','dark','dark','glowO','glowO','glowO'],'z',12,(False,True))
     shroud=stack([(-1.2,-1.8),(1.2,-1.8),(1.2,1.8),(-1.2,1.8)],[(16,0),(27,0)],'armor2','z')
     for i,s in((2,1),(3,-1)):
-        R=T.child('turret%d'%i,(s*43,82-H,40))
+        R=T.child('turret%d'%i,(s*44,82-H,44))
         R.add(cbody); R.add(block(-5,5,5,9,-12.5,-8,'armor2',.8))
         B=R.child('barrel%d'%i,(0,6.5,1))
         B.add(lathe([(-10,2.8),(10,2.8)],['metal'],'x',12)); B.add(cman)
         S=B.child('slide%d'%i,(0,0,0)); S.add(cbar)
         for a in(0,120,240): S.add(shroud.xf(rot('z',a),(np.sin(np.radians(a))*-4.2,np.cos(np.radians(a))*4.2,0)))
-        S.child('flare%d'%i,(0,0,34.5))
+        S.child('flare%d'%i,(0,0,33.5))
     # ---- rocket boxes on the rear bastions
     def rbox():
         L=[block(-11.5,11.5,-5.6,5.6,-10,10,lambda n,c:'dark' if n[1]<-.3 else('team' if n[1]>.5 else 'armor2' if abs(n[0])>.6 else 'armor'),1.2)]
@@ -156,7 +154,7 @@ def build():
     U,F=(0,1,0),(0,0,1)
     d('text','turret1',(25.05,8.5,-5),(1,0,0),U,10,6,False,text='04'); d('text','turret1',(-25.05,8.5,-5),(-1,0,0),U,10,6,False,text='04')
     d('vent','turret1',(0,20.6,-21.5),U,F,9,5,False)
-    d('hatch','torso',(13,80.7-H,37),U,F,7,7)
+    d('hatch','torso',(13,80.7-H,32),U,F,7,7)
     d('hazard','torso',(0,81.6-H,-35.6),U,F,30,2,False); d('hazard','torso',(0,81.6-H,-52.4),U,F,30,2,False)
     d('vent','torso',(0,78.05-H,-59),U,F,14,6,False)
     return dict(root=base,decals=D,name='fedjuggernaut',radius=93.,height=115.,mid=(0,57,0),scale=SC,dirt_top=30,palette=FED)

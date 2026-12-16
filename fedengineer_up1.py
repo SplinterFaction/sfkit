@@ -52,19 +52,25 @@ def tier(t):
             y=8+hr+i*(2*hr+1.2)
             if y+hr>Yt-.5: break
             T.add(lathe([(-10*g,hr*.6),(-9.4*g,hr),(9.4*g,hr),(10*g,hr*.6)],['metal','team' if i%2 else 'armor','metal'],'x',12,(True,True)).xf(t=(0,y,-15*g-hr-.6)))
-        T.both(block(10.2*g,11.6*g,6,Yt-1,-15*g-2*hr-1.4,-14*g,'armor2',.4))
+        ytop=8+2*hr+(nr-1)*(2*hr+1.2); zc=-15*g-hr-.6
+        T.both(block(10*g,11.4*g,6,ytop,zc-hr-.9,-14*g,'armor2',.4))           # short side cheeks, no higher than the canisters
+        strap=lathe([(-.9,hr+.5),(-.6,hr+.75),(.6,hr+.75),(.9,hr+.5)],['armor2','amber','armor2'],'x',14,(False,False))
+        for i in range(nr):
+            y=8+hr+i*(2*hr+1.2)
+            for x in(-5.5*g,5.5*g): T.add(strap.xf(t=(x,y,zc)))
+        T.add(block(-10*g,10*g,6,8.2,zc-hr-.6,-14*g,'armor2',.4,'x'))           # cradle floor
     # ================= hip pods (stage 2+): beside the pelvis, outside the thigh swing
     if t>1:
         T.add(block(-9*g,9*g,-3,6,-10*g,10*g,lambda n,c:'dark' if n[1]<-.3 else 'armor2',1.2))
-    # ================= the work deck: nano turret with the crane on its right, the nano rack in front
+    # ================= the work deck: nano turret with the crane in the middle, a nano arm either side of it
     NT=T.child('nanoturret',(0,Yt+.4,-1*g))
     NT.add(stack(ccw([(-8*g,-9*g),(8*g,-9*g),(9*g,-3*g),(7*g,5*g),(-7*g,5*g),(-9*g,-3*g)]),[(0,.8),(.8,0),(3.6*g,0),(4.6*g,[1.]*6)],
                   lambda n,c:'dark' if n[1]<-.3 else('armor' if n[1]>.6 else 'armor2'),'y'))
-    n=t+1; k=[.9,1.2,1.15,1.15][t]*g; s=5.8*k
+    n=t+1; k=[.9,1.5,1.15,1.15][t]*g; s=16*g
     NT.add(block(-(n-1)/2*s-3.4*k,(n-1)/2*s+3.4*k,4.6*g,4.6*g+3.4*k,-1*g,4.8*g,'armor2',.5*k,'x'))
     nanorack(NT,n,k,4.6*g+1.7*k,5*g,s)
-    # crane: mast on the right rear corner, boom swung forward over the arms, hook on a cable
-    mx=-6.2*g; mz=-6*g; mh=[13,16,19,20][t]*g; bl=[17,19,21,24][t]*g
+    # crane: mast at the rear centre, boom swung forward between the arms, hook on a cable
+    mx=0; mz=-6*g; mh=[13,16,19,20][t]*g; bl=[17,19,21,24][t]*g
     NT.add(block(mx-2.8*g,mx+2.8*g,4.6*g,mh,mz-2.8*g,mz+2.8*g,lambda n,c:'armor' if n[1]>.5 else 'armor2',.6*g,'y'))
     NT.add(lathe([(-3.4*g,2.8*g),(3.4*g,2.8*g)],['amber'],'x',12,(True,True)).xf(t=(mx,mh,mz)))
     tip=np.array([mx,mh+.25*bl,mz+.95*bl])
@@ -83,7 +89,7 @@ def tier(t):
     Fz,Uy=(0,0,1),(0,1,0)
     d('hazard','torso',(0,Yt-13.6,16.01*g),Fz,Uy,20*g,2.2,False)
     if t>0: d('hazard','torso',(0,8,17.51*g),Fz,Uy,22*g,3,False)
-    d('hazard','nanoturret',(mx,4.6*g+(mh-4.6*g)*.45,mz+2.01*g),Fz,Uy,3.4*g,5*g,False)
+    d('hazard','nanoturret',(mx,4.6*g+(mh-4.6*g)*.45,mz+2.81*g),Fz,Uy,3.4*g,5*g,False)
     d('vent','torso',(0,Yt+.01,-9*g),Uy,Fz,8*g,3*g,False)
     top=Yt+max(mh+.25*bl+1.3*g,4.6*g+5*k)
     return dict(root=base,decals=D,name='fedengineer'+('_up%d'%t if t else ''),radius=[15.,30.,43.,50.][t],

@@ -25,6 +25,45 @@ def nanorack(P,n,k,y,z,s):
     w=(n-1)/2*s+2.8*k
     P.add(lathe([(-w-1.2*k,1.3*k),(w+1.2*k,1.3*k)],['metal'],'x',10,(True,True)).xf(t=(0,y,z)))
 
+def hbiped(pelvis,X,H,W,hv=0.,m=1.65,team=True):
+    """heavy mech legs: biped() bones and piece names, limbs m times as thick, thigh shields, knee cap, calf block with piston, broad short foot."""
+    K=(-.33*H,-.33*H); A=(-.56*H,.40*H); ya=.11*H; t=W*(1+.35*hv); Wm=W*m; tm=t*m*.82
+    tc=lambda n,c:'dark' if n[1]<-.75 else('team' if team and n[1]>.45 else 'armor')
+    th=[xjoint(t*.5,W*.62),
+        bar2((0,0),(K[0]*.92,K[1]*.92),Wm,Wm*.86,tm*1.05,tm*.85,tc)]
+    a,b=np.array((0.,0.)),np.array(K)*.85; d=nrm(b-a); n=np.array([-d[1],d[0]])
+    for sx in(1,-1):                                                            # thigh shields on both flanks
+        q=[(sx*(Wm*.5+.2),*(a+d*H*.06+n*tm*.38)),(sx*(Wm*.5+.2),*(a+d*H*.06-n*tm*.38)),(sx*(Wm*.45+.2),*(b-n*tm*.3)),(sx*(Wm*.45+.2),*(b+n*tm*.3))]
+        th.append(slabon(q,tm*.14,tm*.06,'team' if team else 'armor','armor2'))
+    da=nrm(np.array(A)); na=np.array([-da[1],da[0]]); na=na if na[1]>0 else -na          # na: shin front
+    P=lambda f,h:np.array(A)*f+na*h
+    sh=[xjoint(tm*.5,Wm*.44),
+        bar2(tuple(np.array(A)*.03),tuple(np.array(A)*.9),Wm*.9,Wm*.7,tm*.95,tm*.68,lambda n,c:'armor' if n[2]>.2 or n[1]>.4 else 'armor2')]
+    k0,k1=P(.08,tm*.42),P(.5,tm*.36)                                           # shin plate
+    sh.append(slabon([(-Wm*.36,*k0),(Wm*.36,*k0),(Wm*.3,*k1),(-Wm*.3,*k1)],tm*.12,tm*.06,'team' if team else 'armor','armor2'))
+    c0,c1=P(.12,-tm*.42),P(.62,-tm*.33)                                        # calf block on the back of the shin
+    sh.append(loft([[(x,*(c0-na*tm*z)) for x,z in((-Wm*.38,0),(Wm*.38,0),(Wm*.34,.38),(-Wm*.34,.38))],
+                    [(x,*(c1-na*tm*z)) for x,z in((-Wm*.3,0),(Wm*.3,0),(Wm*.26,.22),(-Wm*.26,.22))]],lambda n,c:'armor2' if n[1]<.5 else 'armor'))
+    p0,p1=P(.55,-tm*.44),P(.92,-tm*.2)                                         # piston from the calf block down to the ankle
+    sh.append(beam((0,*p0),(0,*p1),Wm*.22,Wm*.22,'metal',up=(1,0,0)))
+    sh.append(beam((0,*P(.5,-tm*.46)),(0,*P(.68,-tm*.38)),Wm*.32,Wm*.32,'armor2',up=(1,0,0)))
+    kc=np.array(K)*0                                                            # knee cap at the back of the knee
+    sh.append(block(-Wm*.42,Wm*.42,-tm*.42,tm*.5,-tm*.78,-tm*.28,lambda n,c:'team' if team and n[1]>.4 else 'armor',tm*.12))
+    ft=[xjoint(min(tm*.36,ya*.9),Wm*.4),
+        block(-Wm*.5,Wm*.5,-ya*.7,ya*.3,-tm*.55,tm*.62,lambda n,c:'dark' if n[1]<-.3 else 'armor2',Wm*.08)]
+    def toe(x0,z0,z1,w,h):
+        return loft([[(x0-w/2,-ya,z0),(x0+w/2,-ya,z0),(x0+w/2*.85,-ya+h,z0),(x0-w/2*.85,-ya+h,z0)],
+                     [(x0-w/2*.9,-ya,z1-(z1-z0)*.25),(x0+w/2*.9,-ya,z1-(z1-z0)*.25),(x0+w/2*.75,-ya+h*.75,z1-(z1-z0)*.3),(x0-w/2*.75,-ya+h*.75,z1-(z1-z0)*.3)],
+                     [(x0-w*.32,-ya,z1),(x0+w*.32,-ya,z1),(x0+w*.24,-ya+h*.3,z1),(x0-w*.24,-ya+h*.3,z1)]],
+                    lambda n,c:'dark' if n[1]<-.5 else 'armor' if n[1]>.3 else 'armor2')
+    for x in(-Wm*.34,0,Wm*.34): ft.append(toe(x*1.05,tm*.2,tm*1.25,Wm*.33,ya*1.05))
+    ft.append(toe(0,-tm*.2,-tm*.95,Wm*.46,ya*.9))
+    for s,x in(('l',X),('r',-X)):
+        T=pelvis.child(s+'thigh',(x,0,0)); S=T.child(s+'leg',(0,*K)); F=S.child(s+'foot',(0,*A))
+        for pc,ps in((T,th),(S,sh),(F,ft)):
+            for q in ps: pc.add(q)
+    return Wm*.5+tm*.14
+
 SCs=[.45,.55,.65,.75,.85]; HIP=[18,24,29,36,45]; HX=[9,12,19,24,30]
 G=[1,1.05,1.12,1.18,1.28]; YS=[39,45,54,60,65]
 
@@ -35,48 +74,47 @@ def tier(t):
         if n[1]<-.5: return 'dark'
         if n[1]>.6 or n[2]>.55: return 'armor'
         return 'armor2'
-    # ================= pelvis: a dark block between the hip joints
-    px=X-W*.55
-    base.add(block(-px,px,-6,6,-8,8,lambda n,c:'dark' if n[1]<-.3 else 'armor2',1.5,'x'))
-    base.add(lathe([(5.5,7.),(9,6.),(12,7.5)],['metal','dark'],n=14,caps=(False,False)))
+    # ================= legs first: their half width sets the pelvis
+    lw=hbiped(base,X,H,W,hv)
+    px=X-lw-1.2
     base.child('dirt',(0,-H+3,-6))
-    biped(base,X,H,W,True,3,hv)
-    for th in base.children:                                                 # ankle drum no bigger than the ankle height, so it stays above ground
-        if th.name in('lthigh','rthigh'):
-            F=th.children[0].children[0]; F.items[0]=(xjoint(min(W*(1+.35*hv)*.36,.11*H*.92),W*.46),F.items[0][1])
     T=base.child('torso',(0,0,0))
-    # ================= chest: waist flaring into a broad chest, top below the shoulders
+    # ================= pelvis block with a front skirt plate, all between the thighs
+    base.add(block(-px,px,-7,12,-9*g,9*g,lambda n,c:'dark' if n[1]<-.3 else('armor' if n[1]>.6 else 'armor2'),1.5,'x'))
+    base.add(lathe([(-px-.1,5.5),(px+.1,5.5)],['metal'],'x',14,(False,False)))
+    T.add(stack(ccw([(9*g,-8),(12.4*g,-6),(11.2*g,10),(9*g,10)]),
+                [(-px*.82,.3),(-px*.82+.4,0),(px*.82-.4,0),(px*.82,.3)],lambda n,c:'team' if n[2]>.4 else 'armor2','x'))
+    # ================= segmented waist, about 60 % of the chest width
     U=[(.45,1),(1,.55),(1,-.5),(.62,-1),(-.62,-1),(-1,-.5),(-1,.55),(-.45,1)]
     ring=lambda y,hx,hz,dz=0:[(x*hx,y,z*hz+dz) for x,z in U]
-    yc=Ys-10
-    yw=13+(yc-19)*.3
-    RG=[ring(7,12,10),ring(yw,15*g,11*g),ring(yw+4,21*g,14*g),ring(yc-6,26*g,16*g,1),ring(yc,23*g,14.5*g,1)]
+    yc=Ys-10; y0=12; yb=y0+max(5.,(yc-y0)*.32)
+    cwid=28*g; wst=cwid*.6
+    for i in range(2):
+        a0=y0+(yb-y0)*i/2; a1=y0+(yb-y0)*(i+1)/2
+        T.add(stack([(x*wst*(.94+.06*i),z*wst*.72) for x,z in U][::-1],[(a0,.8),(a0+.6,0),(a1-.6,0),(a1,.8)],lambda n,c:'armor2' if abs(n[1])<.5 else 'dark','y',(False,False)))
+    T.add(stack([(x*wst*.85,z*wst*.62) for x,z in U][::-1],[(y0-1,0),(yb+1,0)],'dark','y',(False,False)))
+    # ================= chest: deep and wide, layered plates
+    RG=[ring(yb,22*g,15*g),ring(yb+(yc-yb)*.35,cwid,18*g,1),ring(yc-5,cwid,18*g,1),ring(yc,25*g,16*g,1)]
     T.add(loft(RG,hm))
-    T.both(slabon([(9*g,yc,-6*g),(17*g,yc,-6*g),(17*g,yc,11*g),(9*g,yc,13*g)],1.,.4,'team','armor2'))
     def fp(i,r0,r1,m=.12):                                                 # armour plate on loft face i between rings r0 and r1
         A,B=np.array(RG[r0][i]),np.array(RG[r0][(i+1)%8]); C,Dd=np.array(RG[r1][(i+1)%8]),np.array(RG[r1][i])
         q=np.array([A,B,C,Dd]); o=q.mean(0); return [tuple(o+(p-o)*(1-m)) for p in q]
-    T.add(slabon(fp(0,2,3),1.1,.45,'team','armor2')); T.add(slabon(fp(6,2,3),1.1,.45,'team','armor2'))
-    T.add(slabon(fp(7,2,3,.2),1.,.4,'armor','armor2'))
-    if t>1:
-        for i in(1,5): T.add(slabon(fp(i,1,2,.15),1.,.4,'armor','armor2'))
+    for i in(0,6): T.add(slabon(fp(i,1,2,.1),1.4*g,.5,'team','armor2'))      # breast plates
+    for i in(0,6): T.add(slabon(fp(i,0,1,.14),1.,.4,'armor','armor2'))        # lower ribs
+    T.add(slabon(fp(7,0,1,.16),1.2*g,.45,'armor','armor2'))                   # abdomen
+    for i in(1,5): T.add(slabon(fp(i,1,2,.15),1.,.4,'armor','armor2'))
+    # collar: raised plates on the chest top beside the head
+    T.both(slabon([(9*g,yc,-8*g),(17*g,yc,-8*g),(17*g,yc,12*g),(9*g,yc,15*g)],1.4*g,.5,'team','armor2'))
+    # reactor glow in the chest centre, under the head
+    zf=lambda y:float(np.interp(y,[RG[1][0][1],RG[2][0][1]],[RG[1][0][2],RG[2][0][2]])) if y>RG[1][0][1] else float(np.interp(y,[RG[0][0][1],RG[1][0][1]],[RG[0][0][2],RG[1][0][2]]))
+    ry=(yb+yc-7)/2; rr=min(3.4*g,(yc-7-yb)*.42)
+    T.add(lathe([(-1,rr*1.35),(1.2*g,rr*1.35),(1.6*g,rr*1.05),(1.6*g,rr*.8),(1.9*g,rr*.75),(1.9*g,0)],['armor2','armor2','metal','glow','glow'],'z',16,(False,False)).xf(t=(0,ry,zf(ry))))
     # ================= shoulders: square blocks carrying the two turrets
     dx=max(0,X+W*.62+4.6*g-32*g); Xs=30*g+dx*.8
     sh=lambda n,c:'dark' if n[1]<-.3 else('armor' if n[1]>.6 else('team' if n[1]>.2 else 'armor2'))
     for s in(1,-1):
         T.add(stack(ccw([(s*18*g,-12*g),(s*(40*g+dx),-12*g),(s*(41*g+dx),-6*g),(s*(40*g+dx),10*g),(s*(34*g+dx),13*g),(s*18*g,13*g)]),[(Ys-14,[3.5,4,5,4,3.5,3.5]),(Ys-9,0),(Ys-2.2,0),(Ys,[1.6,1.6,1.6,2.2,1.6,1.6])],sh,'y'))
         T.add(lathe([(Ys-.2,9*g),(Ys+.6,9*g),(Ys+PZ-.8,7.6*g),(Ys+PZ-.6,10*g),(Ys+PZ+.4,10*g),(Ys+PZ+.4,9.2*g)],['armor2','armor2','dark','amber','amber'],n=24,caps=(False,False)).xf(t=(s*Xs,0,0)))
-    # ================= arms hanging under the shoulders: elbow drum, armoured forearm, fist
-    ex=32*g+dx; ey=Ys-17
-    for sx in(1,-1):
-        T.add(lathe([(-4*g,3.4*g),(4*g,3.4*g)],['amber'],'x',12,(True,True)).xf(t=(sx*ex,ey,-2*g)))
-        fa=loft([[(sx*ex+x*sx,ey+y,-2*g+z) for x,y,z in r] for r in(
-            [(-3.6*g,0,-3.4*g),(3.6*g,0,-3.4*g),(3.6*g,0,3.2*g),(-3.6*g,0,3.2*g)],
-            [(-4.2*g,-9*g,0),(4.4*g,-9*g,0),(4.4*g,-7*g,8*g),(-4.2*g,-7*g,8*g)],
-            [(-3.4*g,-12*g,3*g),(3.4*g,-12*g,3*g),(3.4*g,-11*g,9*g),(-3.4*g,-11*g,9*g)])],
-            lambda n,c:'dark' if n[1]<-.6 else('team' if n[2]>.5 and n[1]>-.2 else 'armor' if n[1]>.3 else 'armor2'))
-        T.add(fa)
-        T.add(block(sx*ex-3*g,sx*ex+3*g,ey-15*g,ey-11*g,-.5*g,6*g,lambda n,c:'dark' if n[1]<-.3 else 'armor2',.8*g))
     # ================= the command head, sunk between the shoulders, and its crest
     ht=Ys-1.5
     hs=[1,1,1.1,1.15,1.2][t]; hr=lambda y,a,zb,b,zm,c,zf:[(-a*hs,y,zb),(a*hs,y,zb),(b*hs,y,zm),(c*hs,y,zf+(hs-1)*8*g),(-c*hs,y,zf+(hs-1)*8*g),(-b*hs,y,zm)]
@@ -92,43 +130,40 @@ def tier(t):
         for s in(1,-1):
             T.add(beam((s*5.5*g,ht-1.5,14*g),(s*8.5*g,ht-.4,3*g),1.6*g,1.3*g,'armor2',taper=.45))
     # ================= back: power pack; reactor from tier 2
-    T.add(block(-10*g,10*g,yc-18,yc-2,-19*g,-13*g,lambda n,c:'armor2' if n[1]<.6 else 'armor',1.2*g))
-    T.both(block(3*g,8*g,yc-6,yc-2.6,-19.6*g,-18.6*g,'heat',.3,'x'))
+    T.add(block(-10*g,10*g,yc-18,yc-2,-22*g,-15*g,lambda n,c:'armor2' if n[1]<.6 else 'armor',1.2*g))
+    T.both(block(3*g,8*g,yc-6,yc-2.6,-22.6*g,-21.6*g,'heat',.3,'x'))
     if t>1:
         R=6.2*g; zr=-20*g
         T.add(lathe([(0,R),(1.5*g,R+.8*g),(3*g,R+.8*g),(3.4*g,R),(5.6*g,R),(5.6*g,R+.8*g),(7.2*g,R+.8*g),(8.4*g,R-1.5*g),(8.4*g,0)],
-                    ['armor2','metal','armor2','glow','armor2','metal','armor2','dark'],'z',16,(False,False)).xf(rot('y',180),(0,yc-9,-17*g)))
-        for s in(1,-1): T.add(block(s*R-1.2*g,s*R+1.2*g,yc-16,yc-3,-26*g,-18*g,'armor2',.5*g))
-    # ================= hip skirts (tier 2+) beside the waist, outside the thigh swing
-    if t>1:
+                    ['armor2','metal','armor2','glow','armor2','metal','armor2','dark'],'z',16,(False,False)).xf(rot('y',180),(0,yc-9,-20*g)))
+        for s in(1,-1): T.add(block(s*R-1.2*g,s*R+1.2*g,yc-16,yc-3,-29*g,-21*g,'armor2',.5*g))
+    # ================= pauldrons: the shoulders end in heavy layered armour
+    pd=ccw([(-14*g,Ys+.5),(10*g,Ys+.5),(16*g,Ys-5),(14*g,Ys-21),(-13*g,Ys-21),(-16*g,Ys-10)])
+    th=[3.4,3.8,4.2,4.6,5][t]*g
+    p=stack(pd,[(40*g+dx,0),(40*g+dx+th,0),(40*g+dx+th+1.6*g,[1.4*g]*6)],lambda n,c:'dark' if n[1]<-.3 else('team' if n[0]>.5 or n[1]>.5 else 'armor2'),'x',(False,True))
+    T.add(p); T.add(p.mirror())
+    x2=40*g+dx+th+1.6*g                                                        # second, lower plate layered over the first
+    p2=stack(ccw([(-11*g,Ys-11),(12*g,Ys-11),(11*g,Ys-24),(-10*g,Ys-24)]),[(x2-1.2*g,0),(x2+.4*g,0),(x2+1.4*g,[.9*g]*4)],lambda n,c:'dark' if n[1]<-.3 else('armor' if n[0]>.5 else 'armor2'),'x',(False,True))
+    T.add(p2); T.add(p2.mirror())
+    if t>0:
+        for z in(-7*g,3*g):
+            q=block(x2+.2*g,x2+1.9*g,Ys-20,Ys-15.5,z,z+3.4*g,'armor2',.4*g,'x'); T.add(q); T.add(q.mirror())
+    if t>2:                                                                    # top ridge
+        q=block(40*g+dx,x2+.6*g,Ys+.2,Ys+1.8*g,-12*g,8*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.6*g); T.add(q); T.add(q.mirror())
+    if t>3:                                                                    # spikes on the pauldrons
         for s in(1,-1):
-            T.add(slabon([(s*9*g,6,12*g),(s*9*g,6,4*g),(s*9*g,16,5*g),(s*9*g,16,13*g)],1.4,.5,'armor','armor2'))
-    # ================= pauldrons (tier 1+), outside the shoulders, low enough for the gun to pass over
-    if True:
-        pd=ccw([(-13*g,Ys-1),(9*g,Ys-1),(14*g,Ys-6),(12*g,Ys-17),(-12*g,Ys-17),(-14*g,Ys-9)])
-        pa=[(z,y) for z,y in pd]
-        lv=[(41*g+dx,0),(43*g+dx,0),(44.4*g+dx,[1.2]*6)] if t==0 else [(41*g+dx,0),(44*g+dx,0),(46*g+dx,[1.5]*6)] if t<3 else [(41*g+dx,0),(45*g+dx,0),(47.5*g+dx,[1.8]*6)]
-        p=stack(pa,lv,lambda n,c:'dark' if n[1]<-.3 else('team' if n[0]>.5 or n[1]>.5 else 'armor2'),'x',(False,True))
-        T.add(p); T.add(p.mirror())
-        if t>2:
-            for z in(-6*g,2*g):
-                s=block(44*g+dx,47*g+dx,Ys-15,Ys-11,z,z+3*g,'armor2',.4,'x'); T.add(s); T.add(s.mirror())
-        if t>3:                                                              # spikes on the pauldrons
-            for s in(1,-1):
-                T.add(beam((s*(46*g+dx),Ys-3,-8*g),(s*(51*g+dx),Ys-1,-15*g),2.4*g,2.0*g,'armor2',taper=.3))
-    # ================= rear crest fins (tier 3+), behind the reach of both turrets
+            T.add(beam((s*(x2-1*g),Ys-3,-9*g),(s*(x2+4*g),Ys-1,-17*g),2.6*g,2.2*g,'armor2',taper=.3))
+    # ================= rear crest banners (tier 3+): a swept pair growing out of the reactor housing
     if t>2:
-        fz=-27*g
-        T.add(block(-3*g,3*g,yc-16,yc-6,-26*g,-16*g,'armor2',.6*g))
-        for s in([1,-1] if t>3 else [0]):
-            fin=ccw([(-20*g,yc-16),(-30*g,yc-16),(-37*g,yc+(14 if t>3 else 12)*g),(-33*g,yc+(16 if t>3 else 14)*g),(-25*g,yc)])
-            x0=s*4*g
-            T.add(stack(fin,[(x0-1.4*g,.3),(x0-1*g,0),(x0+1*g,0),(x0+1.4*g,.3)],lambda n,c:'team' if abs(n[0])>.5 else 'armor2','x'))
-    # ================= knee guards on the legs (tier 3+)
-    if t>2:
-        for nm in('lleg','rleg'):
-            L=[c for c in base.children if c.name==nm[0]+'thigh'][0].children[0]
-            L.add(block(-W*.42,W*.42,-W*.25,W*.85,W*.3,W*.85,lambda n,c:'team' if n[1]>.4 else 'armor',W*.12))
+        hgt=(14 if t>3 else 11)*g
+        for sx in(1,-1):
+            P=[]
+            for f in np.linspace(0,1,5):
+                c=np.array([sx*(3.6*g+2.6*g*f),yc-8+(hgt+8)*f**.9,-23*g-15*g*f**1.3])
+                ch=(9*g)*(1-.75*f); tk=(2.6*g)*(1-.7*f)
+                dz=nrm(np.array([0,-.35,-1.]))
+                P.append([tuple(c+np.array([sx*tk/2*o,0,0])+dz*ch*z) for o,z in((-1,-.4),(1,-.4),(.6,.6),(-.6,.6))])
+            T.add(loft(P,lambda n,c:'team' if abs(n[0])>.6 else 'armor2'))
     # ================= the disruption cannon on the right shoulder
     R1=T.child('turret1',(-Xs,Ys+PZ+.4,0)); rb=[3.4,3.8,4.2,4.6,5][t]; L=[34,38,42,46,50][t]; by=8.5*g+rb-3.2
     R1.add(stack(ccw([(-8*g,-10*g),(8*g,-10*g),(9.4*g,-3*g),(7*g,6.5*g),(-7*g,6.5*g),(-9.4*g,-3*g)]),[(0,.8),(.8,0),(4.4*g,0),(5.6*g,[1.]*6)],
@@ -164,12 +199,29 @@ def tier(t):
     NT.add(block(-w-3.4*k,w+3.4*k,4.4*g-1.6*k,4.4*g+1.6*k,-1*g,3.6*g,'armor2',.5*k,'x'))
     nanorack(NT,n,k,4.4*g,4.2*g,s)
     if t>0: NT.add(lathe([(0,1.1*g),(6*g,.9*g),(6.4*g,.4*g),(14*g,.15*g)],['metal','dark','dark'],n=5).xf(t=(-4.5*g,5,-6.5*g)))
+    # ================= two light cannons on the pauldrons (weapons 2 and 3): short single barrel, orange coil and muzzle
+    Lg=L*.38; rg=1.1*g+.08*t; yl=Ys+.5 if t<3 else Ys+1.8*g; xl=40*g+dx+th+.4*g
+    LT=[lathe([(0,3.2*g),(.8*g,3.2*g),(1.3*g,2.7*g)],['dark','armor2'],n=14,caps=(False,True)),
+        block(-2.6*g,-1.5*g,1*g,4.4*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x'),block(1.5*g,2.6*g,1*g,4.4*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x')]
+    LB=[lathe([(-1.6*g,1*g),(1.6*g,1*g)],['metal'],'x',8,(False,False)),
+        stack([(-1.4*g,-1.3*g),(1.4*g,-1.3*g),(1.4*g,.9*g),(.9*g,1.5*g),(-.9*g,1.5*g),(-1.4*g,.9*g)],[(-3.4*g,.3*g),(-2.9*g,0),(2.2*g,0),(2.8*g,.3*g)],lambda n,c:'team' if n[1]>.5 else 'armor','z')]
+    zc0=2.6*g
+    SL=[lathe([(zc0,rg*.95),(zc0+1.2*g,rg*.95),(zc0+1.2*g,rg*1.3),(zc0+2.6*g,rg*1.3),(zc0+2.6*g,rg*.8),(Lg-2.2*g,rg*.72),(Lg-2.2*g,rg*1.2),(Lg-.3*g,rg*1.25),(Lg,rg*.95),(Lg,rg*.5),(Lg-.6*g,0)],
+               ['metal','metal','glowO','metal','metal','metal','armor2','dark','dark','glowO'],'z',10,(False,False))]
+    for i,sx in((2,1),(3,-1)):
+        R=T.child('turret%d'%i,(sx*xl,yl,3*g))
+        for p in LT: R.add(p)
+        B=R.child('barrel%d'%i,(0,3*g,0))
+        for p in LB: B.add(p)
+        S=B.child('slide%d'%i,(0,0,0))
+        for p in SL: S.add(p)
+        S.child('flare%d'%i,(0,0,Lg+.5))
     # ================= painted details
     d=lambda kind,piece,c,n,up,w,h,mir=True,**q: D.append(dict(kind=kind,piece=piece,c=V(*c),n=nrm(n),up=nrm(up),w=w,h=h,mir=mir,**q))
     Fz,Uy=(0,0,1),(0,1,0)
-    d('vent','torso',(0,yc-2+.01,-16*g),(0,1,0),Fz,9*g,3.4*g,False)
+    d('vent','torso',(0,yc-2+.01,-18.5*g),(0,1,0),Fz,9*g,3.4*g,False)
     d('text','torso',(0,yc+.01,-5*g),Uy,Fz,9*g,4*g,False,text='CMD')
-    if t>1: d('hazard','torso',(0,yc-15,-19.01*g),(0,0,-1),Uy,12*g,2.4*g,False)
+    if t>1: d('hazard','torso',(0,yc-15,-22.01*g),(0,0,-1),Uy,12*g,2.4*g,False)
     top=max(Ys+PZ+by+rb+2.5,(yc+16*g) if t>2 else 0)
     return dict(root=base,decals=D,name='fedcommander'+('_up%d'%t if t else ''),radius=[24.,29.,43.,52.,67.][t],
                 height=round((H+top)*SC,1),mid=(0,round((H+top)*SC/2,1),0),scale=SC,dirt_top=H*.55,palette=FED)
