@@ -68,7 +68,7 @@ def tier(t):
         base.both(stack(WP,[(7,1),(8,0),(10.8,0),(13.4,wi)],lambda n,c:'dark' if n[1]<-.3 else('team' if .2<n[1]<.97 else 'armor' if n[1]>.5 else 'armor2'),'y'))
         base.both(slabon([(17,13.4,9),(26.4,13.4,9),(26,13.4,5.4),(23.2,13.4,-2.6),(17,13.4,-2.6)],.9,.45,'armor2'))
         for k in range(3): base.both(box(17.6,22,13.2,14.4,-5.2-k*2.4,-4.2-k*2.4,'heat',('-y',)))
-        stk=lathe([(8.4,1.6),(9.4,2.2),(19.6,2.2),(20,2.7),(22,2.7),(22.3,2.1),(21.4,1.4)],['dark','armor2','metal','metal','dark','heat'],n=10,caps=(True,True))
+        stk=lathe([(8.4,1.6),(9.4,2.2),(15.6,2.2),(16,2.7),(17.8,2.7),(18.1,2.1),(17.2,1.4)],['dark','armor2','metal','metal','dark','heat'],n=10,caps=(True,True))
         base.both(stk.xf(t=(11.8,0,-38.9)))
     # ================= tier 3: swept fins outside the rear wheels
     if t>2:
@@ -76,8 +76,6 @@ def tier(t):
         for a,b in zip(FN,FN[1:]+FN[:1]): fi.append(3. if (a[0]+b[0])/2>26 and (a[1]+b[1])/2>-41 else .8)
         base.both(stack(FN,[(10.4,.8),(11.2,0),(13.4,0),(16.2,fi)],lambda n,c:'dark' if n[1]<-.3 else('team' if .2<n[1]<.97 else 'armor' if n[1]>.5 else 'armor2'),'y'))
         base.both(block(34.8,38,12,13.4,-45.6,-44.4,'heat',.25,'x'))
-        for x in(14.6,22.6): base.both(box(x-.3,x+.3,17.4,21,-39.2,-38.6,'metal',('-y',)))
-        base.both(box(14.3,22.9,20.4,21,-39.2,-38.6,'metal'))
     # ================= tier 4: ladders, rails, a second aerial
     if t>3:
         for z0,z1 in((10,20),(21,31)): base.both(slabon([(44,8,z0),(44,8,z1),(44,11.4,z1),(44,11.4,z0)],.8,.4,'armor2'))
