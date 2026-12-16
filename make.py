@@ -9,7 +9,7 @@ seen=set(); bk=[]                       # bake each texture space once, on the f
 for pn,LL,at in use:
     if LL and LL[0].part.ao and id(LL[0].part) not in seen:
         seen.add(id(LL[0].part)); pn in bk or bk.append(pn)
-subprocess.run(['./blend.sh','bake_ao.py',b+nm+'.s3o',b+'ao.png',str(S),str(16*u.get('scale',1.)),','.join(bk)],check=True)
+subprocess.run(['./blend.sh','bake_ao.py',b+nm+'.s3o',b+'ao.png',str(S),str(16*u.get('scale',1.)),','.join(bk),'0' if u.get('dirt_top',26)>0 else '-200'],check=True)
 ao=np.array(Image.open(b+'ao.png').convert('L'))/255.; ao=ndi.gaussian_filter(ao,.7)
 a,bb,n=paint(L,S,u['decals'],ao,dirt_top=u.get('dirt_top',26))
 Image.fromarray(a).save(b+nm+'_1.png'); Image.fromarray(a[...,:3]).save(b+nm+'_1rgb.png'); Image.fromarray(a[...,3]).save(b+nm+'_1a.png'); Image.fromarray(bb).save(b+nm+'_2.png'); Image.fromarray(n).save(b+nm+'_n.png')

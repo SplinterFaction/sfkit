@@ -5,7 +5,7 @@ SC=.35
 def build():
     base=Piece('base',(0,0,0)); D=[]
     def hm(n,c):
-        if n[1]<-.4: return 'dark'
+        if n[1]<-.4: return 'armor2'
         if c[2]>7.4: return 'armor2'
         if n[1]>.8: return 'team'
         return 'armor'

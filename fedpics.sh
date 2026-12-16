@@ -1,6 +1,6 @@
 #!/bin/bash
 # fedpics.sh name ... : renders of finished Fed units into the user's folder: full sheet, plus old next to new
-cd ~/sfkit; O="/mnt/i/claude space/Splinterfaction Texture and Models/fed-walkers-remodel/pictures"; mkdir -p "$O"
+cd ~/sfkit; O="/mnt/i/claude space/Splinterfaction Texture and Models/${DIR:-fed-walkers-remodel}/pictures"; mkdir -p "$O"
 for n in "$@"; do cp out/${n}_sheet.png "$O/$n.png"; python3 - "$n" "$O/${n}_old-vs-new.png" <<'P'
 import sys; from PIL import Image,ImageOps
 n,o=sys.argv[1:]; W,H=1000,700; im=Image.new('RGB',(2*W,2*H))

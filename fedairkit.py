@@ -10,7 +10,7 @@ def tree_scale(pc,k):
     pc.items=[(Part([_sf(f,k) for f in p.faces],p.ao,p.density),[tuple(np.array(a,float)*k) for a in at]) for p,at in pc.items]
     for c in pc.children: tree_scale(c,k)
 
-def plate(poly,y0,y1,top,c=.35,bot='dark',side='armor2'):
+def plate(poly,y0,y1,top,c=.35,bot='armor2',side='armor2'):
     """flat wing plate in plan (x,z) between heights y0..y1, chamfered top edge c"""
     p=ccw(poly)
     return stack(p,[(y0,c*.4),(y0+(y1-y0)*.35,0),(y1-(y1-y0)*.2,0),(y1,c)],lambda n,_:bot if n[1]<-.5 else(top if n[1]>.5 else side),'y')
@@ -24,15 +24,15 @@ def feather(base,tip,w0,w1,y,t,mat):
 def nacelle(L,R,mat='armor',front=None):
     """engine pod along z, nozzle mouth at z=0, intake at z=L; returns parts (origin = nozzle centre)"""
     front=front or [(L,R*.62),(L-.3,R*.95)]
-    pr=front+[(L-1.2,R),(L-1.2,R*1.07),(L*.55,R*1.07),(L*.55,R),(L*.28,R),(L*.28,R*1.05),(1.3,R*1.05),(.9,R*.92),(.25,R*.86),(.25,R*.66),(1.6,R*.5)]
-    mats=['dark','armor2','armor2',mat,'armor2','armor2','armor2',mat,'armor2','metal','metal','heat']
-    return lathe(pr[::-1],mats[::-1],'z',14,(True,True))
+    pr=front+[(L-1.2,R),(L-1.2,R*1.07),(L*.55,R*1.07),(L*.55,R),(1.3,R),(.25,R*.86),(.25,R*.66),(1.6,R*.5)]
+    mats=['dark','armor2','armor2',mat,'armor2','armor2','metal','metal','heat']
+    return lathe(pr[::-1],mats[::-1],'z',10,(True,True))
 
 def ball(r,ring=True):
     """turret ball about its own origin"""
-    pr=[(-r,0),(-r*.92,r*.4),(-r*.7,r*.72),(-r*.38,r*.93),(0,r),(r*.38,r*.93),(r*.7,r*.72),(r*.92,r*.4),(r,0)]
-    out=[lathe(pr,['dark','armor2','armor2','armor2','armor2','armor2','armor2','dark'],'z',10,(False,False))]
-    if ring: out.append(lathe([(-r*.2,r*1.06),(r*.2,r*1.06)],['amber'],'x',14,(True,True)))
+    pr=[(-r,0),(-r*.87,r*.5),(-r*.5,r*.87),(0,r),(r*.5,r*.87),(r*.87,r*.5),(r,0)]
+    out=[lathe(pr,['dark','armor2','armor2','armor2','armor2','dark'],'z',10,(False,False))]
+    if ring: out.append(lathe([(-r*.2,r*1.06),(r*.2,r*1.06)],['amber'],'x',10,(True,True)))
     return out
 
 def gatling(L,r=.85,nb=3,muz='glowO'):
@@ -43,3 +43,13 @@ def gatling(L,r=.85,nb=3,muz='glowO'):
         a=2*np.pi*i/nb; out.append(br.xf(t=(np.cos(a)*r*.48,np.sin(a)*r*.48,0)))
     out.append(lathe([(L*.62,r*.82),(L*.62+.5,r*.82)],['armor2'],'z',10,(True,True)))
     return out
+
+def underplate(poly,y,t,mat='armor'):
+    """thin plate hung under a surface at height y (plan polygon), for readable undersides"""
+    return stack(ccw(poly),[(y-t,min(t*.8,.3)),(y-t*.4,0),(y+.05,0)],lambda n,_:mat if n[1]<-.5 else 'armor2','y',(True,False))
+
+import os
+def airlift(base,SC):
+    """AIRLIFT=1 raises the whole craft 60 elmos for the build, so bake_ao's ground plane does not black out the underside.
+    fedairfix.py puts the root offset back afterwards (UVs and textures do not depend on the offset)."""
+    if os.environ.get('AIRLIFT'): base.off=(base.off[0],base.off[1]+60/SC,base.off[2])

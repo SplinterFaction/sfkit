@@ -18,7 +18,8 @@ for p,o,_ in s3o.walk(m['root']):
     uv=me.uv_layers.new(); li=np.array([l.vertex_index for l in me.loops]); q=v[li][:,6:8].copy(); uv.data.foreach_set('uv',q.astype('f4').ravel())
     me.materials.append(mt); ob=bpy.data.objects.new(p['name'],me); ob.matrix_world=C@Matrix.Translation(o); sc.collection.objects.link(ob)
     if p['name'] in bake: obs.append(ob)
-g=bpy.data.meshes.new('g'); g.from_pydata([(-400,-400,0),(400,-400,0),(400,400,0),(-400,400,0)],[],[(0,1,2,3)]); sc.collection.objects.link(bpy.data.objects.new('g',g))
+gy=float(a[5]) if len(a)>5 else 0.   # ground height: far down for aircraft
+g=bpy.data.meshes.new('g'); g.from_pydata([(-400,-400,gy),(400,-400,gy),(400,400,gy),(-400,400,gy)],[],[(0,1,2,3)]); sc.collection.objects.link(bpy.data.objects.new('g',g))
 sc.render.bake.margin=2; first=True
 for ob in obs:
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active=ob

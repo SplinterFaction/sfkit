@@ -47,6 +47,7 @@ def area2(p): x,y=np.asarray(p).T; return .5*np.sum(x*np.roll(y,-1)-y*np.roll(x,
 def loft(secs,mat,caps=(True,True),skip=()):
     """secs: list of equally long 3d rings. Outward orientation is fixed automatically. skip: ring edge indexes to leave out"""
     secs=[np.asarray(s,float) for s in secs]; k=len(secs[0]); F=[]
+    assert all(len(x)==k for x in secs),'loft: all sections need the same number of points, got %s'%[len(x) for x in secs]
     ctr=np.mean([s.mean(0) for s in secs],0); polys=[]
     for a,b in zip(secs,secs[1:]):
         for i in range(k):

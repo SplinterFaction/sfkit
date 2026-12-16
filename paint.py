@@ -273,7 +273,7 @@ def paint(L,S,decals,ao,seed=0,dirt_top=26):
             else: c.col=lerp(c.col,mc,w*.75)
             c.a*=1-w*.8*(i.mat=='team'); c.g=c.g*(1-w)+.75*w
         A=ao[i.y:i.y+i.h,i.x:i.x+i.w] if i.part.ao else np.ones(shp)*.8
-        dirt=sm(dirt_top,min(3,dirt_top*.12),Py)*(.42+.22*big)*(i.mat not in('rubber',))*paintm*(0.55 if i.mat in('dark','lug') else 1); dirt=np.clip(dirt+.18*sm(.3,1.6,big)*(1-A)*paintm,0,.75)
+        dirt=(sm(dirt_top,min(3,dirt_top*.12),Py) if dirt_top>0 else 0*Py)*(.42+.22*big)*(i.mat not in('rubber',))*paintm*(0.55 if i.mat in('dark','lug') else 1); dirt=np.clip(dirt+.18*sm(.3,1.6,big)*(1-A)*paintm,0,.75)
         c.col=lerp(c.col,(.36,.30,.23),dirt); c.a*=1-.85*dirt; c.g*=1-.8*dirt
         up=(.80+.20*max(N[1],0)+.06*min(N[1],0)) if i.kind=='flat' else .92        # tops read brighter from the game camera
         k=np.clip(c.shade*(.30+.70*np.clip(A,0,1)**.9)*up,0,1.25)

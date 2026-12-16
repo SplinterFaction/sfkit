@@ -15,15 +15,15 @@ def nanoarm(k):
         r=rot('z',a); arm.append(beam((0,2.8*k,7.6*k),(0,4.0*k,11.4*k),1.8*k,1.1*k,'armor').xf(r)); arm.append(beam((0,4.05*k,11.1*k),(0,2.1*k,15.2*k),1.6*k,1.*k,'armor2',taper=.5).xf(r))
     return arm
 
-def nanorack(P,n,k,y,z,s):
-    """n arms side by side on piece P, pivots at height y, z; spacing s. Adds nanoarmN/nanopointN."""
+def nanorack(P,n,k,y,z,s,x0=0.):
+    """n arms side by side on piece P, pivots at height y, z; spacing s, centred on x0. Adds nanoarmN/nanopointN."""
     arm=nanoarm(k)
     for i in range(n):
-        x=(i-(n-1)/2)*s; A=P.child('nanoarm%d'%(i+1),(x,y,z))
+        x=x0+(i-(n-1)/2)*s; A=P.child('nanoarm%d'%(i+1),(x,y,z))
         for p in arm: A.add(p)
         A.child('nanopoint%d'%(i+1),(0,0,16*k))
     w=(n-1)/2*s+2.8*k
-    P.add(lathe([(-w-1.2*k,1.3*k),(w+1.2*k,1.3*k)],['metal'],'x',10,(True,True)).xf(t=(0,y,z)))
+    P.add(lathe([(-w-1.2*k,1.3*k),(w+1.2*k,1.3*k)],['metal'],'x',10,(True,True)).xf(t=(x0,y,z)))
 
 def hbiped(pelvis,X,H,W,hv=0.,m=1.65,team=True):
     """heavy mech legs: biped() bones and piece names, limbs m times as thick, thigh shields, knee cap, calf block with piston, broad short foot."""
@@ -69,7 +69,7 @@ G=[1,1.05,1.12,1.18,1.28]; YS=[39,45,54,60,65]
 
 def tier(t):
     SC=SCs[t]; H=HIP[t]/SC; X=HX[t]/SC; g=G[t]; Ys=YS[t]; D=[]
-    base=Piece('pelvis',(0,H,0)); W=H*[.29,.3,.34,.36,.38][t]; hv=[.4,.5,.65,.8,1.][t]; PZ=4.5*g
+    base=Piece('pelvis',(0,H,0)); W=H*[.29,.3,.34,.36,.38][t]; hv=[.4,.5,.65,.8,1.][t]; PZ=5.5*g
     def hm(n,c):
         if n[1]<-.5: return 'dark'
         if n[1]>.6 or n[2]>.55: return 'armor'
@@ -114,7 +114,7 @@ def tier(t):
     sh=lambda n,c:'dark' if n[1]<-.3 else('armor' if n[1]>.6 else('team' if n[1]>.2 else 'armor2'))
     for s in(1,-1):
         T.add(stack(ccw([(s*18*g,-12*g),(s*(40*g+dx),-12*g),(s*(41*g+dx),-6*g),(s*(40*g+dx),10*g),(s*(34*g+dx),13*g),(s*18*g,13*g)]),[(Ys-14,[3.5,4,5,4,3.5,3.5]),(Ys-9,0),(Ys-2.2,0),(Ys,[1.6,1.6,1.6,2.2,1.6,1.6])],sh,'y'))
-        T.add(lathe([(Ys-.2,9*g),(Ys+.6,9*g),(Ys+PZ-.8,7.6*g),(Ys+PZ-.6,10*g),(Ys+PZ+.4,10*g),(Ys+PZ+.4,9.2*g)],['armor2','armor2','dark','amber','amber'],n=24,caps=(False,False)).xf(t=(s*Xs,0,0)))
+        T.add(lathe([(Ys-.2,8*g),(Ys+.6,7.4*g),(Ys+PZ-.8,7.4*g),(Ys+PZ-.6,10*g),(Ys+PZ+.4,10*g),(Ys+PZ+.4,9.2*g)],['armor2','armor2','dark','amber','amber'],n=24,caps=(False,False)).xf(t=(s*Xs,0,0)))
     # ================= the command head, sunk between the shoulders, and its crest
     ht=Ys-1.5
     hs=[1,1,1.1,1.15,1.2][t]; hr=lambda y,a,zb,b,zm,c,zf:[(-a*hs,y,zb),(a*hs,y,zb),(b*hs,y,zm),(c*hs,y,zf+(hs-1)*8*g),(-c*hs,y,zf+(hs-1)*8*g),(-b*hs,y,zm)]
@@ -148,11 +148,9 @@ def tier(t):
     if t>0:
         for z in(-7*g,3*g):
             q=block(x2+.2*g,x2+1.9*g,Ys-20,Ys-15.5,z,z+3.4*g,'armor2',.4*g,'x'); T.add(q); T.add(q.mirror())
-    if t>2:                                                                    # top ridge
-        q=block(40*g+dx,x2+.6*g,Ys+.2,Ys+1.8*g,-12*g,8*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.6*g); T.add(q); T.add(q.mirror())
     if t>3:                                                                    # spikes on the pauldrons
         for s in(1,-1):
-            T.add(beam((s*(x2-1*g),Ys-3,-9*g),(s*(x2+4*g),Ys-1,-17*g),2.6*g,2.2*g,'armor2',taper=.3))
+            T.add(beam((s*(x2-.5*g),Ys-6,-13*g),(s*(x2+4*g),Ys-4.5,-20*g),2.6*g,2.2*g,'armor2',taper=.3))
     # ================= rear crest banners (tier 3+): a swept pair growing out of the reactor housing
     if t>2:
         hgt=(14 if t>3 else 11)*g
@@ -196,22 +194,24 @@ def tier(t):
     NT.add(stack(ccw([(-6.5*g,-9*g),(6.5*g,-9*g),(7.8*g,-3*g),(6.5*g,3*g),(-6.5*g,3*g),(-7.8*g,-3*g)]),[(0,.8),(.8,0),(4.2*g,0),(5.4*g,[1.]*6)],
                   lambda n,c:'dark' if n[1]<-.3 else('team' if n[1]>.6 else 'armor2'),'y'))
     w=(n-1)/2*s
-    NT.add(block(-w-3.4*k,w+3.4*k,4.4*g-1.6*k,4.4*g+1.6*k,-1*g,3.6*g,'armor2',.5*k,'x'))
-    nanorack(NT,n,k,4.4*g,4.2*g,s)
+    xo=-3*g if t>1 else 0.
+    NT.add(block(xo-w-3.4*k,xo+w+3.4*k,4.4*g-1.6*k,4.4*g+1.6*k,-1*g,3.6*g,'armor2',.5*k,'x'))
+    nanorack(NT,n,k,4.4*g,4.2*g,s,xo)
     if t>0: NT.add(lathe([(0,1.1*g),(6*g,.9*g),(6.4*g,.4*g),(14*g,.15*g)],['metal','dark','dark'],n=5).xf(t=(-4.5*g,5,-6.5*g)))
     # ================= two light cannons on the pauldrons (weapons 2 and 3): short single barrel, orange coil and muzzle
-    Lg=L*.38; rg=1.1*g+.08*t; yl=Ys+.5 if t<3 else Ys+1.8*g; xl=40*g+dx+th+.4*g
+    Lg=L*.42; rg=1.3*g+.08*t; yl=Ys+.5; xl=x2+2.6*g; lz=1*g
     LT=[lathe([(0,3.2*g),(.8*g,3.2*g),(1.3*g,2.7*g)],['dark','armor2'],n=14,caps=(False,True)),
-        block(-2.6*g,-1.5*g,1*g,4.4*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x'),block(1.5*g,2.6*g,1*g,4.4*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x')]
+        block(-2.6*g,-1.5*g,.8*g,4.1*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x'),block(1.5*g,2.6*g,.8*g,4.1*g,-2*g,2.2*g,lambda n,c:'team' if n[1]>.5 else 'armor2',.3*g,'x')]
     LB=[lathe([(-1.6*g,1*g),(1.6*g,1*g)],['metal'],'x',8,(False,False)),
-        stack([(-1.4*g,-1.3*g),(1.4*g,-1.3*g),(1.4*g,.9*g),(.9*g,1.5*g),(-.9*g,1.5*g),(-1.4*g,.9*g)],[(-3.4*g,.3*g),(-2.9*g,0),(2.2*g,0),(2.8*g,.3*g)],lambda n,c:'team' if n[1]>.5 else 'armor','z')]
+        stack([(-1.4*g,-1.3*g),(1.4*g,-1.3*g),(1.4*g,.9*g),(.9*g,1.5*g),(-.9*g,1.5*g),(-1.4*g,.9*g)],[(-2.3*g,.3*g),(-1.8*g,0),(2.2*g,0),(2.8*g,.3*g)],lambda n,c:'team' if n[1]>.5 else 'armor','z')]
     zc0=2.6*g
     SL=[lathe([(zc0,rg*.95),(zc0+1.2*g,rg*.95),(zc0+1.2*g,rg*1.3),(zc0+2.6*g,rg*1.3),(zc0+2.6*g,rg*.8),(Lg-2.2*g,rg*.72),(Lg-2.2*g,rg*1.2),(Lg-.3*g,rg*1.25),(Lg,rg*.95),(Lg,rg*.5),(Lg-.6*g,0)],
                ['metal','metal','glowO','metal','metal','metal','armor2','dark','dark','glowO'],'z',10,(False,False))]
     for i,sx in((2,1),(3,-1)):
-        R=T.child('turret%d'%i,(sx*xl,yl,3*g))
+        R=T.child('turret%d'%i,(sx*xl,yl,lz))
         for p in LT: R.add(p)
-        B=R.child('barrel%d'%i,(0,3*g,0))
+        T.add(block(x2+.6*g if sx>0 else -xl-1.5*g,xl+1.5*g if sx>0 else -(x2+.6*g),Ys-2.5,Ys+.5,lz-1.6*g,lz+1.6*g,lambda n,c:'armor2' if n[1]<.5 else 'armor',.4*g,'x'))
+        B=R.child('barrel%d'%i,(0,2.5*g,0))
         for p in LB: B.add(p)
         S=B.child('slide%d'%i,(0,0,0))
         for p in SL: S.add(p)

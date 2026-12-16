@@ -19,7 +19,7 @@ def finish(root,SC,decals=()):
     rec(root)
     for d in decals: d['c']=d['c']*k; d['w']*=k; d['h']*=k
     return root
-def topbot(top='armor',side='armor2',bot='dark',lim=.35):
+def topbot(top='armor',side='armor2',bot='armor2',lim=.35):
     return lambda n,c: bot if n[1]<-lim else (top if n[1]>lim else side)
 def plate(outline,y,t,mat,c=None,bc=None):
     """flat wing/plate: outline (x,z) any winding, centred at height y, thickness t, top chamfer c, bottom chamfer bc"""

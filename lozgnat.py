@@ -18,14 +18,14 @@ def build():
         A.add(b,A.body([(z0-.15,w0*.82,b0+.3,t0-.35),(z0-.6,w0,b0,t0),(m,w1*1.04,b1,t1),(z1+.05,w1*.82,b1+.3,t1-.35)],SIDE))
     A.add(b,A.lathe([(-10.5,.7),(-12.4,.18)],['armor2'],'z',6,at=(0,4.1,0)))                                          # sting
     # compound eyes: two big faceted domes on the head sides plus a small sensor eye on the brow
-    A.add(b,A.eye((1.9,4.6,9.3),2.5,'x',['dark','glow','dark','glow'],9),both=True)
+    A.add(b,A.eye((1.6,4.7,9.4),2.7,mat=['armor2','team','team','glow','glow'],n=10,sq=.9,yaw=35,pitch=10),both=True)
     A.add(b,A.lathe([(10.4,.8),(11.0,.6),(11.3,0)],['glowR','glowR'],'z',8,(False,False),at=(0,5.6,0),smooth=False))
     # feelers: long and swept forward-out from the brow
     A.add(b,A.beam((.9,6.6,8.6),(3.2,7.8,12.4),.34,.34,'armor2')+A.beam((3.2,7.8,12.4),(5.6,6.2,16.2),.3,.3,'armor2',taper=.5),both=True)
     # ---------------- front wings: short, raked forward, a jet pod under each
-    A.add(b,A.wing([(3.2,6.4,2.4,4.6,.55),(8.2,6.6,3.4,3.3,.48)],TOP,(True,False))+A.wing([(8.2,6.6,3.4,3.3,.48),(12.6,6.9,4.1,2.2,.34),(15.2,6.3,4.9,1.8,.2)],SIDE,(False,True)),both=True)
+    A.add(b,A.wing([(3.2,6.4,2.4,4.6,.55),(8.2,6.6,3.4,3.3,.48)],TOP,(True,False))+A.wing([(8.2,6.6,3.4,3.3,.48),(12.2,6.8,4.0,2.3,.34),(14.2,6.1,4.5,1.9,.24),(15.3,5.2,4.7,1.8,.14)],SIDE,(False,True)),both=True)
     A.add(b,A.beam((3.6,4.95,6.1),(13.4,2.25,5.9),.45,.35,'armor2'),both=True)                                          # leading spar
-    A.add(b,A.nozzle((9.9,1.8,1.6),1.15,5.8)+A.beam((9.9,2.6,3.6),(9.9,3.25,5.6),.5,1.2,'armor2'),both=True)
+    A.add(b,A.nozzle((9.9,1.8,1.6),1.15,5.8),both=True)
     # ---------------- rear wings: long, swept back to the trailing tips
     A.add(b,A.wing([(3.6,1.2,-3.6,5.2,.55),(9.6,-2.6,-6.7,4.3,.45)],TOP,(True,False))+A.wing([(9.6,-2.6,-6.7,4.3,.45),(14,-6.2,-8.7,3.4,.32),(16.3,-8.2,-9.7,3.0,.2)],SIDE,(False,True)),both=True)
     A.add(b,A.beam((3.8,5.65,.8),(15.4,3.3,-8.4),.5,.38,'armor2'),both=True)
