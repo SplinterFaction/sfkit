@@ -99,7 +99,8 @@ def build():
     base.both(slabon([(NX1,20,72),(NX1,20,62),(NX1,30,62),(NX1,30,72)],1.2,.6,'armor2'))
     base.both(slabon([(NX1,24,-62),(NX1,24,-78),(NX1,34,-78),(NX1,34,-62)],1.2,.6,'armor2'))
     # fender tops: walkway plates either side of the shoulder gun, lamps in the fists
-    base.both(slabon([(35,33,-30),(40.5,33,-30),(40.5,33,-10),(35,33,-10)][::-1],.8,.4,'armor2'))
+    base.both(slabon([(36,33,-34),(47,33,-21),(58,33,-34),(58,33,-26),(47,33,-13),(36,33,-26)][::-1],.6,.35,'team','armor2'))
+    base.both(slabon([(36,33,-46),(47,33,-33),(58,33,-46),(58,33,-41),(47,33,-28),(36,33,-41)][::-1],.6,.35,'armor2'))
     base.both(slabon([(35,33,24),(45,33,24),(45,33,45),(35,33,45)][::-1],.8,.4,'armor2'))
     for x in(38,56): base.both(block(x-2.4,x+2.4,23,25,90.6,91.9,'glow',.35,'x'))
     for x in(39,55): base.both(block(x-2.4,x+2.4,29,30.6,-90.9,-89.8,'heat',.3,'x'))
@@ -110,7 +111,7 @@ def build():
         for z in zs: base.both(box(x-.35,x+.35,ft(z)-.5,ft(z)+3.6,z-.35,z+.35,'metal',('-y',)))
         for z0,z1 in zip(zs,zs[1:]): base.both(beam((x,ft(z0)+3.3,z0),(x,ft(z1)+3.3,z1),.6,.6,'metal'))
     for k in range(7): base.both(box(62.2,63.1,12.5+k*2.7,13.2+k*2.7,-75,-69,'metal',('-x',)))
-    for z in(-75.4,-68.6): base.both(box(62.2,63.3,11,32,z-.45,z+.45,'metal',('-x',)))
+    for z in(-75.4,-68.6): base.both(box(61,63.3,11,32,z-.45,z+.45,'metal',('-x',)))
     # hip plates
     base.both(slabon([(36,39,-52),(58,39,-52),(58,39,-71),(36,39,-71)][::-1],1.,.5,'armor2'))
     # ================= shoulders: wide team pauldrons outboard of the front of the nacelles
@@ -152,9 +153,10 @@ def build():
     def cm(n,c):
         if n[1]<-.3: return 'dark'
         if n[1]>.3 and n[2]>.3: return 'team'
+        if .3<n[1]<.95 and abs(n[0])>.3: return 'team'
         if n[1]>.3: return 'armor'
         return 'armor2'
-    T.both(stack(CH,[(10.8,.8),(11.6,0),(25,0),(26.8,1.8)],cm,'x'))
+    T.both(stack(CH,[(10.8,.8),(11.6,0),(23.4,0),(26.8,3.6)],cm,'x'))
     # bustle behind the breech, capacitor banks on it
     T.add(stack([(-10.8,-27),(10.8,-27),(10.8,-33.5),(-10.8,-33.5)],[(12.4,0),(20,0),(21.5,1)],lambda n,c:'armor2' if n[1]<.5 else 'grille','y',(False,True)))
     cap=lathe([(-9,2.3),(-8.4,2.6),(-6,2.6),(-6,2.1),(-5,2.1),(-5,2.6),(-1,2.6),(-1,2.1),(0,2.1),(0,2.6),(4,2.6),(4.6,2.2)],
@@ -162,14 +164,14 @@ def build():
     T.add(cap,[(0,24,-29.4),(0,24,-32.4)])
     # cheek-top details: capacitor tubes, hatch, sensor, railing, aerials
     tube=lathe([(-25,2.1),(-24,2.6),(-11,2.6),(-10,2.1)],['metal','armor2','metal'],'z',10)
-    for x in(15,21.2): T.both(tube.xf(t=(x,29.4,0)))
+    for x in(14.6,19.8): T.both(tube.xf(t=(x,29.4,0)))
     band=lathe([(0,2.85),(1.4,2.85)],['glow'],'z',10,(False,False))
-    for x in(15,21.2): T.both(band.xf(t=(x,29.4,-21))); T.both(band.xf(t=(x,29.4,-15)))
+    for x in(14.6,19.8): T.both(band.xf(t=(x,29.4,-21))); T.both(band.xf(t=(x,29.4,-15)))
     T.add(lathe([(27.5,4.2),(29.2,4.2),(29.6,3.4),(30.6,3.4),(31,2.4)],['metal','dark','glow','armor2'],n=12,caps=(False,True)).xf(t=(-16.9,0,7)))
     T.add(block(13.5,20.5,27.5,30.4,6,11.6,'armor2',.7)); T.add(block(14.3,19.7,28.2,29.8,11.4,12.0,'glow',.2,'x'))
     for z in(-22,-12,-2,8):
-        T.both(box(25.2,25.8,27.5,31.5,z-.3,z+.3,'metal',('-y',)))
-    T.both(box(25.2,25.8,31.2,31.8,-22.3,8.3,'metal'))
+        T.both(box(22.8,23.4,27.5,31.5,z-.3,z+.3,'metal',('-y',)))
+    T.both(box(22.8,23.4,31.2,31.8,-22.3,8.3,'metal'))
     for x,h in((-23,20),(23,13)): T.add(lathe([(27,.9),(29,.8),(29.3,.35),(29+h,.18)],['dark','metal','dark'],n=5).xf(t=(x,0,-27)))
     # smoke dischargers on the cheek fronts
     for k in range(3): T.both(lathe([(0,1.3),(4.2,1.3),(4.2,.85),(3,.7)],['dark','metal','dark'],'z',8,(False,True)).xf(rot('y',30)@rot('x',-20),(22.6-k*.9,21.5,14+k*2.4)))
@@ -242,10 +244,10 @@ def build():
     # ================= painted details: kind, piece, centre, normal, up, width, height, mirrored?
     d=lambda kind,piece,c,n,up,w,h,mir=True,**k: D.append(dict(kind=kind,piece=piece,c=V(*c),n=nrm(n),up=nrm(up),w=w,h=h,mir=mir,**k))
     Fw,U=(0,0,1),(0,1,0)
-    d('text','heavyrailturret1',(26.85,19.5,4),(1,0,0),U,11,7.5,False,text='01'); d('text','heavyrailturret1',(-26.85,19.5,4),(-1,0,0),U,11,7.5,False,text='01')
+    d('text','heavyrailturret1',(26.85,20,4),(1,0,0),U,9.5,6.5,False,text='01'); d('text','heavyrailturret1',(-26.85,20,4),(-1,0,0),U,9.5,6.5,False,text='01')
     d('hatch','heavyrailturret1',(-18,27.5,-3),U,Fw,6.5,6,False); d('vent','heavyrailturret1',(18,27.5,-4),U,Fw,7,5,False)
     d('vent','heavyrailturret1',(26.85,18.5,-15),(1,0,0),U,12,5)
-    d('text','base',(47,33,-20),U,Fw,9,7,False,text='01'); d('text','base',(-47,33,-20),U,Fw,9,7,False,text='01')
+    d('text','base',(47,40.2,-61.5),U,Fw,12,9,False,text='01'); d('text','base',(-47,40.2,-61.5),U,Fw,12,9,False,text='01')
     d('hatch','base',(42,33,34.5),U,Fw,6,6)
     d('vent','base',(15,40.6,-74.5),U,Fw,10,5)
     d('hazard','base',(NX1+.05,13,-44),(1,0,0),U,12,3.5); d('hazard','base',(NX1+.05,13,44),(1,0,0),U,12,3.5)

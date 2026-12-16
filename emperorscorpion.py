@@ -46,7 +46,7 @@ def build():
         q=[(a[0],15.6,a[1]),(b[0],15.6,b[1]),(d[0],19,d[1]) if False else (c[0],19,c[1]),(d[0],19,d[1])]
         q=np.array(q); m=q.mean(0); q=m+(q-m)*[.86,.86,.86]
         base.add(slabon(q,.9,.45,'team' if i%4==1 else 'armor2'))
-    base.add(lathe([(17.6,15.6),(19.4,15.6),(19.8,14.6)],['dark','amber'],n=32,caps=(False,True)).xf(t=(0,0,TP[2])))
+    base.add(lathe([(17.4,15.6),(19,15.6),(19.4,14.6)],['dark','amber'],n=32,caps=(False,True)).xf(t=(0,0,TP[2])))
     # side light bars on the thorax rim
     base.both(box(28.4,29.6,12.4,13.6,-12,-2,'glow',('-x',)))
     # ================= abdomen: three arched segments over the twin rear wheels, a keel between them
@@ -171,4 +171,4 @@ def build():
     d('hazard','base',(0,AT-.7,-31.6),U,F,14,1.6,False)
     d('hatch','base',(0,23.5,35),U,F,0.1,0.1,False) if False else None
     d('vent','base',(29.3,13.5,-22),(1,0,0),U,6,3) if False else None
-    return dict(root=base,decals=D,name='lozemperorscorpion',radius=60.68001937866211,height=47.,mid=(-0.0,18.0,0.0),scale=1.,dirt_top=12)
+    return dict(root=base,decals=D,name='lozemperorscorpion',radius=60.68001937866211,height=50.,mid=(-0.0,18.0,0.0),scale=1.,dirt_top=12)
