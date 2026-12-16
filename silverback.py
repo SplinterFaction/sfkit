@@ -72,9 +72,9 @@ def build():
     base.both(slabon([(6,40.2,-70),(22,40.2,-70),(20,38.3,-79),(6,38.3,-79)],1.2,.6,'grille','armor2'))
     base.add(block(-3,3,38,42,-80,-69,'armor2',.6))
     for y in(25.5,28.5): base.both(block(4,15,y,y+1.6,-91.4,-90.5,'heat',.3,'z'))
-    stk=lathe([(30,3.6),(44,3.6),(44.6,3.2),(50.5,3.2),(51,2.4),(50.2,1.6)],['armor2','metal','metal','dark','heat'],n=10,caps=(False,True))
+    stk=lathe([(30,3.6),(40,3.6),(40.6,3.2),(45,3.2),(45.5,2.4),(44.7,1.6)],['armor2','metal','metal','dark','heat'],n=10,caps=(False,True))
     base.both(stk.xf(t=(20,0,-80)))
-    base.both(block(18.5,21.5,34,46,-85,-82.5,'armor2',.6))        # stack brace
+    base.both(block(18.5,21.5,34,42.5,-85,-82.5,'armor2',.6))        # stack brace
     # ladder up the stern, rail round the saddle's rear edge
     for k in range(6): base.add(box(-4.5,4.5,24+k*2.6,24.7+k*2.6,-92.4,-91.6,'metal'))
     for x in(-5,5): base.add(box(x-.5,x+.5,22,40,-92.6,-91.4,'metal'))
@@ -115,13 +115,13 @@ def build():
     # hip plates
     base.both(slabon([(36,39,-52),(58,39,-52),(58,39,-71),(36,39,-71)][::-1],1.,.5,'armor2'))
     # ================= shoulders: wide team pauldrons outboard of the front of the nacelles
-    PP=ccw([(57,-24),(77,2),(77,46),(57,72)])
+    PP=ccw([(59.1,-24),(77,2),(77,46),(59.1,72)])
     def pm(n,c):
         if n[1]<-.3: return 'dark'
         if n[1]>.95: return 'armor'
         if n[1]>.3: return 'team'
         return 'armor2'
-    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33,[8,10,9,0])],pm,'y'))
+    base.both(stack(PP,[(10.5,1.2),(12,0),(22,0),(33.6,[8,10,9,0])],pm,'y'))
     base.both(slabon([(77,13,6),(77,13,40),(77,20.5,40),(77,20.5,6)],1.,.5,'armor2'))
     base.both(box(77,77.9,16,17.6,42,45,'glow',('-x',)))
     # yokes: the shoulders reach across the gap to the hull
@@ -225,9 +225,9 @@ def build():
     # ================= shield emitter: a low cyan dome in a well in the chest, under the main barrel
     E=base.child('emitter',(0,23.7,7.4))
     E.add(lathe([(0,7.8),(2.3,7.8),(2.9,7.2),(2.9,6.2)],['dark','metal','metal'],n=20,caps=(False,False)))
-    E.add(lathe([(2,6.2),(2.9,5.6),(3.3,4.2),(3.55,2.2),(3.6,0)],['metal','glowC','glowC','glowC'],n=20,caps=(False,False)))
+    E.add(lathe([(2,6.2),(2.6,5.6),(2.85,4.2),(3.0,2.2),(3.05,0)],['metal','glowC','glowC','glowC'],n=20,caps=(False,False)))
     for a in(0,90,180,270):
-        E.add(block(-.9,.9,2.2,3.3,-7.6,-5.6,'armor2',.3).xf(rot('y',a)))
+        E.add(block(-.9,.9,2,2.85,-7.6,-5.6,'armor2',.25).xf(rot('y',a)))
     E.child('emitterfirepoint1',(0,14.7,0))
     # ================= burning laser in a ball mount at the front of the chest; only the barrel turns
     F=base.child('flameturret1',(0,24.3,22.4))
@@ -254,4 +254,4 @@ def build():
     d('hazard','base',(NX1+.05,26,76),(1,0,0),U,10,2.5)
     d('stripe','base',(0,26.2,44),U,Fw,1.5,10,False)
     d('vent','heavyrailbarrel1',(0,7,5),U,Fw,10,8,False)
-    return dict(root=base,decals=D,name='lozsilverback',radius=67.,height=71.,mid=(0,18.157400131225586,0),dirt_top=18)
+    return dict(root=base,decals=D,name='lozsilverback',radius=67.,height=72.,mid=(0,18.157400131225586,0),dirt_top=18)
