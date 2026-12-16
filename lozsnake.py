@@ -37,7 +37,7 @@ def build():
     for z in(9.,13.5): base.add(lathe([(z,1.55),(z+1.2,1.55)],['metal'],'z',10),[(5.,2.7,0),(-5.,2.7,0)])
     # scales: overlapping from head to tail, team every other one
     for z0,z1,w,yt,m in((6.,12.4,4.6,8.,'armor'),(0.,8.,6.,8.9,'team'),(-6.6,1.8,6.2,8.9,'armor'),(-13.,-4.6,5.2,8.3,'team'),
-                        (-19.,-10.8,3.9,7.4,'armor'),(-24.4,-16.6,2.5,6.4,'team')):
+                        (-19.,-10.8,3.9,7.4,'armor'),(-22.2,-16.,2.5,6.4,'team')):
         base.add(scale_seg(z0,z1,w,4.3,yt,m))
         # dorsal crest: one swept blade per scale
         b=z0-3.6; base.add(stack([(b,yt-.3),(b+4.,yt-.3),(b+1.2,yt+1.4),(b-.4,yt+1.5)],[(-.35,0),(.35,0)],lambda n,p:'dark','x'))
@@ -47,7 +47,7 @@ def build():
         base.both(plate(fin,3.4,4.3,'armor2',.35,side='armor2'))
         base.both(plate([(6.2,zf-.6),(tip-1.2,zf-ln-2.),(tip-1.9,zf-ln-1.8),(6.,zf-2.1)],4.3,4.55,'team',.12))
     # stern: tail nozzle
-    base.add(waterjet(0,2.8,-26.2,1.7,2.4))
+    base.add(waterjet(0,2.8,-26.,1.7,2.4))
     base.child('flare1',(0,-.8,0)); base.child('wake',(0,-4,-22))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozsnake',radius=26.041715621948242,height=11.,mid=(0,0,0),scale=SC,dirt_top=0)

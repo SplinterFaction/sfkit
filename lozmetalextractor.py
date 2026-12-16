@@ -37,6 +37,7 @@ def build():
     s.add(lathe([(-1.6,5.4),(-1.6,8.6),(.6,9.6),(2.6,9.),(4.2,6.),(6.,3.2),(7.,0)],['dark','armor2','amber','team','team','armor2'],n=12,phase=0,caps=(True,False),smooth=False))
     for p in around(3,blade([(7.,1.),(13.6,3.8),(18.8,9.),(20.6,15.4),(19.,21.4),(14.6,25.)],[4.6,5.,4.4,3.4,2.2,.8],[3.,2.8,2.6,2.2,1.7,1.1],'team','armor2','armor',.5)): s.add(p)
     for p in around(3,block(-1.5,1.5,-1.2,1.6,8.6,12.2,'armor2',.4),60): s.add(p)
+    s.add(stack(hexa(2.2,False),[(5.,0),(6.6,0),(7.3,.7)],'glowO',caps=(False,True)))
     base.child('sfxpoint1',(0,56.,0))
     finish(base,D,SC)
     return dict(root=base,decals=D,name='lozmetalextractor'+('' if NT==4 else '_t%d'%NT),radius=45.,height=77.,mid=(0,37.,0),scale=SC,dirt_top=14)

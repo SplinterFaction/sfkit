@@ -31,3 +31,6 @@ def cuffs(path,widths,t,at,mat='amber',L=1.6,grow=1.):
         a=np.array([0,q[1]-d[1]*L/2,q[0]-d[0]*L/2]); b=np.array([0,q[1]+d[1]*L/2,q[0]+d[0]*L/2])
         o.append(beam(a,b,w*2+.8*grow,th+.9*grow,mat,up=(0,0,1)))
     return o
+def thorns(pts,w,mat='armor2'):
+    """inward pincer teeth: list of ((z,y) root, (z,y) tip)"""
+    return [beam((0,a[1],a[0]),(0,b[1],b[0]),w,w*.8,mat,up=(1,0,0),taper=.2) for a,b in pts]

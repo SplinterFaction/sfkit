@@ -7,15 +7,16 @@ def build():
     base.add(plinth(hexa(7.6,False),2.0,top='armor2',c=.5,foot=.7))
     for a in(45,135,225,315):
         for p in claw(4.6,9.3,6.4,2.5,'armor','team'): base.add(p.xf(Y(a)))
-    for p in column((5.6,5.0,4.5),(1.8,7.6,12.8,17.4),('armor','armor','armor')): base.add(p)
-    base.add(stack(hexa(5.6,False),[(17.2,.9),(17.8,0),(19.6,0),(20.2,.5)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
+    for p in column((5.6,5.0,4.5),(1.8,7.8,13.4,18.2),('armor','armor','armor')): base.add(p)
+    base.add(stack(hexa(5.6,False),[(18.0,.9),(18.6,0),(20.4,0),(21.0,.5)],lambda n,p:'dark' if n[1]<-.3 else('amber' if n[1]>.5 else 'armor2'),'y',(False,True)))
     for a in(90,270):                                                                   # gamma cells on the flanks
         base.add(block(-1.1,1.1,4.,12.,4.3,6.2,lambda n,p:'glowG' if n[2]>.9 else 'armor2',.35,'y').xf(Y(a)))
-    T=base.child('turret1',(0,20.9,0))
+        for y in(6.6,9.4): base.add(block(-1.3,1.3,y-.35,y+.35,4.6,6.5,'dark',.15,'x').xf(Y(a)))
+    T=base.child('turret1',(0,21.7,0))
     T.add(lathe([(-.7,4.4),(0,4.4),(.4,4.0)],['dark','armor2'],n=12,caps=(False,True)))
     head=[(-3.0,-5.6),(3.0,-5.6),(4.6,-2.2),(4.2,2.6),(2.4,4.6),(-2.4,4.6),(-4.2,2.6),(-4.6,-2.2)]
     T.add(stack(head,[(0,.4),(1.2,0),(3.6,.2),(5.0,1.2),(5.6,2.0)],lambda n,p:'dark' if n[1]<-.3 else('team' if n[1]>.5 else 'armor'),'y'))
-    T.add(blade([(-6.6,4.2),(-4.6,7.4),(-1.,8.6),(1.2,7.4)],[.9,1.3,1.1,.6],1.3,'team','armor2','armor2',.3))      # dorsal crest
+    T.add(blade([(-5.4,4.9),(-4.2,6.0),(-1.6,6.8),(1.,6.4)],[1.,1.2,1.1,.6],1.2,'team','armor2','armor2',.3))      # dorsal crest
     T.both(block(3.6,4.9,1.2,3.8,-4.4,.8,'armor2',.4))                                              # cheek plates
     B=T.child('barrel1',(0,5.9,0))
     B.add(lathe([(-2.9,1.3),(2.9,1.3)],['metal'],'x',8))

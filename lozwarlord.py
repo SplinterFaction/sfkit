@@ -7,7 +7,7 @@ XP=36.                          # pod centre line
 
 def plasma(base,n,Z,Y,L,back=7.4):
     T=base.child('turret%d'%n,(0,Y,Z))
-    T.add(gunhouse([(-5.2,-back),(5.2,-back),(6.4,-2.6),(5.,4.6),(-5.,4.6),(-6.4,-2.6)],0,5.2,top='armor',side='armor',c=.9,sl=1.2))
+    T.add(gunhouse([(-5.2 if back>6 else -4.,-back),(5.2 if back>6 else 4.,-back),(6.4,-2.6),(5.,4.6),(-5.,4.6),(-6.4,-2.6)],0,5.2,top='armor',side='armor',c=.9,sl=1.2))
     T.both(block(4.4,6.2,1.6,5.8,-back+1.4,1.4,'armor2',.5)); T.add(block(-2.8,2.8,5.,6.2,-back+.6,-back+3.6,'armor2',.4))
     T.add(lathe([(5.,.9),(5.9,.9)],['glowO'],'y',8).xf(t=(3.4,0,-2.6)))
     B=T.child('barrel%d'%n,(0,5.2,1.2)); B.add(lathe([(-3.6,1.7),(3.6,1.7)],['metal'],'x',10))
@@ -45,7 +45,7 @@ def build():
     # arms and pods
     for s in(1,-1):
         base.add(plate([(s*10.,-25.),(s*25.,-27.),(s*25.,-3.),(s*10.,-5.)],7.6,10.6,'armor',.5))
-        base.add(hull([(-31,6.,5.4,3.4,10.,1.),(-27,10.6,10.,6.4,10.8,.2),(-6,12.4,11.8,7.2,11.2,0),(3,11.,10.,6.,11.2,.2),(13,2.,1.,.5,10.6,1.8)],WL,x=s*XP,deck='armor',side='armor'))
+        base.add(hull([(-31,6.,5.4,3.4,10.,1.),(-27,10.6,10.,6.4,10.8,.2),(-6,12.4,11.8,7.2,11.2,0),(3,11.,10.,6.,11.2,.2),(13,2.,1.,.5,10.6,1.8)],WL,x=s*XP,deck='armor',side='armor',boot='armor2'))
         # shell plates over the pod, team, overlapping like a crab's back
         for z0,z1,w in((-29.,-17.5,9.6),(-19.,-6.5,10.8),(-8.,4.,9.8)):
             q=[(s*(XP-w),z0+1.),(s*(XP+w),z0+1.),(s*(XP+w-.6),z1),(s*XP,z1+3.),(s*(XP-w+.6),z1)]
@@ -66,7 +66,7 @@ def build():
     # guns: front and rear low, middle raised
     for Z in(-23.6,23.6): base.add(ring(6.4,.8).xf(t=(0,12.6,Z)))
     base.add(ring(5.6,.8).xf(t=(0,16.6,0)))
-    plasma(base,1,0.,17.2,14.4,5.6); plasma(base,2,-23.6,13.4,12.); plasma(base,3,23.6,13.4,12.)
+    plasma(base,1,0.,17.2,14.4,5.6); plasma(base,2,-23.6,13.4,11.); plasma(base,3,23.6,13.4,12.)
     lightning(base,4,28.7,-13.4); lightning(base,5,-28.7,-13.4)
     base.child('wake',(0,-2.7,-40.))
     for x in(41.8,-41.8): d('text','base',(x,12.6,-11.),(0,1,0),(0,0,1),4.6,3.4,False,text='W7')
