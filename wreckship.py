@@ -6,9 +6,7 @@ for d in sorted(glob.glob(H+'/build/*_dead')):
     shutil.copyfile(f'{d}/{n}_dead.s3o',f'{R}/Objects3D/{n}_dead.s3o')
     for s in('_1','_normal'): shutil.copyfile(f'{d}/{n}_dead{s}.dds',f'{R}/{T}/{n}_dead{s}.dds')
 shutil.copyfile(H+'/build/wreck_2.dds',f'{R}/{T}/wreck_2.dds')
-A=dict(fedengineer='fedengineer_up1',fedengineer_up2='fedengineer_up1',fedengineer_up3='fedengineer_up1',lozengineer='lozengineer_up1',lozengineer_up2='lozengineer_up1',lozengineer_up3='lozengineer_up1',
- fedmetalextractor='fedmetalextractor_up1',lozmetalextractor='lozmetalextractor_up1',neutralinferno='lozinferno',neutraljericho='lozjericho',neutralrazor='lozrazor',airscout='fedswift',airscoutxl='fedswift',fedmenlomk2='fedmenlo',fedbertha='fedguardian',lozintimidator='lozannihilator')
-for n in 'blackholepowerplant coldfusionpowerplant condenser fissionpowerplant fusionpowerplant geometalmaker geothermalpowerplant largestorage mediumstorage smallstorage mediumsupplydepot supplydepot researchcenter'.split(): A[n]='fed'+n
+A=dict(fedmetalextractor='fedmetalextractor_up1',lozmetalextractor='lozmetalextractor_up1')
 A={k:v for k,v in A.items() if k not in size}; assert all(v in size for v in A.values()),A
 o='-- Written by sfkit/wreckship.py. size: width, height, length of the wreck models Objects3D/<unit>_dead.s3o. alias: units that leave another unit\'s wreck\nreturn {\n\tsize = {\n'
 o+=''.join('\t\t%s = { %d, %.1f, %d },\n'%(k,round(v[0]),v[1],round(v[2])) for k,v in size.items())+'\t},\n\talias = {\n'+''.join('\t\t%s = "%s",\n'%kv for kv in sorted(A.items()))+'\t},\n}\n'
