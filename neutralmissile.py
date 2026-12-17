@@ -65,3 +65,22 @@ def x4():
     b.add(lathe([(-50,25.6),(-49,27),(-36,27),(-34,25.6),(-34,24),(-50,24),(-50,25.6)],['armor2','team','armor2','armor2','dark','armor2'],'z',16,(False,False),smooth=False))
     fins(b,[(-48,8),(-48,24.6),(-36,24.6),(-14,16),(-20,10)],3.,mat='armor',edge='armor2')
     return done(b,'neutralmissilex4',s,33.84,18.)
+def nuke():
+    """strategic missile: tall three-stage rocket, swollen warhead with a hot containment seam and hazard teeth, four engine bells, delta fins.
+    Not fired by anything at the moment (enuke.s3o is only named by the commanders' death explosions)"""
+    s=.8; b=Piece('base',(0,0,34.47/s)); e=59.36
+    # stages, from the tail up: skirt, first stage, waist, second stage, collar, swollen warhead, stepped nose
+    b.add(body([(-50,10.4),(-47,12.6),(-40,12.6),(-38.5,11.2),(-16,11.2),(-15,12.2),(-11,12.2),(-10,11.2),(-8,9.4),(-5,9.4),(-3.5,10.4),(13,10.4),(14,11.4),(17,11.4),(18,8.6),(21,8.6),(25,13),(31,14.2),(32,13),(34.5,13),(35.5,14.2),(39,13.6),(47,9.6),(48,8),(50,8),(50.6,8.4),(56,3.6),(e,1.2)],
+        'dark armor2 armor2 armor armor2 amber armor2 dark dark armor2 armor armor2 team dark dark armor2 team dark heat dark armor armor dark heat armor2 armor2 metal'.split(),n=12,caps=(True,True)))
+    # cluster of four bells around a small one
+    for a in X: b.add(nozzle(-e,5.,11,10).xf(Z(a),(0,0,0)),[(5.6*np.cos(np.radians(a)),5.6*np.sin(np.radians(a)),0)])
+    # delta fins, with steering vanes higher up between them
+    fins(b,[(-57,21),(-55,29.2),(-45,29.2),(-19,11),(-44,11)],3.)
+    fins(b,[(-4,9),(-5.5,16),(0,16),(8,9.6)],2.,angles=(0,90,180,270),mat='armor2',edge='armor')
+    # cable ducts along the stages, and the cage that holds the warhead
+    for a in(0,90,180,270):
+        b.add(block(-1.9,1.9,10.,13.2,-37,-18,lambda n,p:'armor2' if n[1]<.8 else 'grille',.7).xf(Z(a)))
+    for a in range(0,360,60): b.add(block(-1.5,1.5,12.,15.8,24,40.5,'armor2',.8).xf(Z(a)))
+    # hazard teeth around the first stage ring
+    for a in range(0,360,30): b.add(block(-1.5,1.5,11.4,12.5,-15.,-11.,'dark',.2).xf(Z(a)))
+    d=done(b,'enuke',s,46.,20.); d['mid']=(0,0,34.); return d
