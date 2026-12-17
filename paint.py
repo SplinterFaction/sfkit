@@ -12,7 +12,7 @@ PAD=3
 PAL={'armor':((.455,.475,.49),.50,0,0),'armor2':((.215,.235,.26),.46,0,0),'team':((.05,.05,.06),.40,.95,.10),
  'dark':((.115,.12,.13),.22,0,0),'metal':((.36,.37,.385),.75,0,0),'rubber':((.085,.08,.075),.08,0,0),'lug':((.20,.185,.165),.16,0,0),
  'amber':((.93,.58,.07),.35,0,0),'glow':((.9,.95,1),.15,.95,.5),'rail':((.9,.95,1),.15,.97,.5),'glowP':((.60,.14,1),.2,.16,1),'glowR':((1,.06,.02),.2,.10,1),'glowO':((1,.42,.04),.2,.12,1),'glowC':((.25,.85,1),.2,.12,.9),'glowB':((.10,.42,1),.2,.12,1),'line':((.215,.235,.26),.46,0,0),
- 'heat':((1,.36,.0),.2,.12,1),'heatgrille':((.1,.1,.1),.3,0,0),'grille':((.16,.17,.185),.5,0,0)}
+ 'heat':((1,.36,.0),.2,.12,1),'heatgrille':((.1,.1,.1),.3,0,0),'grille':((.16,.17,.185),.5,0,0),'guts':((.15,.125,.105),.12,0,0)}
 FLAT={'heatgrille','line','armor','armor2','team','dark','metal','grille'}
 
 class Isl: pass
@@ -31,8 +31,9 @@ def islands(root):
                     if f.grp is not None: grp.setdefault(f.grp,[]).append(f)
                     else: L.append(flat(f,edges))
                 for g in grp.values(): L.append(strip(g))
-                for i in L: i.part=part; i.piece=pc.name; i.off=off+np.array(ats[-1]); i.loc=np.array(ats[-1],float); i.idx=len(out); out.append(i)
+                for i in L: i.sw=getattr(i.faces[0],'sw',None); i.part=part; i.piece=pc.name; i.off=off+np.array(ats[-1]); i.loc=np.array(ats[-1],float); i.idx=len(out); out.append(i)
                 seen[id(part)]=L
+                if any(i.sw for i in L): out[:]=[i for i in out if not i.sw]
             for at in ats: use.append((pc.name,seen[id(part)],np.array(at,float)))
         for c in pc.children: rec(c,off)
     rec(root,(0,0,0)); return out,use
@@ -63,7 +64,8 @@ def pack(L,S):
     def dens(i):
         k=i.part.density
         if i.mat in('lug','rubber'): k*=.7
-        if i.kind=='flat' and i.n[1]<-.5: k*=.4
+        po=getattr(i.part,'pose',None); ny=i.n[1] if po is None else (po[0]@i.n)[1]
+        if i.kind=='flat' and ny<-.5: k*=.4
         if i.mat=='dark': k*=.75
         return k
     def attempt(D):
@@ -78,7 +80,7 @@ def pack(L,S):
             if y+h>S: return None
             sky[x:x+w]=y+h; res.append((i,x,y,w,h))
         return res
-    lo,hi=2.,40.
+    lo,hi=2. if attempt(2.) else .2,40.
     for _ in range(14):
         mid=(lo+hi)/2; r=attempt(mid)
         if r: lo=mid; best=r
@@ -91,6 +93,10 @@ def topx(i,q):
     if i.rot: return np.stack([i.x+PAD+.5+(i.size[1]-q[...,1])*i.d, i.y+i.h-PAD-.5-q[...,0]*i.d],-1)
     return np.stack([i.x+PAD+.5+q[...,0]*i.d, i.y+i.h-PAD-.5-q[...,1]*i.d],-1)
 
+SW={}
+def swat(i,q):
+    """somewhere on the shared swatch"""
+    w=SW[i.sw]; m=min(1.,.92*w.size.min()/max(i.size.max(),1e-6)); r=np.random.RandomState(int(abs(i.o@[7.1,3.3,9.7])*100)%99991); return topx(w,q*m+r.rand(2)*(w.size-i.size*m))
 def export(root,use,S,path,meta,tex):
     k=meta.get('scale',1.)      # design units -> elmos
     nodes={}
@@ -100,8 +106,12 @@ def export(root,use,S,path,meta,tex):
         nd=nodes[name]
         for i in L:
             for f,q in zip(i.faces,i.uv):
-                px=topx(i,q)/S; px[...,1]=1-px[...,1]; b=len(nd['V'])
-                for c_,p in enumerate(f.p): nd['V'].append(np.concatenate([(p+at)*k,f.n if f.cn is None else f.cn[c_],px[c_]]))
+                px=(topx(i,q) if not getattr(i,'sw',None) else swat(i,q))/S; px[...,1]=1-px[...,1]; b=len(nd['V'])
+                po=getattr(i.part,'pose',None)
+                for c_,p in enumerate(f.p):
+                    p_,n_=p+at,f.n if f.cn is None else f.cn[c_]
+                    if po is not None: p_,n_=po[0]@p_+po[1],po[0]@n_
+                    nd['V'].append(np.concatenate([p_*k,n_,px[c_]]))
                 if len(f.p)==3: t=[(0,1,2)]
                 elif i.kind=='flat': t=earclip(i.poly)
                 else: t=[(0,1,2),(0,2,3)]
@@ -182,7 +192,7 @@ def decal(c,d,P):
         i2=box<-.05; st=sm(-.25,.25,np.sin((a+b)/1.9*2*np.pi)); w=i2*sm(-1.9,-1.2,c.nz); cc=np.array(PAL['amber'][0])*st[...,None]+np.array([.09,.09,.1])*(1-st[...,None]); c.col=lerp(c.col,cc,w); c.a*=1-w; c.r*=1-w; groove(c,box,.16,.1,.4)
     elif k=='stripe': c.a=np.where(ins,.95,c.a); c.r=np.where(ins,.5,c.r); c.col=np.where(ins[...,None],1.,c.col); groove(c,box,.2,.2,.6)
 
-def paint(L,S,decals,ao,seed=0,dirt_top=26):
+def paint(L,S,decals,ao,seed=0,dirt_top=26,char=0):
     T1=np.zeros((S,S,4),'f4'); T1[...,:3]=.12; T2=np.zeros((S,S,4),'f4'); T2[...,3]=1; T2[...,2]=.7; NM=np.zeros((S,S,3),'f4'); NM[...,2]=1
     for i in L:
         yy,xx=np.mgrid[0:i.h,0:i.w].astype('f4')
@@ -272,6 +282,14 @@ def paint(L,S,decals,ao,seed=0,dirt_top=26):
             if i.mat=='armor': c.col=lerp(c.col,(.68,.70,.72),wear*.65*paintm); c.col=lerp(c.col,(.24,.25,.26),chips*.8)
             else: c.col=lerp(c.col,mc,w*.75)
             c.a*=1-w*.8*(i.mat=='team'); c.g=c.g*(1-w)+.75*w
+        if char:         # burnt out: soot, rust where the paint went, some paint left
+            bn=noise(Pc,.075,3)+.45*noise(Pc,.35,2); soot=np.clip(.22+.78*sm(-1.25,.45,bn),0,1)*char; ru=sm(.1,1.3,noise(Pc+31.,.13,3))*(1-.5*soot)
+            met=.4+.6*(i.mat!='guts')
+            if i.mat.startswith('glow') or i.mat in('rail','heat','line','heatgrille','grille'): c.col=np.mean(c.col,-1,keepdims=True)*.28+.04; c.a*=.1      # lights are dead
+            if i.mat=='amber': c.col=c.col*.6
+            c.col=lerp(c.col,np.array([.245,.125,.07])*(1+.35*np.clip(c.nz,-1,1))[...,None],ru*.75*met); c.col=lerp(c.col,np.array([.052,.047,.044])*(1+.25*fine)[...,None],soot*.9)
+            ash=sm(.9,2.,noise(Pc+77.,.5,3))*.35; c.col=lerp(c.col,(.34,.325,.31),ash)
+            c.a*=(1-soot)*(1-.8*ru); c.g*=(1-.8*soot)*(1-.7*ru); c.r*=0; glowing=glowing&False
         A=ao[i.y:i.y+i.h,i.x:i.x+i.w] if i.part.ao else np.ones(shp)*.8
         dirt=(sm(dirt_top,min(3,dirt_top*.12),Py) if dirt_top>0 else 0*Py)*(.42+.22*big)*(i.mat not in('rubber',))*paintm*(0.55 if i.mat in('dark','lug') else 1); dirt=np.clip(dirt+.18*sm(.3,1.6,big)*(1-A)*paintm,0,.75)
         c.col=lerp(c.col,(.36,.30,.23),dirt); c.a*=1-.85*dirt; c.g*=1-.8*dirt

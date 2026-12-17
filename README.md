@@ -41,3 +41,8 @@ Read `BRIEF.md` first: it has the style rules, the workflow and the known traps.
 - `ship.sh`, `fedship.sh`, `bldship.sh`: copy finished models into the game, **commit and push**. They only work on a branch called `loz-remodel`, which was merged into master in December 2026: change the name in them for new work.
 - `engine/`: launch scripts, gadgets and the widget for testing units in the real engine. They belong in `~/engine/sf-test` and in a test copy of the game, never in the game itself.
 - `photo/`: the photo studio for build pictures (256x256) and hero pictures (840x473). `photo.py` takes the shots, `picfin.py` makes contact sheets and `picmake.py` writes the final files.
+
+## Wrecks
+`python3 wreckall.py [unit ...]` breaks the finished models into wrecks (`build/<unit>_dead/`). The list is in `wreckcfg.py`, per-unit settings go in `wrecktune/<unit>.json`.
+`python3 wrecksheet.py out.png <unit>_dead ...` draws them; `python3 wreckship.py <game folder>` installs them and writes `Gamedata/wrecks.lua`.
+After changing a unit's model, run these again for that unit. Engine tests are in `engine/wrecktest/` (kill every unit, pictures, behaviour in fights).

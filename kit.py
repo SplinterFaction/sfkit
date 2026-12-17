@@ -9,8 +9,8 @@ def pnormal(p):
     return nrm(np.cross(p-p.mean(0),q-p.mean(0)).sum(0))
 
 class Face:
-    __slots__=('p','mat','n','cn','uvc','grp')      # cn: per-corner normals (smooth), uvc: unrolled 2d coords
-    def __init__(s,p,mat,cn=None,uvc=None,grp=None): s.grp=grp; s.p=np.asarray(p,float); s.mat=mat; s.n=pnormal(s.p); s.cn=cn; s.uvc=uvc
+    __slots__=('p','mat','n','cn','uvc','grp','sw')      # cn: per-corner normals (smooth), uvc: unrolled 2d coords
+    def __init__(s,p,mat,cn=None,uvc=None,grp=None): s.sw=None; s.grp=grp; s.p=np.asarray(p,float); s.mat=mat; s.n=pnormal(s.p); s.cn=cn; s.uvc=uvc
 class Part:
     def __init__(s,faces,ao=True,density=1.): s.faces=faces; s.ao=ao; s.density=density
     def xf(s,R=None,t=(0,0,0)):
