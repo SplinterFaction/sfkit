@@ -1,7 +1,7 @@
 import os,io; from PIL import Image; import picfin as P
 R="/mnt/f/Forboding Angel/splinterfaction/"
 C=dict(l.split() for l in '''fedak f1
-fedbear f2
+fedbear a
 fedcobra f3
 fedcolossus f3
 fedcommander f1
